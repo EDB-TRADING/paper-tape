@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="3891">
+<meta name="pt-build" content="3900">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -6445,71 +6445,205 @@
     .pending-edit-row{grid-template-columns:minmax(0,1fr);}
   }
 
-  /* ---------- Compète live (v3890) ---------- */
+  /* ---------- Compète live (v3900) ---------- */
   body.cl-on{overflow:hidden;}
-  #cl-regie{position:fixed;inset:0;z-index:99990;background:#0c0d10;color:#f1ece4;display:flex;flex-direction:column;gap:12px;padding:14px 18px;font-family:var(--sans, system-ui, sans-serif);overflow:auto;}
+  #cl-regie{--ink:#f4efe6;--mute:#9a948a;--line:rgba(255,255,255,.08);--card:rgba(20,21,26,.78);position:fixed;inset:0;z-index:99990;color:var(--ink);font-family:var(--sans, system-ui, sans-serif);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px;padding:16px 20px;overflow:hidden;background:#07080b;}
   #cl-regie .num{font-family:var(--mono, ui-monospace, monospace);font-variant-numeric:tabular-nums;}
   #cl-regie .up{color:#31c882;} #cl-regie .down{color:#f0546a;}
-  .cl-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-  .cl-brand{display:flex;align-items:baseline;gap:10px;font-size:22px;} .cl-brand b{color:#f06429;font-size:26px;letter-spacing:.04em;}
-  .cl-clock{display:flex;flex-direction:column;align-items:center;} .cl-clock b{font-size:52px;line-height:1;font-family:var(--mono, monospace);} .cl-clock span{font-size:14px;color:#bdb5aa;}
-  #cl-regie.done .cl-clock span{color:#f06429;font-size:18px;font-weight:600;}
-  .cl-ctrl{display:flex;gap:6px;flex-wrap:wrap;}
-  #cl-regie button{font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid #3a322c;background:#1b1a1d;color:#f1ece4;cursor:pointer;}
-  #cl-regie button:hover{border-color:#f06429;}
-  #cl-regie .cl-ctrl button[data-cl="start"]{background:#f06429;border-color:#f06429;color:#14110f;font-weight:600;}
-  .cl-lobby{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:#15161a;border:1px solid #2a2a30;border-radius:14px;padding:14px;}
-  .cl-lobby[hidden]{display:none;}
-  .cl-join{display:flex;gap:14px;align-items:center;} .cl-join > div{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#bdb5aa;} .cl-join b{color:#f1ece4;font-size:16px;}
-  .cl-qr{width:132px;height:132px;background:#fff;border-radius:8px;padding:4px;} .cl-qr svg{width:100%;height:100%;display:block;}
-  .cl-set{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;} .cl-set label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a8178;}
-  .cl-set input{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid #3a322c;background:#0c0d10;color:#f1ece4;min-width:150px;}
-  .cl-set input[type=number]{min-width:0;width:110px;} .cl-set p{flex-basis:100%;margin:0;font-size:13px;color:#bdb5aa;}
-  .cl-board{display:flex;gap:10px;}
-  .cl-b{flex:1;display:flex;align-items:center;gap:10px;background:#15161a;border:1px solid #2a2a30;border-radius:12px;padding:8px 14px;font-size:16px;}
-  .cl-b i{font-style:normal;font-family:var(--mono, monospace);color:#8a8178;} .cl-b b{flex:1;} .cl-b span{font-size:20px;font-weight:700;}
-  .cl-b.lead{border-color:#f06429;box-shadow:0 0 0 1px #f06429 inset;}
-  .cl-grid{flex:1;display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:12px;min-height:0;align-items:start;}
-  .cl-tile{display:flex;flex-direction:column;gap:8px;background:#15161a;border:1px solid #2a2a30;border-radius:14px;padding:10px;cursor:pointer;min-width:0;}
-  .cl-tile:hover{border-color:#5a4a3c;}
-  .cl-scr-wrap{position:relative;aspect-ratio:16/9;background:#050506;border-radius:10px;overflow:hidden;}
-  .cl-scr{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;}
-  .cl-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#8a8178;font-size:14px;text-align:center;padding:10px;}
-  .cl-tile.has-scr .cl-wait{display:none;}
-  .cl-cam{position:absolute;right:8px;bottom:8px;width:28%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid #f1ece4;background:#000;display:none;}
-  .cl-tile.has-cam .cl-cam{display:block;}
-  .cl-rank{position:absolute;left:8px;top:8px;background:#f06429;color:#14110f;font-weight:700;border-radius:999px;padding:2px 10px;font-size:14px;}
-  .cl-rank:empty{display:none;}
-  .cl-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;} .cl-meta h3{margin:0;font-size:18px;} .cl-sub{font-size:12px;color:#8a8178;}
-  .cl-pnl{font-size:28px;font-weight:700;}
-  .cl-kpis{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#8a8178;} .cl-kpis b{color:#f1ece4;}
-  .cl-pos table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;} .cl-pos th{text-align:left;color:#8a8178;font-weight:500;font-size:11px;padding:3px 4px;} .cl-pos td{padding:3px 4px;border-top:1px solid #24242a;}
-  .cl-none{margin:6px 0 0;font-size:13px;color:#8a8178;}
-  .cl-tools{display:none;gap:8px;align-items:center;flex-wrap:wrap;} .cl-zoomhint{font-size:12px;color:#8a8178;}
-  .cl-grid.focus{grid-template-columns:1fr;}
-  .cl-grid.focus .cl-tile{display:none;}
-  .cl-grid.focus .cl-tile.on{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto 1fr auto;cursor:default;}
-  .cl-grid.focus .cl-tile.on .cl-scr-wrap{grid-column:1;grid-row:1 / 4;aspect-ratio:auto;min-height:60vh;cursor:zoom-in;}
-  .cl-grid.focus .cl-tile.on .cl-scr-wrap.zoomed{cursor:grab;}
-  .cl-grid.focus .cl-tile.on .cl-meta{grid-column:2;grid-row:1;} .cl-grid.focus .cl-tile.on .cl-pnl{font-size:40px;}
-  .cl-grid.focus .cl-tile.on .cl-pos{grid-column:2;grid-row:2;overflow:auto;}
-  .cl-grid.focus .cl-tile.on .cl-tools{display:flex;grid-column:2;grid-row:3;}
-  .cl-grid.focus .cl-tile.on .cl-cam{position:absolute;right:12px;top:12px;bottom:auto;width:24%;}
-  #cl-team{position:fixed;left:16px;bottom:16px;z-index:9990;width:290px;background:var(--panel, #15161a);color:var(--text, #f1ece4);border:1px solid #f06429;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;}
-  #cl-team header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f06429;color:#14110f;border-radius:13px 13px 0 0;font-weight:700;}
-  #cl-team header button{background:none;border:none;color:#14110f;font-size:18px;line-height:1;cursor:pointer;padding:0 4px;}
-  #cl-team.min .clt-body{display:none;}
-  .clt-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px;} .clt-body p{margin:0;}
-  .clt-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;} .clt-row b{font-size:15px;}
-  #clt-pnl{font-size:20px;} #cl-team .up{color:var(--long, #31c882);} #cl-team .down{color:var(--short, #f0546a);}
-  .clt-rules{font-size:12px;color:var(--text-faint, #8a8178);}
-  .clt-teams{display:flex;flex-direction:column;gap:6px;}
-  #cl-team .clt-body button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--border-soft, #3a322c);background:var(--panel-2, #1f1f24);color:inherit;cursor:pointer;text-align:left;}
-  #cl-team .clt-body button:disabled{opacity:.45;cursor:not-allowed;}
-  #cl-team .clt-share{background:#f06429 !important;color:#14110f !important;border-color:#f06429 !important;font-weight:600;text-align:center !important;}
-  #cl-team .clt-share.ok{background:transparent !important;color:var(--long, #31c882) !important;border-color:var(--long, #31c882) !important;}
-  .clt-err{color:var(--short, #f0546a);}
-  @media (max-width:900px){ .cl-grid{grid-template-columns:1fr;} .cl-board{flex-direction:column;} .cl-lobby{grid-template-columns:1fr;} }
+  .clr-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%, rgba(240,100,41,.18), transparent 60%),radial-gradient(800px 520px at 100% 0%, rgba(61,139,255,.14), transparent 60%),radial-gradient(900px 600px at 50% 120%, rgba(181,124,255,.12), transparent 60%),#07080b;}
+  .clr-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 40%, #000 30%, transparent 80%);}
+  .clr-top{grid-row:1;}
+  .clr-lobby{grid-row:2;} .clr-grid{grid-row:3;} .clr-bottom{grid-row:4;}
+  .clr-top{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:18px;}
+  .clr-brand{display:flex;align-items:center;gap:12px;min-width:0;}
+  .clr-brand b{display:block;font-size:20px;letter-spacing:-.01em;} .clr-brand small{color:var(--mute);font-size:12px;letter-spacing:.04em;}
+  .clr-mark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#F06429,#d9431a);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;box-shadow:0 6px 24px rgba(240,100,41,.35);flex:none;}
+  .clr-live{margin-left:6px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;background:rgba(255,255,255,.08);color:var(--mute);}
+  #cl-regie.running .clr-live{background:#e5263f;color:#fff;animation:clrPulse 1.6s ease-in-out infinite;}
+  @keyframes clrPulse{50%{box-shadow:0 0 0 6px rgba(229,38,63,.0), 0 0 18px rgba(229,38,63,.6);}}
+  .clr-timer{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:240px;}
+  .clr-timer b{font-size:54px;line-height:1;font-weight:700;letter-spacing:-.02em;}
+  .clr-timer span{font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;}
+  .clr-prog{display:block;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;}
+  .clr-prog u{display:block;height:100%;width:0;background:linear-gradient(90deg,#F06429,#ffb35c);transition:width .3s linear;}
+  #cl-regie.hurry .clr-timer b{color:#f0546a;animation:clrBeat 1s ease-in-out infinite;}
+  @keyframes clrBeat{50%{transform:scale(1.05);}}
+  .clr-mkt{justify-self:end;display:flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);}
+  .clr-mkt:empty{visibility:hidden;} .clr-mkt small{color:var(--mute);font-weight:700;letter-spacing:.08em;} .clr-mkt b{font-size:18px;}
+  .clr-gear{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:16px;opacity:.45;}
+  .clr-gear:hover{opacity:1;color:var(--ink);}
+  /* Salle d'attente */
+  .clr-lobby{display:none;align-items:center;gap:20px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);}
+  #cl-regie.lobby .clr-lobby{display:flex;}
+  .clr-qr{width:96px;height:96px;padding:6px;border-radius:12px;background:#fff;flex:none;} .clr-qr svg{width:100%;height:100%;display:block;}
+  .clr-join{display:flex;flex-direction:column;gap:3px;min-width:0;} .clr-join small{color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-size:11px;}
+  .clr-join>b{font-size:22px;word-break:break-all;} .clr-join span{color:var(--mute);font-size:13px;} .clr-join span b{color:var(--ink);}
+  .clr-rules{margin-left:auto;display:flex;gap:10px;}
+  .clr-rules span{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--mute);font-size:11px;}
+  .clr-rules b{font-size:20px;color:var(--ink);}
+  /* Stations */
+  .clr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-height:0;}
+  .clr-grid.spot{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));}
+  .clr-grid.spot .clr-st.on{grid-column:1;grid-row:1 / 3;order:-1;}
+  .clr-st{--c:#F06429;position:relative;display:flex;flex-direction:column;min-height:0;border-radius:20px;background:linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, rgba(20,21,26,.85)), rgba(14,15,19,.92));border:1px solid color-mix(in srgb, var(--c) 30%, transparent);box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;cursor:pointer;transition:border-color .3s, box-shadow .3s, transform .3s;}
+  .clr-st::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c);}
+  .clr-st.lead{border-color:var(--c);box-shadow:0 0 0 1px var(--c), 0 0 42px color-mix(in srgb, var(--c) 45%, transparent);}
+  .clr-st.stale{filter:saturate(.4) brightness(.8);}
+  .clr-st-head{display:flex;align-items:center;gap:10px;padding:12px 14px 8px;}
+  .clr-medal{min-width:36px;padding:3px 8px;border-radius:8px;text-align:center;font-weight:800;font-size:13px;background:rgba(255,255,255,.08);}
+  .clr-medal:empty{display:none;}
+  .clr-st.lead .clr-medal{background:linear-gradient(135deg,#ffd76a,#e0a526);color:#2b1d00;}
+  .clr-name{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .clr-mic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06);color:var(--mute);}
+  .clr-mic.on{background:color-mix(in srgb, var(--c) 30%, transparent);color:#fff;box-shadow:0 0 0 2px var(--c);}
+  .clr-screen{position:relative;flex:1;min-height:120px;margin:0 12px;border-radius:12px;background:#000;overflow:hidden;}
+  .clr-screen .cl-scr{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;}
+  .clr-screen.zoomed{cursor:grab;} .clr-screen.zoomed:active{cursor:grabbing;}
+  .clr-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:13px;background:repeating-linear-gradient(135deg, rgba(255,255,255,.02) 0 12px, transparent 12px 24px);}
+  .clr-wait span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.05);}
+  .clr-wait p{margin:0;}
+  .clr-st.has-scr .clr-wait{display:none;}
+  .clr-cam{position:absolute;right:10px;bottom:10px;width:clamp(70px, 26%, 150px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#111;border:3px solid var(--c);box-shadow:0 8px 30px rgba(0,0,0,.6);cursor:zoom-in;z-index:2;transition:transform .2s;}
+  .clr-cam:hover{transform:scale(1.04);}
+  .clr-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);}
+  .clr-cam-off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:10px;color:var(--mute);padding:8px;}
+  .clr-st.has-cam .clr-cam-off{display:none;}
+  .clr-st:not(.has-cam) .clr-cam{width:clamp(56px, 18%, 90px);opacity:.75;}
+  .clr-grid.spot .clr-st.on .clr-cam{width:clamp(110px, 18%, 220px);}
+  .cl-aud{display:none;}
+  .clr-st-body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;}
+  .clr-score{display:flex;align-items:center;gap:12px;}
+  .clr-pnl{font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap;}
+  .clr-spark{flex:1;height:40px;min-width:0;}
+  .clr-spark-l{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;}
+  .clr-spark-a{fill:color-mix(in srgb, var(--c) 18%, transparent);stroke:none;}
+  .clr-stats{display:flex;gap:16px;flex-wrap:wrap;}
+  .clr-stats span{display:flex;flex-direction:column;gap:1px;} .clr-stats small{color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.08em;} .clr-stats b{font-size:14px;}
+  .clr-chips{display:flex;gap:6px;flex-wrap:wrap;min-height:24px;}
+  .clr-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:8px;font-size:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);}
+  .clr-chip b{font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:4px;}
+  .clr-chip.l b{background:rgba(49,200,130,.18);color:#31c882;} .clr-chip.s b{background:rgba(240,84,106,.18);color:#f0546a;}
+  .clr-chip em{font-style:normal;} .clr-chip.none{color:var(--mute);}
+  .clr-grid.spot .clr-st:not(.on) .clr-stats, .clr-grid.spot .clr-st:not(.on) .clr-chips{display:none;}
+  .clr-grid.spot .clr-st:not(.on) .clr-pnl{font-size:28px;}
+  .clr-grid.spot .clr-st.on .clr-pnl{font-size:52px;}
+  /* Bas : course + fil */
+  .clr-bottom{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;}
+  .clr-race, .clr-feed{padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);}
+  .clr-lane{--c:#F06429;display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:12px;height:26px;}
+  .clr-lane b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .clr-lane>span{text-align:right;font-weight:700;}
+  .clr-track{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.05);}
+  .clr-zero{position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(255,255,255,.25);}
+  .clr-track u{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c);box-shadow:0 0 14px color-mix(in srgb, var(--c) 60%, transparent);transition:width .6s cubic-bezier(.2,.8,.2,1);}
+  .clr-feed{display:flex;flex-direction:column;gap:4px;overflow:hidden;max-height:112px;}
+  .clr-feed p{--c:#fff;margin:0;display:flex;align-items:center;gap:8px;font-size:13px;color:#d9d3c9;}
+  .clr-feed p i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;}
+  .clr-feed p span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .clr-feed time{color:var(--mute);font-size:11px;font-family:var(--mono, monospace);}
+  .clr-feed p.new{animation:clrIn .5s ease-out;color:#fff;font-weight:600;}
+  .clr-feed p.idle{color:var(--mute);}
+  @keyframes clrIn{from{opacity:0;transform:translateY(-6px);}}
+  #cl-regie.lobby .clr-bottom{display:none;}
+  /* Tiroir admin */
+  .clr-drawer{position:absolute;top:0;right:0;bottom:0;width:min(380px, 92vw);z-index:5;padding:16px;display:flex;flex-direction:column;gap:12px;background:rgba(12,13,17,.97);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .25s ease;overflow:auto;}
+  #cl-regie.admin .clr-drawer{transform:none;}
+  .clr-drawer header{display:flex;justify-content:space-between;align-items:center;} .clr-drawer header b{font-size:16px;}
+  .clr-drawer button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;}
+  .clr-drawer button:hover{background:rgba(255,255,255,.1);}
+  .clr-drawer button.pri{background:#F06429;border-color:#F06429;color:#fff;font-weight:700;}
+  .clr-drawer button.off{background:rgba(240,84,106,.18);border-color:#f0546a;color:#ffb3bf;}
+  .clr-dr-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .clr-dr-set{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,.03);}
+  .clr-dr-set label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute);}
+  .clr-dr-set label:nth-child(-n+3){grid-column:1 / -1;}
+  .clr-dr-set input{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#0b0c0f;color:var(--ink);font:inherit;font-size:13px;}
+  .clr-dr-set button{grid-column:1 / -1;}
+  .clr-dr-team{--c:#F06429;display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;padding:10px;border-radius:12px;background:rgba(255,255,255,.03);border-left:3px solid var(--c);margin-bottom:8px;}
+  .clr-dr-team i{width:10px;height:10px;border-radius:50%;background:var(--c);} .clr-dr-team span{grid-column:1 / -1;font-size:12px;color:var(--mute);}
+  .clr-dr-team button{font-size:12px;padding:6px 8px;}
+  .clr-dr-team button:nth-of-type(1){grid-column:1 / -1;}
+  .clr-dr-tip{margin:auto 0 0;font-size:11px;color:var(--mute);line-height:1.5;}
+  /* Caméra plein écran */
+  .clr-camfull{--c:#F06429;position:absolute;inset:0;z-index:6;background:#000;display:flex;align-items:center;justify-content:center;cursor:zoom-out;animation:clrFade .2s ease-out;}
+  .clr-camfull[hidden]{display:none;}
+  .clr-camfull video{width:100%;height:100%;object-fit:contain;transform:scaleX(-1);}
+  .clr-lower{position:absolute;left:40px;bottom:40px;display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:16px;background:rgba(10,10,14,.75);backdrop-filter:blur(10px);border-left:5px solid var(--c);}
+  .clr-lower b{font-size:28px;} .clr-lower span{font-size:24px;font-family:var(--mono, monospace);color:#d9d3c9;}
+  .clr-lower i{display:none;}
+  .clr-hint{position:absolute;top:20px;right:24px;margin:0;font-size:12px;color:rgba(255,255,255,.5);}
+  @keyframes clrFade{from{opacity:0;}}
+  /* Overlays : compte à rebours, victoire */
+  .clr-ov{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle, rgba(7,8,11,.6), rgba(7,8,11,.92));backdrop-filter:blur(6px);}
+  .clr-ov[hidden]{display:none;}
+  .clr-ov.count b{font-size:220px;line-height:1;font-weight:800;color:#fff;text-shadow:0 0 60px rgba(240,100,41,.7);animation:clrPop 1s ease-out infinite;}
+  .clr-ov.count.go b{font-size:150px;color:#F06429;animation:clrPop .7s ease-out;}
+  .clr-ov.count span{font-size:18px;color:var(--mute);letter-spacing:.2em;text-transform:uppercase;}
+  @keyframes clrPop{0%{transform:scale(1.35);opacity:0;}30%{opacity:1;}100%{transform:scale(1);}}
+  .clr-ov.win{--c:#F06429;}
+  .clr-ov.win small{font-size:16px;letter-spacing:.3em;text-transform:uppercase;color:#ffd76a;}
+  .clr-ov.win>b{font-size:72px;letter-spacing:-.02em;text-shadow:0 0 50px color-mix(in srgb, var(--c) 70%, transparent);}
+  .clr-ov.win>span{font-size:48px;color:#31c882;font-weight:700;}
+  .clr-podium{display:flex;flex-direction:column;gap:8px;margin:14px 0;min-width:420px;}
+  .clr-podium p{--c:#fff;margin:0;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.05);border-left:4px solid var(--c);font-size:18px;}
+  .clr-podium i{font-style:normal;font-weight:800;width:24px;} .clr-podium em{margin-left:auto;font-style:normal;}
+  .clr-ov.win button{padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#f4efe6;cursor:pointer;font:inherit;}
+  @media (max-width: 900px){ #cl-regie{overflow:auto;grid-template-rows:none;} .clr-top, .clr-lobby, .clr-grid, .clr-bottom{grid-row:auto;} .clr-grid, .clr-grid.spot, .clr-bottom{grid-template-columns:1fr;grid-template-rows:none;} .clr-grid.spot .clr-st.on{grid-row:auto;} .clr-top{grid-template-columns:1fr auto;} .clr-mkt{display:none;} .clr-screen{min-height:200px;} .clr-rules{display:none;} }
+  /* ===== Équipe : mode compète verrouillé ===== */
+  body.cl-lock{--clc:#F06429;}
+  body.cl-lock #sidebar, body.cl-lock header.topbar, body.cl-lock #mobile-tabbar, body.cl-lock .live-banner, body.cl-lock .challenge-banner, body.cl-lock .recovery-banner, body.cl-lock #app-version-tag, body.cl-lock #easy-term{display:none !important;}
+  body.cl-lock #app{padding-left:0 !important;padding-top:72px;}
+  body.cl-lock #view-terminal .terminal-grid{display:grid !important;}
+  #cl-hud{position:fixed;top:0;left:0;right:0;z-index:9000;height:64px;display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:16px;padding:0 18px;color:#f4efe6;font-family:var(--sans, system-ui, sans-serif);background:linear-gradient(90deg, color-mix(in srgb, var(--clc) 22%, #0c0d11), #0c0d11 45%);border-bottom:2px solid var(--clc);box-shadow:0 8px 30px rgba(0,0,0,.3);}
+  #cl-hud .num{font-family:var(--mono, monospace);font-variant-numeric:tabular-nums;}
+  #cl-hud .up{color:#31c882;} #cl-hud .down{color:#f0546a;}
+  #cl-hud .clr-mark{width:38px;height:38px;font-size:12px;}
+  .clh-brand{display:flex;align-items:center;gap:10px;min-width:0;} .clh-brand b{display:block;font-size:15px;} .clh-brand small{color:var(--clc);font-weight:700;font-size:13px;filter:brightness(1.3);}
+  .clh-time{display:flex;flex-direction:column;align-items:center;} .clh-time b{font-size:30px;line-height:1;font-weight:700;} .clh-time span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a948a;}
+  body.cl-hurry .clh-time b{color:#f0546a;animation:clrBeat 1s ease-in-out infinite;}
+  .clh-score{justify-self:end;display:flex;align-items:baseline;gap:8px;} .clh-score small{color:#9a948a;font-size:11px;text-transform:uppercase;letter-spacing:.08em;} .clh-score b{font-size:24px;font-weight:700;}
+  .clh-rank{padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:12px;font-weight:700;}
+  .clh-acts{display:flex;gap:8px;}
+  .clh-acts button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#f4efe6;font:inherit;font-size:13px;cursor:pointer;}
+  .clh-acts button:hover{background:rgba(255,255,255,.1);}
+  .clh-mic.on{background:var(--clc);border-color:var(--clc);color:#fff;}
+  .clh-mic.locked{background:rgba(240,84,106,.15);border-color:#f0546a;color:#ffb3bf;}
+  .clh-share.on{border-color:#31c882;color:#31c882;}
+  .clh-share.on::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5263f;animation:clrPulse 1.6s infinite;}
+  #cl-gate{position:fixed;inset:64px 0 0 0;z-index:8999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(900px 600px at 50% 0%, color-mix(in srgb, var(--clc) 25%, transparent), transparent 70%), rgba(7,8,11,.94);backdrop-filter:blur(8px);color:#f4efe6;font-family:var(--sans, system-ui, sans-serif);overflow:auto;}
+  #cl-gate[hidden]{display:none;}
+  #cl-gate .num{font-family:var(--mono, monospace);} #cl-gate .up{color:#31c882;} #cl-gate .down{color:#f0546a;}
+  .clg-card{width:min(560px, 100%);padding:30px;border-radius:22px;background:rgba(18,19,24,.9);border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;}
+  .clg-card.wide{width:min(820px, 100%);}
+  .clg-kick{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a948a;font-weight:700;}
+  .clg-card h2{margin:8px 0 10px;font-size:34px;letter-spacing:-.02em;} .clg-card>p{color:#bdb5aa;margin:0 0 14px;}
+  .clg-card button{padding:11px 18px;border-radius:12px;border:0;background:var(--clc);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:4px;}
+  .clg-card button.clg-ghost{background:transparent;border:1px solid rgba(255,255,255,.15);color:#bdb5aa;font-weight:500;}
+  .clg-teams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;}
+  .clg-teams button{--c:#F06429;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 12px;margin:0;border-radius:16px;background:linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, #15161b), #111216);border:1px solid color-mix(in srgb, var(--c) 45%, transparent);transition:transform .15s, box-shadow .15s;}
+  .clg-teams button:hover:not([disabled]){transform:translateY(-3px);box-shadow:0 10px 30px color-mix(in srgb, var(--c) 35%, transparent);}
+  .clg-teams button[disabled]{opacity:.35;cursor:not-allowed;}
+  .clg-teams i{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:0 0 24px var(--c);}
+  .clg-teams b{font-size:17px;} .clg-teams span{font-size:12px;color:#bdb5aa;font-weight:500;}
+  .clg-steps{list-style:none;padding:0;margin:18px 0;text-align:left;display:flex;flex-direction:column;gap:10px;counter-reset:s;}
+  .clg-steps li{position:relative;padding:12px 14px 12px 50px;border-radius:14px;background:rgba(255,255,255,.04);counter-increment:s;}
+  .clg-steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-weight:700;font-size:12px;}
+  .clg-steps li.ok::before{content:"✓";background:#31c882;color:#06210f;}
+  .clg-steps b{display:block;font-size:15px;} .clg-steps span{display:block;font-size:13px;color:#9a948a;margin-top:2px;}
+  .clg-steps button{margin:10px 0 0;}
+  .clg-wait{color:#bdb5aa;font-size:14px;animation:clrBlink 2s ease-in-out infinite;}
+  @keyframes clrBlink{50%{opacity:.45;}}
+  .clg-count{display:flex;flex-direction:column;align-items:center;}
+  .clg-count b{font-size:240px;line-height:1;font-weight:800;text-shadow:0 0 70px var(--clc);animation:clrPop 1s ease-out infinite;}
+  .clg-count span{letter-spacing:.2em;text-transform:uppercase;color:#9a948a;}
+  .clg-big{font-size:56px;font-weight:800;margin:6px 0 14px !important;}
+  .clg-podium{display:flex;flex-direction:column;gap:8px;text-align:left;}
+  .clg-podium p{--c:#fff;margin:0;display:flex;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border-left:4px solid var(--c);}
+  .clg-podium i{font-style:normal;font-weight:800;} .clg-podium em{margin-left:auto;font-style:normal;}
+  .clg-note{font-size:12px;color:#9a948a;margin-top:14px !important;}
+  #cl-team{position:fixed;right:16px;bottom:16px;z-index:9000;width:300px;border-radius:16px;background:#121318;color:#f4efe6;border:1px solid rgba(240,100,41,.5);box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:var(--sans, system-ui, sans-serif);overflow:hidden;}
+  #cl-team header{padding:10px 14px;background:#F06429;color:#fff;font-weight:700;} #cl-team .clt-body{padding:12px 14px;font-size:13px;} #cl-team p{margin:0;}
+  @media (max-width: 760px){ #cl-hud{grid-template-columns:1fr auto;height:auto;padding:8px 12px;} .clh-score, .clh-acts{grid-column:1 / -1;justify-self:stretch;} #cl-gate{inset:120px 0 0 0;} body.cl-lock #app{padding-top:130px;} .clg-teams{grid-template-columns:1fr;} }
 </style>
 </head>
 <body data-view="terminal">
@@ -7706,7 +7840,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v3891 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v3900 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -8700,6 +8834,7 @@ function easyTrade(side){
   if (!(entry>0)){ msg.textContent = "Prix indisponible, réessaie dans un instant."; return; }
   const amt = parseFloat(document.getElementById("easy-amt").value);
   if (!(amt>=10)){ msg.textContent = "Mets au moins 10 $."; return; }
+  { const clb = typeof clOrderBlock==="function" ? clOrderBlock(amt, 1) : ""; if (clb){ msg.textContent = clb; return; } }
   const fee = amt*TAKER_FEE_RATE;
   if (amt+fee > freeBalance()){ msg.textContent = "Pas assez d'argent disponible : il te reste "+fmtMoney(Math.max(0, freeBalance()))+"."; return; }
   const prot = document.getElementById("easy-prot").checked;
@@ -30497,53 +30632,66 @@ function ptQrSvg(text){
   return '<svg viewBox="0 0 '+(N+2*q)+' '+(N+2*q)+'" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
 }
 
-// ---------- Compète live (v3890) ----------
+// ---------- Compète live (v3900) ----------
 // Un admin crée une compète (code à 6 chiffres) et l'affiche en régie
-// (?compete=CODE&regie=1) : les 3 écrans et les 3 caméras des équipes en
-// direct (WebRTC, signalisation par Firestore), le classement, les positions,
-// un clic pour zoomer sur une équipe. Chaque équipe ouvre ?compete=CODE sur son
-// ordinateur, choisit son équipe et partage son écran et sa caméra. Pendant la
-// compète : levier x5 max et exposition plafonnée (capital × levier), score =
-// gain en $ depuis le départ (équité). À la fin, les positions sont fermées.
+// (?compete=CODE&regie=1) : écran de stream « plateau TV » avec les 3 équipes
+// (écran partagé, caméra ronde, gain, courbe, positions), le chrono, le
+// classement en course et un fil d'événements. Les contrôles admin sont dans
+// un tiroir (bouton discret ou touche H) pour garder le stream propre.
+// Chaque équipe ouvre ?compete=CODE : Paper Tape passe en mode compète
+// verrouillé (terminal seul, bandeau de compète, pas d'autre page), choisit son
+// équipe, partage écran + caméra + micro (WebRTC, signalisation Firestore).
+// Micro coupable par l'équipe et par la régie. Levier x5 max, exposition
+// plafonnée (capital × levier), score = gain en $ depuis le départ.
 // Firestore : comp/{code} (admin), comp/{code}/teams/{tid} (l'équipe),
-// comp/{code}/rtc/{tid} + /cand (offre/réponse WebRTC et candidats ICE).
+// comp/{code}/rtc/{tid} + /cand (WebRTC, micro, reconnexion).
 const CL_TEAMS0 = ["Cerine & Jeanne", "Raph & Gabriel", "Arthur & Ruben"];
+const CL_COLORS = {t1:"#F06429", t2:"#3D8BFF", t3:"#B57CFF"};
 const CL_ICE = {iceServers:[{urls:["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"]}]};
-const CL = {code:null, role:null, doc:null, teams:{}, tid:null, unsub:[], pcs:{}, focus:null, zoom:{}, built:false,
-  local:{scr:null, cam:null, pc:null, sess:null, unsub:[], state:"", lastWant:0}, eq0:null, finDone:false, pubT:0, tick:0, joining:false, err:""};
+const CL = {code:null, role:null, doc:null, teams:{}, rtc:{}, tid:null, unsub:[], pcs:{}, focus:null, zoom:{}, built:false,
+  local:{scr:null, cam:null, mic:null, pc:null, sess:null, unsub:[], state:"", lastWant:0, micOn:false, adminMute:false, wantUnsub:null},
+  eq0:null, finDone:false, pubT:0, tick:0, err:"", hist:{}, histT:0, events:[], prevPos:{}, lead:null, camFull:null, admin:false, gateMin:false, goShown:0};
 function clRef(c){ return db.collection("comp").doc(String(c || CL.code)); }
 function clRtc(tid){ return clRef().collection("rtc").doc(tid); }
 function clUrl(c){ return location.origin + location.pathname + "?compete=" + c; }
 function clTeamsList(){ return (CL.doc && Array.isArray(CL.doc.teams) && CL.doc.teams.length) ? CL.doc.teams : CL_TEAMS0.map((n,i)=>({id:"t"+(i+1), name:n})); }
 function clTeamName(tid){ const t = clTeamsList().find(x=>x.id===tid); return t ? t.name : tid; }
+function clColor(tid){ return CL_COLORS[tid] || "#F06429"; }
 function clLeft(){ const d = CL.doc; if (!d || d.status!=="running" || !d.startAt) return null; return Math.max(0, d.startAt + (d.durMin||20)*60e3 - Date.now()); }
 function clPre(){ const d = CL.doc; return d && d.status==="running" && d.startAt && Date.now() < d.startAt ? d.startAt - Date.now() : 0; }
 function clFmtT(ms){ const s = Math.ceil(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2, "0"); }
 function clExposure(){ return state.positions.reduce((s,p)=>s+(+p.notional||0), 0); }
 function clLevCap(){ return (CL.role==="team" && CL.tid && CL.doc && CL.doc.status!=="done") ? (CL.doc.lev||5) : 0; }
-// Garde-fou appelé par submitOrder / submitLimitOrder : "" = ordre autorisé.
-function clOrderBlock(notional){
+// Garde-fou appelé par submitOrder / submitLimitOrder / easyTrade : "" = ordre autorisé.
+function clOrderBlock(notional, lev){
   if (CL.role!=="team" || !CL.tid || !CL.doc) return "";
-  const d = CL.doc;
+  const d = CL.doc, L = lev==null ? leverage : lev;
   if (d.status==="lobby" || clPre()>0) return "Compète : attends le départ pour trader.";
   if (d.status==="done" || clLeft()===0) return "Compète terminée : plus d'ordre possible.";
-  if (leverage > (d.lev||5)) return "Compète : levier x"+(d.lev||5)+" maximum.";
+  if (L > (d.lev||5)) return "Compète : levier x"+(d.lev||5)+" maximum.";
   const max = (d.cap||10000)*(d.lev||5);
   if (clExposure() + notional > max + 0.01) return "Compète : exposition max "+fmtMoney(max)+" (capital "+fmtMoney(d.cap||10000)+" × x"+(d.lev||5)+"), déjà "+fmtMoney(clExposure())+" ouverts.";
   return "";
 }
+function clLocked(){ return document.body.classList.contains("cl-lock"); }
 function clStop(){
   CL.unsub.forEach(u=>{ try{ u(); }catch(e){} }); CL.unsub = [];
   Object.values(CL.pcs).forEach(x=>{ try{ x.unsub && x.unsub(); x.pc.close(); }catch(e){} }); CL.pcs = {};
   clLocalStop();
   clearInterval(CL.tick); CL.tick = 0;
-  const r = document.getElementById("cl-regie"); if (r) r.remove();
-  const t = document.getElementById("cl-team"); if (t) t.remove();
-  document.body.classList.remove("cl-on");
-  Object.assign(CL, {code:null, role:null, doc:null, teams:{}, tid:null, focus:null, zoom:{}, built:false, eq0:null, finDone:false});
+  ["cl-regie", "cl-team", "cl-hud", "cl-gate"].forEach(id=>{ const el = document.getElementById(id); if (el) el.remove(); });
+  document.body.classList.remove("cl-on", "cl-lock");
+  document.removeEventListener("keydown", clRegieKey);
+  Object.assign(CL, {code:null, role:null, doc:null, teams:{}, rtc:{}, tid:null, focus:null, zoom:{}, built:false, eq0:null, finDone:false,
+    hist:{}, events:[], prevPos:{}, lead:null, camFull:null, admin:false, gateMin:false});
   if (typeof enforceLeverageAccess==="function") enforceLeverageAccess();
 }
 function clSignedIn(){ return !!(gqCanSync() && accountDocExists); }
+const CL_IC = {
+  mic:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  micOff:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v3M4 4l16 16"/></svg>',
+  scr:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
+};
 
 // ===== Admin : créer la compète =====
 async function clCreate(){
@@ -30561,123 +30709,223 @@ async function clCreate(){
   }catch(e){ appToast("Création refusée : déploie les règles Firestore de la compète (SERVER_SETUP.md)."); return; }
   try{ const u = new URL(location.href); u.searchParams.set("compete", code); u.searchParams.set("regie", "1"); history.replaceState(null, "", u.pathname+u.search+u.hash); }catch(e){}
   clOpenRegie(code);
+  CL.admin = true;
 }
 
-// ===== Régie =====
+// ===================== Régie (écran de stream) =====================
 function clOpenRegie(code){
   clStop();
   CL.code = code; CL.role = "regie";
   document.body.classList.add("cl-on");
-  CL.unsub.push(clRef().onSnapshot(s=>{ CL.doc = s.exists ? s.data() : null; clRegiePaint(true); }, e=>{ CL.err = "Lecture refusée (règles Firestore ?)"; clRegiePaint(true); }));
-  CL.unsub.push(clRef().collection("teams").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if (ch.type==="removed") delete CL.teams[ch.doc.id]; else CL.teams[ch.doc.id] = ch.doc.data(); }); clRegiePaint(false); }));
-  CL.unsub.push(clRef().collection("rtc").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if (ch.type!=="removed") clRegieOffer(ch.doc.id, ch.doc.data()); }); }));
-  CL.tick = setInterval(()=>{ clRegieTick(); }, 500);
+  CL.unsub.push(clRef().onSnapshot(s=>{ const prev = CL.doc ? CL.doc.status : null; CL.doc = s.exists ? s.data() : null; if (CL.doc && prev && prev!==CL.doc.status) clEvt(null, CL.doc.status==="running" ? "Départ de la compète !" : CL.doc.status==="done" ? "Fin de la compète" : "Nouvelle manche"); if (CL.doc && CL.doc.status==="lobby"){ CL.hist = {}; } clRegiePaint(true); }, ()=>{ CL.err = "Lecture refusée (règles Firestore ?)"; clRegiePaint(true); }));
+  CL.unsub.push(clRef().collection("teams").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if (ch.type==="removed") delete CL.teams[ch.doc.id]; else { clDiffPos(ch.doc.id, ch.doc.data()); CL.teams[ch.doc.id] = ch.doc.data(); } }); clRegiePaint(false); }));
+  CL.unsub.push(clRef().collection("rtc").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if (ch.type==="removed") return; CL.rtc[ch.doc.id] = ch.doc.data(); clRegieOffer(ch.doc.id, ch.doc.data()); }); clRegiePaint(false); }));
+  CL.tick = setInterval(clRegieTick, 250);
+}
+function clEvt(tid, txt){ CL.events.unshift({tid, txt, at:Date.now()}); CL.events = CL.events.slice(0, 8); clFeedPaint(); }
+function clDiffPos(tid, d){
+  const old = CL.prevPos[tid] || {}, now = {};
+  (Array.isArray(d.pos) ? d.pos : []).forEach(p=>{ now[p.s+"|"+p.d] = p; });
+  const name = clTeamName(tid);
+  if (CL.doc && CL.doc.status==="running"){
+    Object.keys(now).forEach(k=>{ if (!old[k]){ const p = now[k]; clEvt(tid, name+" ouvre un "+(p.d==="long" ? "LONG" : "SHORT")+" "+p.s+" x"+Math.round(p.l)+" ("+fmtMoney(p.n)+")"); } });
+    Object.keys(old).forEach(k=>{ if (!now[k]){ const p = old[k]; clEvt(tid, name+" ferme son "+(p.d==="long" ? "long" : "short")+" "+p.s+" ("+fmtMoneySigned(p.u||0)+")"); } });
+  }
+  CL.prevPos[tid] = now;
+}
+function clRanking(){
+  return clTeamsList().map(t=>{ const d = CL.teams[t.id] || {}; return {id:t.id, name:t.name, d, pnl:typeof d.pnl==="number" ? d.pnl : null}; })
+    .sort((a,b)=>(b.pnl==null ? -1e15 : b.pnl)-(a.pnl==null ? -1e15 : a.pnl));
 }
 function clRegieBuild(){
   const root = document.createElement("div"); root.id = "cl-regie";
   root.innerHTML =
-    '<header class="cl-head"><div class="cl-brand"><b>EDB</b><span>Compète de Noël</span></div>'+
-      '<div class="cl-clock"><b id="cl-clock">20:00</b><span id="cl-status">En attente</span></div>'+
-      '<div class="cl-ctrl"><button type="button" data-cl="start">Démarrer</button><button type="button" data-cl="stop">Arrêter</button><button type="button" data-cl="reset">Nouvelle manche</button><button type="button" data-cl="fs">Plein écran</button><button type="button" data-cl="quit">Quitter</button></div></header>'+
-    '<div class="cl-lobby" id="cl-lobby"></div>'+
-    '<div class="cl-board" id="cl-board"></div>'+
-    '<div class="cl-grid" id="cl-grid">'+clTeamsList().map(t=>
-      '<section class="cl-tile" data-tid="'+t.id+'">'+
-        '<div class="cl-scr-wrap"><video class="cl-scr" autoplay playsinline muted></video><p class="cl-wait">En attente du partage d’écran…</p>'+
-          '<video class="cl-cam" autoplay playsinline muted></video><span class="cl-rank"></span></div>'+
-        '<div class="cl-meta"><div><h3 class="cl-name"></h3><span class="cl-sub"></span></div><div class="cl-pnl num">—</div></div>'+
-        '<div class="cl-pos"></div>'+
-        '<div class="cl-tools"><button type="button" data-cl="renew" data-tid="'+t.id+'">Reconnecter</button><button type="button" data-cl="free" data-tid="'+t.id+'">Libérer l’équipe</button><button type="button" data-cl="back">← Toutes les équipes</button><span class="cl-zoomhint">Molette : zoomer · glisser : se déplacer · double-clic : 100 %</span></div>'+
-      '</section>').join("")+'</div>';
+    '<div class="clr-bg"></div>'+
+    '<header class="clr-top">'+
+      '<div class="clr-brand"><span class="clr-mark">EDB</span><div><b>Compète de Noël</b><small>École de la Bourse · Paper Tape</small></div><span class="clr-live" id="clr-live">EN ATTENTE</span></div>'+
+      '<div class="clr-timer"><b id="clr-time" class="num">20:00</b><span id="clr-sub">Levier x5 max</span><i class="clr-prog"><u id="clr-prog"></u></i></div>'+
+      '<div class="clr-mkt" id="clr-mkt"></div>'+
+      '<button type="button" class="clr-gear" data-cl="admin" title="Régie (touche H)">⚙</button>'+
+    '</header>'+
+    '<div class="clr-lobby" id="clr-lobby"></div>'+
+    '<div class="clr-grid" id="clr-grid">'+clTeamsList().map((t,i)=>
+      '<section class="clr-st" data-tid="'+t.id+'" style="--c:'+clColor(t.id)+'">'+
+        '<div class="clr-st-head"><span class="clr-medal"></span><h3 class="clr-name"></h3><span class="clr-mic" title="Micro"></span></div>'+
+        '<div class="clr-screen"><video class="cl-scr" autoplay playsinline muted></video><div class="clr-wait"><span>'+CL_IC.scr+'</span><p>En attente du partage d’écran</p></div>'+
+          '<div class="clr-cam" title="Double-clic : caméra en grand"><video class="cl-cam" autoplay playsinline muted></video><span class="clr-cam-off">Pas de caméra</span></div><audio class="cl-aud" autoplay></audio></div>'+
+        '<div class="clr-st-body"><div class="clr-score"><b class="clr-pnl num">—</b><svg class="clr-spark" viewBox="0 0 200 48" preserveAspectRatio="none"><path class="clr-spark-a"/><path class="clr-spark-l"/></svg></div>'+
+          '<div class="clr-stats"></div><div class="clr-chips"></div></div>'+
+      '</section>').join("")+'</div>'+
+    '<footer class="clr-bottom"><div class="clr-race" id="clr-race"></div><div class="clr-feed" id="clr-feed"></div></footer>'+
+    '<aside class="clr-drawer" id="clr-drawer"></aside>'+
+    '<div class="clr-camfull" id="clr-camfull" hidden><video autoplay playsinline muted></video><div class="clr-lower"><i></i><b></b><span></span></div><p class="clr-hint">Double-clic pour revenir</p></div>'+
+    '<div class="clr-ov" id="clr-ov" hidden></div>';
   document.body.appendChild(root);
   root.addEventListener("click", clRegieClick);
-  root.querySelectorAll(".cl-scr-wrap").forEach(w=>clZoomWire(w));
+  root.addEventListener("dblclick", clRegieDbl);
+  root.querySelectorAll(".clr-screen").forEach(w=>clZoomWire(w));
   document.addEventListener("keydown", clRegieKey);
   CL.built = true;
 }
-function clRegieKey(e){ if (CL.role==="regie" && e.key==="Escape" && CL.focus){ CL.focus = null; clRegiePaint(false); } }
+function clRegieKey(e){
+  if (CL.role!=="regie" || e.target.closest("input, textarea")) return;
+  if (e.key==="Escape"){ if (CL.camFull){ clCamFull(null); return; } if (CL.focus){ CL.focus = null; clRegiePaint(false); } }
+  else if (e.key==="h" || e.key==="H"){ CL.admin = !CL.admin; clRegiePaint(true); }
+  else if (e.key==="1" || e.key==="2" || e.key==="3"){ const t = clTeamsList()[+e.key-1]; if (t){ CL.focus = CL.focus===t.id ? null : t.id; clRegiePaint(false); } }
+}
+function clRegieDbl(e){
+  const cam = e.target.closest(".clr-cam");
+  if (cam){ e.preventDefault(); e.stopPropagation(); clCamFull(cam.closest(".clr-st").dataset.tid); return; }
+  if (e.target.closest("#clr-camfull")){ e.preventDefault(); clCamFull(null); }
+}
+function clCamFull(tid){
+  const box = document.getElementById("clr-camfull"); if (!box) return;
+  CL.camFull = tid;
+  const v = box.querySelector("video");
+  if (!tid){ box.hidden = true; v.srcObject = null; return; }
+  const src = document.querySelector('#clr-grid .clr-st[data-tid="'+tid+'"] .cl-cam');
+  v.srcObject = src && src.srcObject ? src.srcObject : null; v.play().catch(()=>{});
+  box.style.setProperty("--c", clColor(tid));
+  box.querySelector(".clr-lower b").textContent = clTeamName(tid);
+  const td = CL.teams[tid];
+  box.querySelector(".clr-lower span").textContent = td && typeof td.pnl==="number" ? fmtMoneySigned(td.pnl) : "";
+  box.hidden = false;
+}
 async function clRegieClick(e){
   const b = e.target.closest("[data-cl]");
   if (b){
     e.stopPropagation();
     const a = b.dataset.cl, tid = b.dataset.tid;
     try{
-      if (a==="start"){ const dur = Math.max(1, Math.min(120, parseInt((document.getElementById("cl-in-dur")||{}).value, 10) || CL.doc.durMin || 20)); await clRef().update({status:"running", startAt:Date.now()+5000, durMin:dur, endAt:null}); }
-      else if (a==="stop"){ await clRef().update({status:"done", endAt:Date.now()}); }
+      if (a==="admin"){ CL.admin = !CL.admin; clRegiePaint(true); }
+      else if (a==="start"){ const dur = Math.max(1, Math.min(120, parseInt((document.getElementById("cl-in-dur")||{}).value, 10) || CL.doc.durMin || 20)); await clRef().update({status:"running", startAt:Date.now()+5000, durMin:dur, endAt:null}); clUnlockAudio(); }
+      else if (a==="stop"){ if (confirm("Arrêter la compète maintenant ?")) await clRef().update({status:"done", endAt:Date.now()}); }
       else if (a==="reset"){ await clRef().update({status:"lobby", startAt:null, endAt:null}); }
       else if (a==="fs"){ if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }
       else if (a==="quit"){ clStop(); try{ const u = new URL(location.href); u.searchParams.delete("compete"); u.searchParams.delete("regie"); history.replaceState(null, "", u.pathname+u.search+u.hash); }catch(err){} }
-      else if (a==="renew"){ await clRtc(tid).set({want:Date.now()}, {merge:true}); appToast("Demande de reconnexion envoyée à l’équipe."); }
+      else if (a==="renew"){ await clRtc(tid).set({want:Date.now()}, {merge:true}); appToast("Reconnexion demandée à "+clTeamName(tid)+"."); }
       else if (a==="free"){ if (confirm("Libérer l’équipe « "+clTeamName(tid)+" » ? Un autre compte pourra la rejoindre.")) await clRef().collection("teams").doc(tid).delete(); }
+      else if (a==="mic"){ const r = CL.rtc[tid] || {}; await clRtc(tid).set({adminMute:!r.adminMute}, {merge:true}); clUnlockAudio(); }
+      else if (a==="listen"){ clUnlockAudio(); appToast("Son des équipes activé dans la régie."); }
+      else if (a==="ov-close"){ document.getElementById("clr-ov").hidden = true; CL.ovClosed = true; }
       else if (a==="save"){
         const teams = clTeamsList().map(t=>({id:t.id, name:String((document.getElementById("cl-in-"+t.id)||{}).value || t.name).slice(0, 40)}));
         const cap = Math.max(100, parseFloat((document.getElementById("cl-in-cap")||{}).value) || 10000);
         const dur = Math.max(1, Math.min(120, parseInt((document.getElementById("cl-in-dur")||{}).value, 10) || 20));
         await clRef().update({teams, cap, durMin:dur}); appToast("Enregistré.");
       }
-      else if (a==="back"){ CL.focus = null; clRegiePaint(false); }
       else if (a==="copy"){ try{ await navigator.clipboard.writeText(clUrl(CL.code)); appToast("Lien copié."); }catch(err){ appToast(clUrl(CL.code)); } }
     }catch(err){ console.warn("cl", err); appToast("Action refusée (règles Firestore ?)"); }
     return;
   }
-  if (e.target.closest("input, .cl-lobby")) return;
-  const tile = e.target.closest(".cl-tile");
-  if (tile && CL.focus===tile.dataset.tid && e.target.closest(".cl-scr-wrap")) return; // en vue détaillée, l'écran sert au zoom
-  if (tile){ CL.focus = CL.focus===tile.dataset.tid ? null : tile.dataset.tid; clRegiePaint(false); }
+  if (e.target.closest("input, .clr-drawer, .clr-lobby, .clr-cam")) return;
+  const st = e.target.closest(".clr-st");
+  if (st && CL.focus===st.dataset.tid && e.target.closest(".clr-screen")) return; // en grand, l'écran sert au zoom
+  if (st){ CL.focus = CL.focus===st.dataset.tid ? null : st.dataset.tid; clRegiePaint(false); }
 }
-function clRanking(){
-  return clTeamsList().map(t=>{ const d = CL.teams[t.id] || {}; return {id:t.id, name:t.name, d, pnl:typeof d.pnl==="number" ? d.pnl : null}; })
-    .sort((a,b)=>(b.pnl==null ? -1e15 : b.pnl)-(a.pnl==null ? -1e15 : a.pnl));
+function clUnlockAudio(){ document.querySelectorAll("#cl-regie .cl-aud").forEach(a=>{ a.muted = false; a.play().catch(()=>{}); }); }
+function clSpark(tid){
+  const h = CL.hist[tid] || []; if (h.length<2) return {l:"", a:""};
+  const vals = h.map(x=>x.v), mn = Math.min(0, ...vals), mx = Math.max(0, ...vals), rg = (mx-mn) || 1;
+  const pts = vals.map((v,i)=>[(i/(vals.length-1))*200, 44-((v-mn)/rg)*40]);
+  const l = "M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L");
+  const z = (44-((0-mn)/rg)*40).toFixed(1);
+  return {l, a:l+" L200 "+z+" L0 "+z+" Z"};
 }
 function clRegiePaint(full){
   if (CL.role!=="regie") return;
   if (!CL.built) clRegieBuild();
   const root = document.getElementById("cl-regie"); if (!root) return;
-  const d = CL.doc || {};
-  // Lobby : lien, QR, réglages.
-  const lob = document.getElementById("cl-lobby");
+  const d = CL.doc || {}, teams = clTeamsList();
+  root.classList.toggle("lobby", d.status==="lobby" || !d.status);
+  root.classList.toggle("admin", CL.admin);
+  // Salle d'attente (lobby).
+  const lob = document.getElementById("clr-lobby");
   if (full){
-    lob.hidden = d.status!=="lobby";
-    if (d.status==="lobby") lob.innerHTML =
-      '<div class="cl-join"><div class="cl-qr">'+ptQrSvg(clUrl(CL.code))+'</div><div><span>Sur chaque ordinateur d’équipe, ouvrir</span><b>'+escapeHtml(clUrl(CL.code).replace(/^https?:\/\//, ""))+'</b><span>Code <b class="num">'+CL.code+'</b> · se connecter, choisir son équipe, puis « Partager écran + caméra ».</span><button type="button" data-cl="copy">Copier le lien</button></div></div>'+
-      '<div class="cl-set">'+clTeamsList().map(t=>'<label>'+t.id.toUpperCase()+'<input id="cl-in-'+t.id+'" value="'+escapeHtml(t.name)+'" maxlength="40"></label>').join("")+
-        '<label>Durée (min)<input id="cl-in-dur" type="number" min="1" max="120" value="'+(d.durMin||20)+'"></label><label>Capital ($)<input id="cl-in-cap" type="number" min="100" step="100" value="'+(d.cap||10000)+'"></label>'+
-        '<p>Levier x'+(d.lev||5)+' max · exposition max '+fmtMoney((d.cap||10000)*(d.lev||5))+' par équipe · le score = gain en $ pendant la compète.</p><button type="button" data-cl="save">Enregistrer</button></div>';
+    lob.innerHTML = '<div class="clr-qr">'+ptQrSvg(clUrl(CL.code))+'</div><div class="clr-join"><small>Rejoindre la compète</small><b>'+escapeHtml(clUrl(CL.code).replace(/^https?:\/\//, ""))+'</b><span>Code <b class="num">'+CL.code+'</b> · connecte-toi, choisis ton équipe, partage ton écran</span></div>'+
+      '<div class="clr-rules"><span><b>'+(d.durMin||20)+' min</b>de trading</span><span><b>x'+(d.lev||5)+'</b>levier max</span><span><b>'+fmtMoneyCompact((d.cap||10000)*(d.lev||5))+'</b>exposition max</span><span><b>$</b>le plus gros gain gagne</span></div>';
+    // Tiroir admin.
+    const dr = document.getElementById("clr-drawer");
+    dr.innerHTML = '<header><b>Régie</b><button type="button" data-cl="admin">Fermer (H)</button></header>'+
+      '<div class="clr-dr-row"><button type="button" data-cl="start" class="pri">Démarrer</button><button type="button" data-cl="stop">Arrêter</button><button type="button" data-cl="reset">Nouvelle manche</button></div>'+
+      '<div class="clr-dr-row"><button type="button" data-cl="fs">Plein écran</button><button type="button" data-cl="listen">Activer le son</button><button type="button" data-cl="copy">Copier le lien</button><button type="button" data-cl="quit">Quitter</button></div>'+
+      (d.status==="lobby" ? '<div class="clr-dr-set">'+teams.map(t=>'<label>'+t.id.toUpperCase()+'<input id="cl-in-'+t.id+'" value="'+escapeHtml(t.name)+'" maxlength="40"></label>').join("")+
+        '<label>Durée (min)<input id="cl-in-dur" type="number" min="1" max="120" value="'+(d.durMin||20)+'"></label><label>Capital ($)<input id="cl-in-cap" type="number" min="100" step="100" value="'+(d.cap||10000)+'"></label><button type="button" data-cl="save">Enregistrer</button></div>' : '')+
+      '<div class="clr-dr-teams" id="clr-dr-teams"></div><p class="clr-dr-tip">Clic sur une équipe : en grand · touches 1, 2, 3 · double-clic sur une caméra : plein écran · molette : zoom · H : cacher ce panneau</p>';
   }
-  const rk = clRanking();
-  document.getElementById("cl-board").innerHTML = rk.map((r,i)=>'<div class="cl-b'+(i===0 && r.pnl!=null ? " lead" : "")+'"><i>'+(i+1)+'</i><b>'+escapeHtml(r.name)+'</b><span class="num '+(r.pnl==null ? "" : r.pnl>=0 ? "up" : "down")+'">'+(r.pnl==null ? "—" : fmtMoneySigned(r.pnl))+'</span></div>').join("");
-  const grid = document.getElementById("cl-grid");
-  grid.classList.toggle("focus", !!CL.focus);
-  clTeamsList().forEach(t=>{
-    const tile = grid.querySelector('.cl-tile[data-tid="'+t.id+'"]'); if (!tile) return;
-    const td = CL.teams[t.id] || null, rank = rk.findIndex(r=>r.id===t.id)+1;
-    tile.classList.toggle("on", CL.focus===t.id);
-    tile.querySelector(".cl-name").textContent = t.name;
+  const dt = document.getElementById("clr-dr-teams");
+  if (dt) dt.innerHTML = teams.map(t=>{ const td = CL.teams[t.id], r = CL.rtc[t.id] || {}; const micOn = r.micOn && !r.adminMute;
+    return '<div class="clr-dr-team" style="--c:'+clColor(t.id)+'"><i></i><b>'+escapeHtml(t.name)+'</b><span>'+(td ? escapeHtml(td.pseudo||"connecté") : "libre")+'</span>'+
+      '<button type="button" data-cl="mic" data-tid="'+t.id+'" class="'+(r.adminMute ? "off" : "")+'">'+(r.adminMute ? "Micro coupé (régie)" : micOn ? "Couper le micro" : "Micro : équipe")+'</button>'+
+      '<button type="button" data-cl="renew" data-tid="'+t.id+'">Reconnecter</button><button type="button" data-cl="free" data-tid="'+t.id+'">Libérer</button></div>'; }).join("");
+  const rk = clRanking(), ranked = rk.filter(r=>r.pnl!=null);
+  // Changement de leader.
+  if (d.status==="running" && ranked.length && ranked[0].pnl!==0 && CL.lead!==ranked[0].id){ if (CL.lead) clEvt(ranked[0].id, ranked[0].name+" passe en tête !"); CL.lead = ranked[0].id; }
+  const grid = document.getElementById("clr-grid");
+  grid.classList.toggle("spot", !!CL.focus);
+  teams.forEach(t=>{
+    const st = grid.querySelector('.clr-st[data-tid="'+t.id+'"]'); if (!st) return;
+    const td = CL.teams[t.id] || null, r = CL.rtc[t.id] || {}, rank = ranked.findIndex(x=>x.id===t.id)+1;
+    st.classList.toggle("on", CL.focus===t.id);
+    st.classList.toggle("lead", d.status!=="lobby" && rank===1 && ranked.length>1 && ranked[0].pnl>0);
+    st.querySelector(".clr-name").textContent = t.name;
+    st.querySelector(".clr-medal").textContent = rank ? (rank===1 ? "1er" : rank+"e") : "";
+    const micOn = !!(r.micOn && !r.adminMute);
+    const mic = st.querySelector(".clr-mic"); mic.innerHTML = micOn ? CL_IC.mic : CL_IC.micOff; mic.classList.toggle("on", micOn); mic.title = r.adminMute ? "Micro coupé par la régie" : micOn ? "Micro ouvert" : "Micro coupé";
     const stale = td && td.upd && Date.now()-td.upd > 12000;
-    tile.querySelector(".cl-sub").textContent = !td ? "Équipe pas encore connectée" : (td.pseudo ? "Compte : "+td.pseudo : "")+(stale ? " · hors ligne" : "")+(td.fin ? " · terminé" : "");
-    const pnl = tile.querySelector(".cl-pnl");
-    pnl.textContent = td && typeof td.pnl==="number" ? fmtMoneySigned(td.pnl) : "—";
-    pnl.className = "cl-pnl num "+(td && typeof td.pnl==="number" ? (td.pnl>=0 ? "up" : "down") : "");
-    tile.querySelector(".cl-rank").textContent = td && typeof td.pnl==="number" ? "#"+rank : "";
-    const pos = (td && Array.isArray(td.pos)) ? td.pos : [];
-    tile.querySelector(".cl-pos").innerHTML = (td ? '<div class="cl-kpis"><span>Exposition <b class="num">'+fmtMoney(td.expo||0)+'</b></span><span>Trades <b class="num">'+(td.nT||0)+'</b></span><span>Équité <b class="num">'+(typeof td.eq==="number" ? fmtMoney(td.eq) : "—")+'</b></span></div>' : '')+
-      (pos.length ? '<table><tr><th>Actif</th><th>Sens</th><th>Levier</th><th>Taille</th><th>Entrée</th><th>P&amp;L</th></tr>'+pos.map(p=>'<tr><td>'+escapeHtml(p.s)+'</td><td class="'+(p.d==="long" ? "up" : "down")+'">'+(p.d==="long" ? "Long" : "Short")+'</td><td>x'+(+p.l||0).toFixed(0)+'</td><td class="num">'+fmtMoney(p.n||0)+'</td><td class="num">'+(+p.e||0).toLocaleString("fr-FR", {maximumFractionDigits:4})+'</td><td class="num '+((p.u||0)>=0 ? "up" : "down")+'">'+fmtMoneySigned(p.u||0)+'</td></tr>').join("")+'</table>' : (td ? '<p class="cl-none">Aucune position ouverte</p>' : ''));
+    st.classList.toggle("stale", !!stale);
+    const pnl = st.querySelector(".clr-pnl");
+    pnl.textContent = td && typeof td.pnl==="number" ? fmtMoneySigned(td.pnl) : (td ? "+$0.00" : "—");
+    pnl.className = "clr-pnl num "+(td && typeof td.pnl==="number" ? (td.pnl>0 ? "up" : td.pnl<0 ? "down" : "") : "");
+    const sp = clSpark(t.id); st.querySelector(".clr-spark-l").setAttribute("d", sp.l); st.querySelector(".clr-spark-a").setAttribute("d", sp.a);
+    st.querySelector(".clr-stats").innerHTML = td ? '<span><small>Exposition</small><b class="num">'+fmtMoneyCompact(td.expo||0)+'</b></span><span><small>Trades</small><b class="num">'+(td.nT||0)+'</b></span><span><small>Équipe</small><b>'+escapeHtml(td.pseudo||"—")+(stale ? " · hors ligne" : "")+'</b></span>' : '<span><small>Statut</small><b>Pas encore connectée</b></span>';
+    const pos = td && Array.isArray(td.pos) ? td.pos : [];
+    st.querySelector(".clr-chips").innerHTML = pos.length ? pos.map(p=>'<span class="clr-chip '+(p.d==="long" ? "l" : "s")+'"><b>'+(p.d==="long" ? "LONG" : "SHORT")+'</b>'+escapeHtml(p.s)+' x'+Math.round(p.l)+'<em class="num '+((p.u||0)>=0 ? "up" : "down")+'">'+fmtMoneySigned(p.u||0)+'</em></span>').join("") : (td ? '<span class="clr-chip none">Aucune position</span>' : "");
   });
+  // Course : barres centrées sur zéro.
+  const maxAbs = Math.max(1, ...ranked.map(r=>Math.abs(r.pnl)));
+  document.getElementById("clr-race").innerHTML = teams.map(t=>{ const r = rk.find(x=>x.id===t.id); const v = r && r.pnl!=null ? r.pnl : 0, w = Math.abs(v)/maxAbs*50;
+    return '<div class="clr-lane" style="--c:'+clColor(t.id)+'"><b>'+escapeHtml(t.name)+'</b><div class="clr-track"><i class="clr-zero"></i><u style="'+(v>=0 ? "left:50%" : "right:50%")+';width:'+w.toFixed(1)+'%"></u></div><span class="num '+(v>0 ? "up" : v<0 ? "down" : "")+'">'+(r && r.pnl!=null ? fmtMoneySigned(v) : "—")+'</span></div>'; }).join("");
+  if (CL.camFull) clCamFull(CL.camFull);
+  clFeedPaint();
   clRegieTick();
+}
+function clFeedPaint(){
+  const f = document.getElementById("clr-feed"); if (!f) return;
+  f.innerHTML = CL.events.length ? CL.events.slice(0, 5).map((e,i)=>'<p style="--c:'+(e.tid ? clColor(e.tid) : "#f4efe6")+'" class="'+(i===0 && Date.now()-e.at<6000 ? "new" : "")+'"><i></i><span>'+escapeHtml(e.txt)+'</span><time>'+new Date(e.at).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"})+'</time></p>').join("") : '<p class="idle"><span>Les trades des équipes s’afficheront ici</span></p>';
 }
 function clRegieTick(){
   if (CL.role!=="regie" || !CL.built) return;
-  const d = CL.doc || {}, clock = document.getElementById("cl-clock"), st = document.getElementById("cl-status");
-  if (!clock) return;
-  const pre = clPre(), left = clLeft();
-  if (d.status==="running" && pre>0){ clock.textContent = String(Math.ceil(pre/1000)); st.textContent = "Départ dans…"; }
-  else if (d.status==="running" && left>0){ clock.textContent = clFmtT(left); st.textContent = "En cours · levier x"+(d.lev||5)+" max"; }
-  else if (d.status==="running" && left===0){ clock.textContent = "0:00"; st.textContent = "Terminé"; if (d.host===clientId || state.isAdmin) clRef().update({status:"done", endAt:Date.now()}).catch(()=>{}); }
-  else if (d.status==="done"){ const w = clRanking()[0]; clock.textContent = "Fin"; st.textContent = w && w.pnl!=null ? "Victoire : "+w.name+" ("+fmtMoneySigned(w.pnl)+")" : "Compète terminée"; }
-  else { clock.textContent = clFmtT((d.durMin||20)*60e3); st.textContent = CL.err || "En attente du départ"; }
-  document.getElementById("cl-regie").classList.toggle("done", d.status==="done");
+  const d = CL.doc || {}, root = document.getElementById("cl-regie"); if (!root) return;
+  const time = document.getElementById("clr-time"), sub = document.getElementById("clr-sub"), live = document.getElementById("clr-live"), prog = document.getElementById("clr-prog"), ov = document.getElementById("clr-ov");
+  const pre = clPre(), left = clLeft(), dur = (d.durMin||20)*60e3;
+  // Échantillon de la courbe de gain toutes les 5 s pendant la compète.
+  if (d.status==="running" && pre===0 && left>0 && Date.now()-CL.histT>5000){ CL.histT = Date.now(); clTeamsList().forEach(t=>{ const td = CL.teams[t.id]; if (td && typeof td.pnl==="number"){ (CL.hist[t.id] = CL.hist[t.id] || []).push({t:Date.now(), v:td.pnl}); if (CL.hist[t.id].length>300) CL.hist[t.id].shift(); } }); }
+  root.classList.toggle("running", d.status==="running" && pre===0 && left>0);
+  root.classList.toggle("done", d.status==="done" || (d.status==="running" && left===0));
+  if (d.status==="running" && pre>0){ time.textContent = clFmtT(dur); sub.textContent = "Départ imminent"; live.textContent = "DÉPART"; prog.style.width = "0%";
+    ov.hidden = false; ov.className = "clr-ov count"; ov.innerHTML = '<b>'+Math.ceil(pre/1000)+'</b><span>Préparez-vous</span>'; CL.goShown = Date.now(); }
+  else if (d.status==="running" && left>0){ time.textContent = clFmtT(left); sub.textContent = left<60e3 ? "Dernière minute !" : "Levier x"+(d.lev||5)+" max"; live.textContent = "● LIVE"; prog.style.width = ((1-left/dur)*100).toFixed(2)+"%";
+    root.classList.toggle("hurry", left<60e3);
+    if (CL.goShown && Date.now()-CL.goShown<1400){ ov.hidden = false; ov.className = "clr-ov count go"; ov.innerHTML = '<b>TRADEZ !</b>'; } else if (ov.classList.contains("count")){ ov.hidden = true; ov.className = "clr-ov"; CL.goShown = 0; }
+  }
+  else if (d.status==="running" && left===0){ time.textContent = "0:00"; sub.textContent = "Terminé"; prog.style.width = "100%"; if (d.host===clientId || state.isAdmin) clRef().update({status:"done", endAt:Date.now()}).catch(()=>{}); }
+  else if (d.status==="done"){
+    time.textContent = "FIN"; live.textContent = "TERMINÉ"; prog.style.width = "100%"; root.classList.remove("hurry");
+    const w = clRanking()[0];
+    if (!CL.ovClosed && w && w.pnl!=null){ ov.hidden = false; ov.className = "clr-ov win"; ov.style.setProperty("--c", clColor(w.id));
+      if (!ov.dataset.w || ov.dataset.w!==w.id+"|"+w.pnl){ ov.dataset.w = w.id+"|"+w.pnl; ov.innerHTML = '<small>Victoire</small><b>'+escapeHtml(w.name)+'</b><span class="num">'+fmtMoneySigned(w.pnl)+'</span><div class="clr-podium">'+clRanking().map((r,i)=>'<p style="--c:'+clColor(r.id)+'"><i>'+(i+1)+'</i>'+escapeHtml(r.name)+'<em class="num">'+(r.pnl==null ? "—" : fmtMoneySigned(r.pnl))+'</em></p>').join("")+'</div><button type="button" data-cl="ov-close">Fermer</button>'; } }
+    sub.textContent = w && w.pnl!=null ? "Victoire : "+w.name : "Compète terminée";
+  }
+  else { time.textContent = clFmtT(dur); sub.textContent = CL.err || "Salle d’attente"; live.textContent = "EN ATTENTE"; prog.style.width = "0%"; ov.hidden = true; CL.ovClosed = false; root.classList.remove("hurry"); }
+  // Marché : BTC en direct.
+  const mk = document.getElementById("clr-mkt");
+  if (mk && typeof market!=="undefined" && market.BTC && market.BTC.last!=null){
+    const m = market.BTC, ch = typeof m.changePct==="number" ? m.changePct : null;
+    mk.innerHTML = '<small>BTC</small><b class="num">'+m.last.toLocaleString("fr-FR", {maximumFractionDigits:0})+' $</b>'+(ch!=null && isFinite(ch) ? '<span class="num '+(ch>=0 ? "up" : "down")+'">'+(ch>=0 ? "+" : "")+ch.toFixed(2)+' %</span>' : "");
+  }
 }
-// --- WebRTC côté régie : une connexion par équipe, qui reçoit l'écran et la caméra.
+// --- WebRTC côté régie : une connexion par équipe (écran, caméra, micro).
 async function clRegieOffer(tid, d){
   if (CL.role!=="regie" || !d || !d.offer || !d.sess) return;
   const cur = CL.pcs[tid];
@@ -30687,15 +30935,16 @@ async function clRegieOffer(tid, d){
   const pc = new RTCPeerConnection(CL_ICE), sess = d.sess;
   CL.pcs[tid] = {pc, sess, unsub:null};
   pc.ontrack = ev=>{
-    const sid = ev.streams && ev.streams[0] ? ev.streams[0].id : "";
-    const isCam = d.camId ? sid===d.camId : false;
-    const tile = document.querySelector('#cl-grid .cl-tile[data-tid="'+tid+'"]'); if (!tile) return;
-    const v = tile.querySelector(isCam ? ".cl-cam" : ".cl-scr");
-    v.srcObject = ev.streams[0] || new MediaStream([ev.track]);
-    v.play().catch(()=>{});
-    tile.classList.add(isCam ? "has-cam" : "has-scr");
+    const st = document.querySelector('#clr-grid .clr-st[data-tid="'+tid+'"]'); if (!st) return;
+    const stream = ev.streams && ev.streams[0] ? ev.streams[0] : new MediaStream([ev.track]);
+    if (ev.track.kind==="audio"){ const a = st.querySelector(".cl-aud"); a.srcObject = new MediaStream([ev.track]); a.play().catch(()=>{}); return; }
+    const isCam = d.camId ? stream.id===d.camId : false;
+    const v = st.querySelector(isCam ? ".cl-cam" : ".cl-scr");
+    v.srcObject = isCam ? new MediaStream(stream.getVideoTracks()) : stream; v.play().catch(()=>{});
+    st.classList.add(isCam ? "has-cam" : "has-scr");
+    if (isCam && CL.camFull===tid) clCamFull(tid);
   };
-  pc.onconnectionstatechange = ()=>{ const tile = document.querySelector('#cl-grid .cl-tile[data-tid="'+tid+'"]'); if (tile && (pc.connectionState==="failed" || pc.connectionState==="closed")) tile.classList.remove("has-scr", "has-cam"); };
+  pc.onconnectionstatechange = ()=>{ const st = document.querySelector('#clr-grid .clr-st[data-tid="'+tid+'"]'); if (st && (pc.connectionState==="failed" || pc.connectionState==="closed")) st.classList.remove("has-scr", "has-cam"); };
   pc.onicecandidate = ev=>{ if (ev.candidate) clRtc(tid).collection("cand").add({from:"regie", sess, c:ev.candidate.toJSON(), at:Date.now()}).catch(()=>{}); };
   try{
     await pc.setRemoteDescription(d.offer);
@@ -30706,54 +30955,60 @@ async function clRegieOffer(tid, d){
     }));
   }catch(e){ console.warn("cl rtc", e); }
 }
-// --- Zoom dans l'écran d'une équipe : molette, glisser, double-clic.
+// --- Zoom dans l'écran d'une équipe en grand : molette, glisser, double-clic.
 function clZoomWire(w){
-  const v = w.querySelector(".cl-scr"), tid = w.closest(".cl-tile").dataset.tid;
+  const v = w.querySelector(".cl-scr"), tid = w.closest(".clr-st").dataset.tid;
   const Z = CL.zoom[tid] = {s:1, x:0, y:0};
   const apply = ()=>{ v.style.transform = "translate("+Z.x+"px,"+Z.y+"px) scale("+Z.s+")"; w.classList.toggle("zoomed", Z.s>1.01); };
+  const reset = ()=>{ Z.s = 1; Z.x = 0; Z.y = 0; apply(); };
   w.addEventListener("wheel", e=>{
-    if (!w.closest(".cl-tile").classList.contains("on") && !CL.focus) return; // zoom en vue détaillée
+    if (CL.focus!==tid) return;
     e.preventDefault();
     const r = w.getBoundingClientRect(), mx = e.clientX-r.left, my = e.clientY-r.top;
     const ns = Math.max(1, Math.min(5, Z.s*(e.deltaY<0 ? 1.18 : 1/1.18)));
     Z.x = mx-(mx-Z.x)*(ns/Z.s); Z.y = my-(my-Z.y)*(ns/Z.s); Z.s = ns;
-    if (Z.s<=1.01){ Z.s = 1; Z.x = 0; Z.y = 0; }
+    if (Z.s<=1.01) return reset();
     Z.x = Math.min(0, Math.max(r.width-r.width*Z.s, Z.x)); Z.y = Math.min(0, Math.max(r.height-r.height*Z.s, Z.y));
     apply();
   }, {passive:false});
   let drag = null;
-  w.addEventListener("mousedown", e=>{ if (Z.s>1.01){ drag = {x:e.clientX-Z.x, y:e.clientY-Z.y}; e.preventDefault(); } });
+  w.addEventListener("mousedown", e=>{ if (Z.s>1.01 && !e.target.closest(".clr-cam")){ drag = {x:e.clientX-Z.x, y:e.clientY-Z.y}; e.preventDefault(); } });
   window.addEventListener("mousemove", e=>{ if (!drag) return; const r = w.getBoundingClientRect(); Z.x = Math.min(0, Math.max(r.width-r.width*Z.s, e.clientX-drag.x)); Z.y = Math.min(0, Math.max(r.height-r.height*Z.s, e.clientY-drag.y)); apply(); });
   window.addEventListener("mouseup", ()=>{ drag = null; });
-  w.addEventListener("dblclick", e=>{ e.stopPropagation(); Z.s = 1; Z.x = 0; Z.y = 0; apply(); });
+  w.addEventListener("dblclick", e=>{ if (e.target.closest(".clr-cam")) return; e.stopPropagation(); reset(); });
 }
 
-// ===== Équipe =====
+// ===================== Équipe (mode compète verrouillé) =====================
+function clTeamPrompt(code){
+  clStop(); CL.code = code; CL.role = "team";
+  const p = document.createElement("div"); p.id = "cl-team"; document.body.appendChild(p);
+  p.innerHTML = '<header><span>Compète EDB</span></header><div class="clt-body"><p>Connecte-toi à ton compte Paper Tape pour rejoindre la compète.</p></div>';
+}
 function clOpenTeam(code){
   clStop();
   CL.code = code; CL.role = "team";
-  const p = document.createElement("div"); p.id = "cl-team"; document.body.appendChild(p);
-  p.addEventListener("click", clTeamClick);
+  // Verrouillage : terminal seul, mode pro, pas d'autre page.
+  try{ if (typeof easyOn==="function" && easyOn()) setBeginnerMode(false); }catch(e){}
+  try{ switchView("terminal"); }catch(e){}
+  document.body.classList.add("cl-lock");
+  const hud = document.createElement("header"); hud.id = "cl-hud"; document.body.appendChild(hud);
+  const gate = document.createElement("div"); gate.id = "cl-gate"; document.body.appendChild(gate);
+  hud.addEventListener("click", clTeamClick); gate.addEventListener("click", clTeamClick);
   CL.unsub.push(clRef().onSnapshot(s=>{
     const prev = CL.doc ? CL.doc.status : null; CL.doc = s.exists ? s.data() : null;
     if (!CL.doc){ CL.err = "Compète introuvable : vérifie le lien."; }
-    if (CL.doc && CL.doc.status==="lobby" && prev && prev!=="lobby"){ CL.eq0 = null; CL.finDone = false; clPublish(true); }
+    if (CL.doc && CL.doc.status==="lobby" && prev && prev!=="lobby"){ CL.eq0 = null; CL.finDone = false; CL.gateMin = false; clPublish(true); }
+    if (CL.doc && CL.doc.status==="done" && prev!=="done") CL.gateMin = false;
     enforceLeverageAccess(); clTeamPaint();
-  }, ()=>{ CL.err = "Lecture refusée : connecte-toi, ou les règles Firestore ne sont pas déployées."; clTeamPaint(); }));
+  }, ()=>{ CL.err = "Lecture refusée : les règles Firestore ne sont pas déployées."; clTeamPaint(); }));
   CL.unsub.push(clRef().collection("teams").onSnapshot(s=>{
     s.docChanges().forEach(ch=>{ if (ch.type==="removed") delete CL.teams[ch.doc.id]; else CL.teams[ch.doc.id] = ch.doc.data(); });
     const mine = Object.keys(CL.teams).find(k=>CL.teams[k].uid===clientId);
     if (CL.tid && !mine){ CL.tid = null; clLocalStop(); }
-    else if (mine && !CL.tid){ CL.tid = mine; if (typeof CL.teams[mine].eq0==="number" && CL.eq0==null) CL.eq0 = CL.teams[mine].eq0; clWatchWant(); }
+    else if (mine && !CL.tid){ CL.tid = mine; if (typeof CL.teams[mine].eq0==="number" && CL.eq0==null) CL.eq0 = CL.teams[mine].eq0; clWatchRtc(); }
     enforceLeverageAccess(); clTeamPaint();
   }));
-  CL.tick = setInterval(clTeamTick, 1000);
-  clTeamPaint();
-}
-function clTeamPrompt(code){
-  clStop(); CL.code = code; CL.role = "team";
-  const p = document.createElement("div"); p.id = "cl-team"; document.body.appendChild(p);
-  p.addEventListener("click", clTeamClick);
+  CL.tick = setInterval(clTeamTick, 500);
   clTeamPaint();
 }
 async function clClaim(tid){
@@ -30762,8 +31017,7 @@ async function clClaim(tid){
   if (cur && cur.uid && cur.uid!==clientId){ appToast("Cette équipe est déjà prise par un autre ordinateur."); return; }
   try{
     await clRef().collection("teams").doc(tid).set({uid:clientId, pseudo:String(state.username||""), joinedAt:Date.now(), upd:Date.now(), pnl:0, pos:[], nT:0, expo:0, eq:equity(), fin:false});
-    CL.tid = tid; clWatchWant(); enforceLeverageAccess(); clTeamPaint();
-    if (state.positions.length) appToast("Ferme tes positions ouvertes avant le départ.");
+    CL.tid = tid; clWatchRtc(); enforceLeverageAccess(); clTeamPaint();
   }catch(e){ appToast("Impossible de rejoindre cette équipe (déjà prise ou règles Firestore)."); }
 }
 function clTeamClick(e){
@@ -30771,45 +31025,68 @@ function clTeamClick(e){
   const a = b.dataset.clt;
   if (a==="claim") clClaim(b.dataset.tid);
   else if (a==="share") clShare();
-  else if (a==="min") document.getElementById("cl-team").classList.toggle("min");
-  else if (a==="leave"){ clStop(); try{ const u = new URL(location.href); u.searchParams.delete("compete"); history.replaceState(null, "", u.pathname+u.search+u.hash); }catch(err){} }
+  else if (a==="mic") clMicToggle();
+  else if (a==="hide"){ CL.gateMin = true; clTeamPaint(); }
+  else if (a==="show"){ CL.gateMin = false; clTeamPaint(); }
 }
 function clTeamPaint(){
-  const p = document.getElementById("cl-team"); if (!p || CL.role!=="team") return;
-  const d = CL.doc, mine = CL.tid;
-  let body = "";
-  if (CL.err && !d) body = '<p class="clt-err">'+escapeHtml(CL.err)+'</p>';
-  else if (!clSignedIn()) body = '<p>Connecte-toi à ton compte Paper Tape pour rejoindre la compète.</p>';
-  else if (!d) body = '<p>Chargement…</p>';
-  else if (!mine) body = '<p>Choisis ton équipe :</p><div class="clt-teams">'+clTeamsList().map(t=>{ const taken = CL.teams[t.id] && CL.teams[t.id].uid && CL.teams[t.id].uid!==clientId; return '<button type="button" data-clt="claim" data-tid="'+t.id+'"'+(taken ? " disabled" : "")+'>'+escapeHtml(t.name)+(taken ? " · prise" : "")+'</button>'; }).join("")+'</div>';
-  else {
-    const me = CL.teams[mine] || {}, rk = clRanking(), rank = rk.findIndex(r=>r.id===mine)+1;
-    const pnl = typeof me.pnl==="number" ? me.pnl : 0, ls = CL.local.state;
-    body = '<div class="clt-row"><b>'+escapeHtml(clTeamName(mine))+'</b><span id="clt-clock" class="num"></span></div>'+
-      '<div class="clt-row"><span>Gain</span><b class="num '+(pnl>=0 ? "up" : "down")+'" id="clt-pnl">'+fmtMoneySigned(pnl)+'</b>'+(d.status!=="lobby" && rank ? '<span>#'+rank+' / '+clTeamsList().length+'</span>' : '')+'</div>'+
-      '<p class="clt-rules">Levier x'+(d.lev||5)+' max · exposition max '+fmtMoney((d.cap||10000)*(d.lev||5))+'</p>'+
-      '<button type="button" data-clt="share" class="clt-share'+(ls==="connected" ? " ok" : "")+'">'+(ls==="connected" ? "Diffusion en cours ✓ (relancer)" : ls==="connecting" ? "Connexion à la régie…" : ls==="waiting" ? "En attente de la régie…" : "Partager écran + caméra")+'</button>';
-  }
-  p.innerHTML = '<header><span>Compète EDB</span><div><button type="button" data-clt="min" title="Réduire">–</button><button type="button" data-clt="leave" title="Quitter la compète">×</button></div></header><div class="clt-body">'+body+'</div>';
-  clTeamTick();
-}
-function clTeamTick(){
   if (CL.role!=="team") return;
-  const d = CL.doc, el = document.getElementById("clt-clock");
-  if (d && el){
-    const pre = clPre(), left = clLeft();
-    el.textContent = d.status==="lobby" ? "En attente du départ" : pre>0 ? "Départ dans "+Math.ceil(pre/1000)+" s" : (left>0 ? clFmtT(left) : "Terminé");
+  const hud = document.getElementById("cl-hud"), gate = document.getElementById("cl-gate"); if (!hud || !gate) return;
+  const d = CL.doc, mine = CL.tid, L = CL.local, col = mine ? clColor(mine) : "#F06429";
+  document.body.style.setProperty("--clc", col);
+  const me = mine ? (CL.teams[mine] || {}) : {}, rk = clRanking(), rank = mine ? rk.findIndex(r=>r.id===mine)+1 : 0;
+  const pnl = typeof me.pnl==="number" ? me.pnl : 0, micOn = L.micOn && !L.adminMute && !!L.mic;
+  const shareTxt = L.state==="connected" ? "En direct" : L.state==="connecting" ? "Connexion…" : L.state==="waiting" ? "En attente de la régie" : "Partager l’écran";
+  hud.innerHTML =
+    '<div class="clh-brand"><span class="clr-mark">EDB</span><div><b>Compète de Noël</b><small>'+(mine ? escapeHtml(clTeamName(mine)) : "Choisis ton équipe")+'</small></div></div>'+
+    '<div class="clh-time"><b id="clh-time" class="num">—</b><span id="clh-status"></span></div>'+
+    '<div class="clh-score"><small>Gain</small><b class="num '+(pnl>0 ? "up" : pnl<0 ? "down" : "")+'" id="clh-pnl">'+fmtMoneySigned(pnl)+'</b>'+(d && d.status!=="lobby" && rank ? '<span class="clh-rank">'+(rank===1 ? "1er" : rank+"e")+' / '+clTeamsList().length+'</span>' : '')+'</div>'+
+    '<div class="clh-acts">'+(mine ? '<button type="button" data-clt="mic" class="clh-mic '+(micOn ? "on" : "")+(L.adminMute ? " locked" : "")+'" title="'+(L.adminMute ? "Micro coupé par la régie" : micOn ? "Couper le micro" : "Activer le micro")+'">'+(micOn ? CL_IC.mic : CL_IC.micOff)+'<span>'+(L.adminMute ? "Coupé par la régie" : micOn ? "Micro ouvert" : "Micro coupé")+'</span></button>'+
+      '<button type="button" data-clt="share" class="clh-share '+(L.state==="connected" ? "on" : "")+'">'+CL_IC.scr+'<span>'+shareTxt+'</span></button>' : '')+
+      (CL.gateMin ? '<button type="button" data-clt="show" class="clh-info">Infos</button>' : '')+'</div>';
+  // Écran d'accueil / attente / fin.
+  let g = "";
+  const pre = clPre(), left = clLeft();
+  if (!d){ g = '<div class="clg-card"><h2>Compète EDB</h2><p>'+escapeHtml(CL.err || "Chargement…")+'</p></div>'; }
+  else if (!mine){
+    g = '<div class="clg-card wide"><small class="clg-kick">École de la Bourse · Compète de Noël</small><h2>Choisis ton équipe</h2><p>'+(d.durMin||20)+' minutes, levier x'+(d.lev||5)+' maximum, le plus gros gain gagne.</p>'+
+      '<div class="clg-teams">'+clTeamsList().map(t=>{ const taken = CL.teams[t.id] && CL.teams[t.id].uid && CL.teams[t.id].uid!==clientId; return '<button type="button" data-clt="claim" data-tid="'+t.id+'" style="--c:'+clColor(t.id)+'"'+(taken ? " disabled" : "")+'><i></i><b>'+escapeHtml(t.name)+'</b><span>'+(taken ? "Déjà prise" : "Rejoindre")+'</span></button>'; }).join("")+'</div></div>';
+  } else if (d.status==="running" && pre>0){
+    g = '<div class="clg-count"><b>'+Math.ceil(pre/1000)+'</b><span>Départ dans…</span></div>';
+  } else if (d.status==="done" || (d.status==="running" && left===0)){
+    g = '<div class="clg-card"><small class="clg-kick">Fin de la compète</small><h2>'+(rank===1 ? "Victoire !" : rank ? rank+"e place" : "Terminé")+'</h2><p class="clg-big num '+(pnl>=0 ? "up" : "down")+'">'+fmtMoneySigned(pnl)+'</p><div class="clg-podium">'+rk.map((r,i)=>'<p style="--c:'+clColor(r.id)+'"><i>'+(i+1)+'</i>'+escapeHtml(r.name)+'<em class="num">'+(r.pnl==null ? "—" : fmtMoneySigned(r.pnl))+'</em></p>').join("")+'</div><p class="clg-note">Tes positions ont été fermées automatiquement.</p></div>';
+  } else if (d.status==="lobby" && !CL.gateMin){
+    const ready = L.state==="connected";
+    g = '<div class="clg-card"><small class="clg-kick" style="color:'+col+'">'+escapeHtml(clTeamName(mine))+'</small><h2>'+(ready ? "Vous êtes prêts !" : "Dernière étape")+'</h2>'+
+      '<ol class="clg-steps"><li class="'+(ready ? "ok" : "")+'"><b>Partager l’écran et la caméra</b><span>Choisis « Écran entier » ou la fenêtre Paper Tape, puis autorise la caméra et le micro.</span>'+(ready ? '' : '<button type="button" data-clt="share">Partager écran + caméra</button>')+'</li>'+
+      '<li><b>Micro</b><span>Il démarre coupé : active-le avec le bouton en haut quand vous voulez parler.</span></li>'+
+      '<li><b>Les règles</b><span>'+(d.durMin||20)+' min · levier x'+(d.lev||5)+' max · exposition max '+fmtMoney((d.cap||10000)*(d.lev||5))+' · positions fermées à la fin.</span></li></ol>'+
+      '<p class="clg-wait">En attente du départ donné par la régie…</p><button type="button" data-clt="hide" class="clg-ghost">Préparer mon graphique</button></div>';
+  } else if (d.status==="running" && L.state!=="connected" && !CL.gateMin){
+    g = '<div class="clg-card"><h2>Partage coupé</h2><p>La régie ne voit plus votre écran.</p><button type="button" data-clt="share">Partager à nouveau</button><button type="button" data-clt="hide" class="clg-ghost">Continuer sans</button></div>';
   }
+  gate.innerHTML = g; gate.hidden = !g;
+  clTeamTick(true);
+}
+function clTeamTick(noPaint){
+  if (CL.role!=="team") return;
+  const d = CL.doc, el = document.getElementById("clh-time"), st = document.getElementById("clh-status");
+  const pre = clPre(), left = clLeft();
+  if (d && el){
+    el.textContent = d.status==="lobby" ? clFmtT((d.durMin||20)*60e3) : pre>0 ? String(Math.ceil(pre/1000)) : (left>0 ? clFmtT(left) : "0:00");
+    st.textContent = d.status==="lobby" ? "En attente du départ" : pre>0 ? "Départ imminent" : left>0 ? (left<60e3 ? "Dernière minute !" : "En cours") : "Terminé";
+    document.body.classList.toggle("cl-hurry", d.status==="running" && left>0 && left<60e3);
+  }
+  const gc = document.querySelector("#cl-gate .clg-count b"); if (gc && pre>0) gc.textContent = String(Math.ceil(pre/1000));
+  if (!noPaint && d){ const k = d.status+"|"+(pre>0)+"|"+(left===0); if (k!==CL.paintKey){ CL.paintKey = k; clTeamPaint(); return; } }
   if (!CL.tid || !d) return;
-  // Départ : on fige l'équité de référence.
-  if (d.status==="running" && clPre()===0 && clLeft()>0 && CL.eq0==null){ CL.eq0 = equity(); CL.finDone = false; clPublish(true); }
-  // Fin : positions fermées, score final.
-  if ((d.status==="done" || (d.status==="running" && clLeft()===0)) && CL.eq0!=null && !CL.finDone){
+  if (d.status==="running" && pre===0 && left>0 && CL.eq0==null){ CL.eq0 = equity(); CL.finDone = false; clPublish(true); }
+  if ((d.status==="done" || (d.status==="running" && left===0)) && CL.eq0!=null && !CL.finDone){
     CL.finDone = true;
     state.positions.slice().forEach(p=>{ try{ closePosition(p.id, "closed"); }catch(e){} });
     try{ renderAll(); persistAccount(); }catch(e){}
     clPublish(true, true);
-    appToast("Compète terminée ! Positions fermées.");
+    clTeamPaint();
   }
   if (Date.now()-CL.pubT > 2000) clPublish(false);
 }
@@ -30820,19 +31097,30 @@ function clPublish(force, fin){
   const eq = equity(), pnl = CL.eq0!=null ? eq-CL.eq0 : 0;
   const pos = state.positions.map(p=>({s:p.symbol, d:p.side, l:+(+p.leverage||0).toFixed(1), n:Math.round(+p.notional||0), e:+p.entryPrice, u:Math.round(posUnrealized(p)*100)/100}));
   const nT = start ? (state.history||[]).filter(h=>Date.parse(h.closedAt)>=start).length : 0;
-  const data = {uid:clientId, pseudo:String(state.username||""), upd:Date.now(), eq:Math.round(eq*100)/100, pnl:Math.round(pnl*100)/100, pos, nT, expo:Math.round(clExposure())};
-  if (CL.eq0!=null) data.eq0 = CL.eq0; else data.eq0 = null;
+  const data = {uid:clientId, pseudo:String(state.username||""), upd:Date.now(), eq:Math.round(eq*100)/100, pnl:Math.round(pnl*100)/100, pos, nT, expo:Math.round(clExposure()), eq0:CL.eq0!=null ? CL.eq0 : null};
   if (fin) data.fin = true; else if (force) data.fin = false;
   clRef().collection("teams").doc(CL.tid).set(data, {merge:true}).catch(()=>{});
-  const pe = document.getElementById("clt-pnl"); if (pe){ pe.textContent = fmtMoneySigned(pnl); pe.className = "num "+(pnl>=0 ? "up" : "down"); }
+  const pe = document.getElementById("clh-pnl"); if (pe){ pe.textContent = fmtMoneySigned(pnl); pe.className = "num "+(pnl>0 ? "up" : pnl<0 ? "down" : ""); }
 }
-// --- WebRTC côté équipe : écran + caméra envoyés à la régie.
+// --- Micro : coupable par l'équipe (bouton) et par la régie (adminMute).
+function clMicApply(){
+  const L = CL.local;
+  if (L.mic) L.mic.getAudioTracks().forEach(t=>{ t.enabled = !!(L.micOn && !L.adminMute); });
+}
+async function clMicToggle(){
+  const L = CL.local;
+  if (L.adminMute){ appToast("La régie a coupé votre micro."); return; }
+  if (!L.mic){ appToast("Partage d’abord ton écran : le micro part avec la caméra."); return; }
+  L.micOn = !L.micOn; clMicApply();
+  if (CL.tid) clRtc(CL.tid).set({micOn:L.micOn}, {merge:true}).catch(()=>{});
+  clTeamPaint();
+}
+// --- WebRTC côté équipe : écran + caméra + micro envoyés à la régie.
 function clLocalStop(keepMedia){
   const L = CL.local;
   L.unsub.forEach(u=>{ try{ u(); }catch(e){} }); L.unsub = [];
   if (L.pc){ try{ L.pc.close(); }catch(e){} L.pc = null; }
-  if (!keepMedia){ [L.scr, L.cam].forEach(s=>{ if (s) s.getTracks().forEach(t=>t.stop()); }); L.scr = null; L.cam = null; L.wantUnsub && L.wantUnsub(); L.wantUnsub = null; }
-  L.state = keepMedia ? L.state : "";
+  if (!keepMedia){ [L.scr, L.cam, L.mic].forEach(s=>{ if (s) s.getTracks().forEach(t=>t.stop()); }); L.scr = null; L.cam = null; L.mic = null; if (L.wantUnsub){ L.wantUnsub(); L.wantUnsub = null; } L.state = ""; L.lastWant = 0; }
 }
 async function clShare(){
   if (!CL.tid) return;
@@ -30841,16 +31129,23 @@ async function clShare(){
   const L = CL.local;
   try{ L.scr = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:12, max:15}, width:{max:1920}, height:{max:1080}}, audio:false}); }
   catch(e){ appToast("Partage d’écran refusé. Sur Mac : Réglages › Confidentialité › Enregistrement de l’écran, autoriser le navigateur."); clTeamPaint(); return; }
-  try{ L.cam = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640}, height:{ideal:360}, frameRate:{ideal:15}}, audio:false}); }
+  try{ L.cam = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15}}, audio:false}); }
   catch(e){ L.cam = null; appToast("Caméra refusée : seul l’écran est partagé."); }
+  try{ L.mic = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}, video:false}); }
+  catch(e){ L.mic = null; }
+  L.micOn = false; clMicApply();
   L.scr.getVideoTracks()[0].addEventListener("ended", ()=>{ clLocalStop(); clTeamPaint(); });
-  clWatchWant();
+  clWatchRtc();
   await clOffer();
 }
-function clWatchWant(){
+function clWatchRtc(){
   const L = CL.local;
   if (L.wantUnsub || !CL.tid || !CL.code) return;
-  L.wantUnsub = clRtc(CL.tid).onSnapshot(s=>{ const d = s.data() || {}; if (d.want && d.want>L.lastWant){ const first = !L.lastWant; L.lastWant = d.want; if (!first && L.scr) clOffer(); } });
+  L.wantUnsub = clRtc(CL.tid).onSnapshot(s=>{
+    const d = s.data() || {};
+    if (!!d.adminMute!==L.adminMute){ L.adminMute = !!d.adminMute; clMicApply(); clTeamPaint(); if (L.adminMute) appToast("La régie a coupé votre micro."); }
+    if (d.want && d.want>L.lastWant){ const first = !L.lastWant; L.lastWant = d.want; if (!first && L.scr) clOffer(); }
+  });
 }
 async function clOffer(){
   const L = CL.local; if (!L.scr || !CL.tid) return;
@@ -30859,12 +31154,13 @@ async function clOffer(){
   L.pc = pc; L.sess = sess; L.state = "waiting"; clTeamPaint();
   L.scr.getTracks().forEach(t=>pc.addTrack(t, L.scr));
   if (L.cam) L.cam.getTracks().forEach(t=>pc.addTrack(t, L.cam));
+  if (L.mic) L.mic.getTracks().forEach(t=>pc.addTrack(t, L.mic));
   try{ const snd = pc.getSenders().find(s=>s.track && L.scr.getVideoTracks()[0]===s.track); if (snd){ const prm = snd.getParameters(); prm.encodings = prm.encodings && prm.encodings.length ? prm.encodings : [{}]; prm.encodings[0].maxBitrate = 2500000; snd.setParameters(prm).catch(()=>{}); } }catch(e){}
   const pend = [];
   pc.onicecandidate = ev=>{ if (ev.candidate) clRtc(tid).collection("cand").add({from:"team", sess, c:ev.candidate.toJSON(), at:Date.now()}).catch(()=>{}); };
   pc.onconnectionstatechange = ()=>{ const st = pc.connectionState; L.state = st==="connected" ? "connected" : st==="connecting" ? "connecting" : (st==="failed" || st==="disconnected") ? "" : L.state; clTeamPaint(); };
   const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
-  await clRtc(tid).set({sess, offer:{type:offer.type, sdp:offer.sdp}, scrId:L.scr.id, camId:L.cam ? L.cam.id : null, answer:null, ansSess:null, uid:clientId, upd:Date.now()}, {merge:true});
+  await clRtc(tid).set({sess, offer:{type:offer.type, sdp:offer.sdp}, scrId:L.scr.id, camId:L.cam ? L.cam.id : null, micId:L.mic ? L.mic.id : null, micOn:!!L.micOn, answer:null, ansSess:null, uid:clientId, upd:Date.now()}, {merge:true});
   L.unsub.push(clRtc(tid).onSnapshot(async s=>{
     const d = s.data() || {};
     if (d.answer && d.ansSess===sess && !pc.currentRemoteDescription){
@@ -30877,7 +31173,6 @@ async function clOffer(){
   })));
 }
 document.addEventListener("click", e=>{ if (e.target.closest("#adm-compete")) clCreate(); });
-
 // ---------- Chart Check en direct (mode « Kahoot ») ----------
 // Un admin anime une partie projetée en salle (code à 6 chiffres + QR code),
 // les joueurs connectés rejoignent depuis leur téléphone et répondent A B C D.
@@ -33349,6 +33644,7 @@ function updateShellForView(name){
 
 /* ============================= VIEW SWITCH ============================= */
 function switchView(name){
+  if (name!=="terminal" && document.body.classList.contains("cl-lock")) return; // compète : terminal seul
   if (typeof chartTouchLock==="function") chartTouchLock(false);
   pauseQuizIfActive(); // leaving to any other main tab pauses an in-progress quiz instead of losing it
   const prevView = document.body.dataset.view;
