@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="3860">
+<meta name="pt-build" content="3890">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -2957,7 +2957,16 @@
   .iv-tr:last-child{border-bottom:none;}
   .iv-tr:hover{background:color-mix(in srgb, var(--text) 4%, transparent);}
   .iv-tr .num{font-family:var(--mono);}
-  .iv-hold .iv-th, .iv-hold .iv-tr{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,.6fr) auto;}
+  .iv-hold .iv-th, .iv-hold .iv-tr{grid-template-columns:minmax(0,2fr) minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,.55fr) 148px;}
+  .iv-hold-entry, .iv-hold-px{display:flex;flex-direction:column;align-items:flex-end;gap:1px;}
+  .iv-hold-entry b, .iv-hold-px b{font-weight:600;}
+  .iv-hold-entry small, .iv-hold-px small{font-size:11px;color:var(--text-faint);}
+  .iv-hold-px small.up{color:var(--long);} .iv-hold-px small.down{color:var(--short);}
+  .iv-hold-mob{display:none !important;}
+  .iv-hold-tot{cursor:default;border-top:1px solid var(--border-soft);font-weight:600;}
+  .iv-hold-tot:hover{background:none;}
+  .iv-hold-tot .iv-asset b{font-size:12.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;font-family:var(--mono);}
+  @media (max-width:1100px){ .iv-hold .iv-th, .iv-hold .iv-tr{grid-template-columns:minmax(0,1.8fr) minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) 84px;} .iv-hold .iv-col-opt{display:none;} .iv-hold .iv-row-acts{flex-direction:column;} }
   .iv-mkt .iv-th, .iv-mkt .iv-tr{grid-template-columns:minmax(0,2.6fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.9fr);}
   .iv-asset{display:flex;align-items:center;gap:10px;min-width:0;}
   .iv-asset > span:last-child{display:flex;flex-direction:column;min-width:0;}
@@ -3067,6 +3076,13 @@
   .iv-fa-pos span{display:flex;align-items:center;color:var(--text-dim);}
   .iv-fa-pos b{font-family:var(--mono);font-weight:600;}
   .iv-fa-pos em{font-style:normal;font-family:var(--mono);font-size:12px;}
+  .iv-fa-pos-d{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:8px;border-top:1px solid var(--border-soft);}
+  .iv-fa-pos-d div{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .iv-fa-pos-d span{font-size:11px;color:var(--text-faint);}
+  .iv-fa-pos-d b{font-family:var(--mono);font-size:13px;}
+  .iv-fa-pos-d small{font-size:10.5px;color:var(--text-faint);}
+  .iv-fa-pos-d small.up{color:var(--long);} .iv-fa-pos-d small.down{color:var(--short);}
+  @media (max-width:640px){ .iv-fa-pos-d{grid-template-columns:repeat(2,minmax(0,1fr));} }
   .iv-fa-acts{display:flex;gap:8px;}
   .iv-fa-acts button{flex:1;}
   .iv-select{width:100%;font:inherit;font-size:14px;padding:10px 12px;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:8px;}
@@ -3137,9 +3153,11 @@
     .iv-card{padding:14px 14px;border-radius:12px;}
     .iv-col-opt{display:none !important;}
     .iv-hold .iv-th, .iv-hold .iv-tr{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1.2fr);}
-    .iv-hold .iv-th span:nth-child(2), .iv-hold .iv-tr > span:nth-child(2){display:none;}
+    .iv-hold .iv-col-wide{display:none !important;}
+    .iv-hold .iv-hold-mob{display:block !important;white-space:normal;}
     .iv-hold .iv-th span:last-child{display:none;}
-    .iv-hold .iv-row-acts{grid-column:1 / -1;justify-content:stretch;}
+    .iv-hold-tot > span:last-child{display:none;}
+    .iv-hold .iv-row-acts{grid-column:1 / -1;justify-content:stretch;flex-direction:row;}
     .iv-hold .iv-row-acts .iv-btn{flex:1;}
     .iv-mkt .iv-th, .iv-mkt .iv-tr{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,.8fr);}
     .iv-search{min-width:0;width:100%;}
@@ -6426,6 +6444,72 @@
   @container wbody (max-width: 210px){
     .pending-edit-row{grid-template-columns:minmax(0,1fr);}
   }
+
+  /* ---------- Compète live (v3890) ---------- */
+  body.cl-on{overflow:hidden;}
+  #cl-regie{position:fixed;inset:0;z-index:99990;background:#0c0d10;color:#f1ece4;display:flex;flex-direction:column;gap:12px;padding:14px 18px;font-family:var(--sans, system-ui, sans-serif);overflow:auto;}
+  #cl-regie .num{font-family:var(--mono, ui-monospace, monospace);font-variant-numeric:tabular-nums;}
+  #cl-regie .up{color:#31c882;} #cl-regie .down{color:#f0546a;}
+  .cl-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .cl-brand{display:flex;align-items:baseline;gap:10px;font-size:22px;} .cl-brand b{color:#f06429;font-size:26px;letter-spacing:.04em;}
+  .cl-clock{display:flex;flex-direction:column;align-items:center;} .cl-clock b{font-size:52px;line-height:1;font-family:var(--mono, monospace);} .cl-clock span{font-size:14px;color:#bdb5aa;}
+  #cl-regie.done .cl-clock span{color:#f06429;font-size:18px;font-weight:600;}
+  .cl-ctrl{display:flex;gap:6px;flex-wrap:wrap;}
+  #cl-regie button{font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid #3a322c;background:#1b1a1d;color:#f1ece4;cursor:pointer;}
+  #cl-regie button:hover{border-color:#f06429;}
+  #cl-regie .cl-ctrl button[data-cl="start"]{background:#f06429;border-color:#f06429;color:#14110f;font-weight:600;}
+  .cl-lobby{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:#15161a;border:1px solid #2a2a30;border-radius:14px;padding:14px;}
+  .cl-lobby[hidden]{display:none;}
+  .cl-join{display:flex;gap:14px;align-items:center;} .cl-join > div{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#bdb5aa;} .cl-join b{color:#f1ece4;font-size:16px;}
+  .cl-qr{width:132px;height:132px;background:#fff;border-radius:8px;padding:4px;} .cl-qr svg{width:100%;height:100%;display:block;}
+  .cl-set{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;} .cl-set label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8a8178;}
+  .cl-set input{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid #3a322c;background:#0c0d10;color:#f1ece4;min-width:150px;}
+  .cl-set input[type=number]{min-width:0;width:110px;} .cl-set p{flex-basis:100%;margin:0;font-size:13px;color:#bdb5aa;}
+  .cl-board{display:flex;gap:10px;}
+  .cl-b{flex:1;display:flex;align-items:center;gap:10px;background:#15161a;border:1px solid #2a2a30;border-radius:12px;padding:8px 14px;font-size:16px;}
+  .cl-b i{font-style:normal;font-family:var(--mono, monospace);color:#8a8178;} .cl-b b{flex:1;} .cl-b span{font-size:20px;font-weight:700;}
+  .cl-b.lead{border-color:#f06429;box-shadow:0 0 0 1px #f06429 inset;}
+  .cl-grid{flex:1;display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:12px;min-height:0;align-items:start;}
+  .cl-tile{display:flex;flex-direction:column;gap:8px;background:#15161a;border:1px solid #2a2a30;border-radius:14px;padding:10px;cursor:pointer;min-width:0;}
+  .cl-tile:hover{border-color:#5a4a3c;}
+  .cl-scr-wrap{position:relative;aspect-ratio:16/9;background:#050506;border-radius:10px;overflow:hidden;}
+  .cl-scr{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;}
+  .cl-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#8a8178;font-size:14px;text-align:center;padding:10px;}
+  .cl-tile.has-scr .cl-wait{display:none;}
+  .cl-cam{position:absolute;right:8px;bottom:8px;width:28%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid #f1ece4;background:#000;display:none;}
+  .cl-tile.has-cam .cl-cam{display:block;}
+  .cl-rank{position:absolute;left:8px;top:8px;background:#f06429;color:#14110f;font-weight:700;border-radius:999px;padding:2px 10px;font-size:14px;}
+  .cl-rank:empty{display:none;}
+  .cl-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;} .cl-meta h3{margin:0;font-size:18px;} .cl-sub{font-size:12px;color:#8a8178;}
+  .cl-pnl{font-size:28px;font-weight:700;}
+  .cl-kpis{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#8a8178;} .cl-kpis b{color:#f1ece4;}
+  .cl-pos table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;} .cl-pos th{text-align:left;color:#8a8178;font-weight:500;font-size:11px;padding:3px 4px;} .cl-pos td{padding:3px 4px;border-top:1px solid #24242a;}
+  .cl-none{margin:6px 0 0;font-size:13px;color:#8a8178;}
+  .cl-tools{display:none;gap:8px;align-items:center;flex-wrap:wrap;} .cl-zoomhint{font-size:12px;color:#8a8178;}
+  .cl-grid.focus{grid-template-columns:1fr;}
+  .cl-grid.focus .cl-tile{display:none;}
+  .cl-grid.focus .cl-tile.on{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:auto 1fr auto;cursor:default;}
+  .cl-grid.focus .cl-tile.on .cl-scr-wrap{grid-column:1;grid-row:1 / 4;aspect-ratio:auto;min-height:60vh;cursor:zoom-in;}
+  .cl-grid.focus .cl-tile.on .cl-scr-wrap.zoomed{cursor:grab;}
+  .cl-grid.focus .cl-tile.on .cl-meta{grid-column:2;grid-row:1;} .cl-grid.focus .cl-tile.on .cl-pnl{font-size:40px;}
+  .cl-grid.focus .cl-tile.on .cl-pos{grid-column:2;grid-row:2;overflow:auto;}
+  .cl-grid.focus .cl-tile.on .cl-tools{display:flex;grid-column:2;grid-row:3;}
+  .cl-grid.focus .cl-tile.on .cl-cam{position:absolute;right:12px;top:12px;bottom:auto;width:24%;}
+  #cl-team{position:fixed;left:16px;bottom:16px;z-index:9990;width:290px;background:var(--panel, #15161a);color:var(--text, #f1ece4);border:1px solid #f06429;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;}
+  #cl-team header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f06429;color:#14110f;border-radius:13px 13px 0 0;font-weight:700;}
+  #cl-team header button{background:none;border:none;color:#14110f;font-size:18px;line-height:1;cursor:pointer;padding:0 4px;}
+  #cl-team.min .clt-body{display:none;}
+  .clt-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px;} .clt-body p{margin:0;}
+  .clt-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;} .clt-row b{font-size:15px;}
+  #clt-pnl{font-size:20px;} #cl-team .up{color:var(--long, #31c882);} #cl-team .down{color:var(--short, #f0546a);}
+  .clt-rules{font-size:12px;color:var(--text-faint, #8a8178);}
+  .clt-teams{display:flex;flex-direction:column;gap:6px;}
+  #cl-team .clt-body button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--border-soft, #3a322c);background:var(--panel-2, #1f1f24);color:inherit;cursor:pointer;text-align:left;}
+  #cl-team .clt-body button:disabled{opacity:.45;cursor:not-allowed;}
+  #cl-team .clt-share{background:#f06429 !important;color:#14110f !important;border-color:#f06429 !important;font-weight:600;text-align:center !important;}
+  #cl-team .clt-share.ok{background:transparent !important;color:var(--long, #31c882) !important;border-color:var(--long, #31c882) !important;}
+  .clt-err{color:var(--short, #f0546a);}
+  @media (max-width:900px){ .cl-grid{grid-template-columns:1fr;} .cl-board{flex-direction:column;} .cl-lobby{grid-template-columns:1fr;} }
 </style>
 </head>
 <body data-view="terminal">
@@ -7294,7 +7378,7 @@
               <div><b class="num" id="adm-k-fb">—</b><span>retours</span></div>
             </div>
           </div>
-          <button type="button" class="nw-refresh" id="adm-refresh-all">↻ Tout actualiser</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="nw-refresh" id="adm-compete">🏆 Compète live</button><button type="button" class="nw-refresh" id="adm-refresh-all">↻ Tout actualiser</button></div>
         </header>
         <div class="seg adm-tabs" id="adm-tabs">
           <button type="button" class="on-mode active" data-adm-tab="traders">👥 Traders</button>
@@ -7622,7 +7706,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v3860 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v3890 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -7747,7 +7831,29 @@ const ASSETS = [
   // v3840 : Anthropic (ticker ANT). Avant l'introduction en Bourse prévue le
   // 19/11/2026, prix du contrat perpétuel « pré-IPO » du dex HIP-3 xyz de
   // Hyperliquid (coin ANT) ; même source ensuite (le perp suit l'action cotée).
-  {symbol:"ANT", name:"Anthropic (pré-IPO)", hyperliquid:{dex:"xyz", coin:"ANT"}, decimals:2, icon:"✳️", color:"#d97757", cat:"stock"},
+  {symbol:"ANT", name:"Anthropic", hyperliquid:{dex:"xyz", coin:"ANT"}, decimals:2, icon:"✳️", color:"#d97757", cat:"stock"},
+  // v3870 : autres actions US, perps du même dex HIP-3 xyz (cotés 24 h/24,
+  // même source que l'onglet Investissement). `optional` : une action absente
+  // du dex est simplement masquée au bout de 3 échecs.
+  {symbol:"AAPL", name:"Apple", hyperliquid:{dex:"xyz", coin:"AAPL"}, decimals:2, icon:"🍏", color:"#a3aab4", cat:"stock", optional:true},
+  {symbol:"MSFT", name:"Microsoft", hyperliquid:{dex:"xyz", coin:"MSFT"}, decimals:2, icon:"🪟", color:"#3fa7f0", cat:"stock", optional:true},
+  {symbol:"NVDA", name:"Nvidia", hyperliquid:{dex:"xyz", coin:"NVDA"}, decimals:2, icon:"🟩", color:"#76b900", cat:"stock", optional:true},
+  {symbol:"GOOGL", name:"Alphabet (Google)", hyperliquid:{dex:"xyz", coin:"GOOGL"}, decimals:2, icon:"🔎", color:"#4285f4", cat:"stock", optional:true},
+  {symbol:"AMZN", name:"Amazon", hyperliquid:{dex:"xyz", coin:"AMZN"}, decimals:2, icon:"📦", color:"#ff9900", cat:"stock", optional:true},
+  {symbol:"META", name:"Meta", hyperliquid:{dex:"xyz", coin:"META"}, decimals:2, icon:"🌐", color:"#0866ff", cat:"stock", optional:true},
+  {symbol:"TSLA", name:"Tesla", hyperliquid:{dex:"xyz", coin:"TSLA"}, decimals:2, icon:"🚗", color:"#e82127", cat:"stock", optional:true},
+  {symbol:"NFLX", name:"Netflix", hyperliquid:{dex:"xyz", coin:"NFLX"}, decimals:2, icon:"🎬", color:"#e50914", cat:"stock", optional:true},
+  {symbol:"AMD", name:"AMD", hyperliquid:{dex:"xyz", coin:"AMD"}, decimals:2, icon:"🔺", color:"#ed1c24", cat:"stock", optional:true},
+  {symbol:"AVGO", name:"Broadcom", hyperliquid:{dex:"xyz", coin:"AVGO"}, decimals:2, icon:"📡", color:"#cc092f", cat:"stock", optional:true},
+  {symbol:"TSM", name:"TSMC", hyperliquid:{dex:"xyz", coin:"TSM"}, decimals:2, icon:"🏭", color:"#c4161c", cat:"stock", optional:true},
+  {symbol:"MU", name:"Micron", hyperliquid:{dex:"xyz", coin:"MU"}, decimals:2, icon:"💾", color:"#4c8bf5", cat:"stock", optional:true},
+  {symbol:"INTC", name:"Intel", hyperliquid:{dex:"xyz", coin:"INTC"}, decimals:2, icon:"🔷", color:"#0071c5", cat:"stock", optional:true},
+  {symbol:"ORCL", name:"Oracle", hyperliquid:{dex:"xyz", coin:"ORCL"}, decimals:2, icon:"🗄️", color:"#f80000", cat:"stock", optional:true},
+  {symbol:"PLTR", name:"Palantir", hyperliquid:{dex:"xyz", coin:"PLTR"}, decimals:2, icon:"👁️", color:"#9aa3ad", cat:"stock", optional:true},
+  {symbol:"COIN", name:"Coinbase", hyperliquid:{dex:"xyz", coin:"COIN"}, decimals:2, icon:"🪙", color:"#0052ff", cat:"stock", optional:true},
+  {symbol:"HOOD", name:"Robinhood", hyperliquid:{dex:"xyz", coin:"HOOD"}, decimals:2, icon:"🪶", color:"#ccff00", cat:"stock", optional:true},
+  {symbol:"MSTR", name:"Strategy (MicroStrategy)", hyperliquid:{dex:"xyz", coin:"MSTR"}, decimals:2, icon:"₿", color:"#f7931a", cat:"stock", optional:true},
+  {symbol:"LLY", name:"Eli Lilly", hyperliquid:{dex:"xyz", coin:"LLY"}, decimals:2, icon:"💊", color:"#d52b1e", cat:"stock", optional:true},
 ];
 // Assets flagged `delisted` stay in ASSETS (price polling, mark-to-market,
 // liquidation checks and closing an existing position all still need to
@@ -13181,6 +13287,7 @@ function initCandleTheme(){
 // changes here.
 const TV_SYMBOL_MAP = {
   ANT:"HIP3XYZ:ANTUSDC.P",
+  AAPL:"HIP3XYZ:AAPLUSDC.P", MSFT:"HIP3XYZ:MSFTUSDC.P", NVDA:"HIP3XYZ:NVDAUSDC.P", GOOGL:"HIP3XYZ:GOOGLUSDC.P", AMZN:"HIP3XYZ:AMZNUSDC.P", META:"HIP3XYZ:METAUSDC.P", TSLA:"HIP3XYZ:TSLAUSDC.P", NFLX:"HIP3XYZ:NFLXUSDC.P", AMD:"HIP3XYZ:AMDUSDC.P", AVGO:"HIP3XYZ:AVGOUSDC.P", TSM:"HIP3XYZ:TSMUSDC.P", MU:"HIP3XYZ:MUUSDC.P", INTC:"HIP3XYZ:INTCUSDC.P", ORCL:"HIP3XYZ:ORCLUSDC.P", PLTR:"HIP3XYZ:PLTRUSDC.P", COIN:"HIP3XYZ:COINUSDC.P", HOOD:"HIP3XYZ:HOODUSDC.P", MSTR:"HIP3XYZ:MSTRUSDC.P", LLY:"HIP3XYZ:LLYUSDC.P",
   BTC:"BINANCE:BTCUSDT.P", ETH:"BINANCE:ETHUSDT.P", SOL:"BINANCE:SOLUSDT.P", HYPE:"BINANCE:HYPEUSDT.P",
   XRP:"BINANCE:XRPUSDT.P", ZEC:"BINANCE:ZECUSDT.P", ASTER:"BINANCE:ASTERUSDT.P", SUI:"BINANCE:SUIUSDT.P",
   DOGE:"BINANCE:DOGEUSDT.P", LINK:"BINANCE:LINKUSDT.P", AVAX:"BINANCE:AVAXUSDT.P",
@@ -21070,6 +21177,7 @@ function submitOrder(){
       msg.textContent = "Entrez une taille de position valide.";
       return;
     }
+    { const clb = clOrderBlock(notional); if (clb){ msg.textContent = clb; return; } }
     const initMargin = notional/leverage;
     if (!(initMargin>=0) || !isFinite(initMargin)){
       msg.textContent = "Impossible de calculer la marge requise — vérifie le levier et la taille.";
@@ -21120,6 +21228,7 @@ function submitLimitOrder(msg){
     if (!(limitPrice>0)){ msg.textContent = "Entrez un prix limite valide."; return; }
     const notional = currentSizeInputToNotional(limitPrice);
     if (!(notional>0)){ msg.textContent = "Entrez une taille de position valide."; return; }
+    { const clb = clOrderBlock(notional); if (clb){ msg.textContent = clb; return; } }
     const initMargin = notional/leverage;
     if (!(initMargin>=0) || !isFinite(initMargin)){ msg.textContent = "Impossible de calculer la marge requise — vérifie le levier et la taille."; return; }
     const entryFeeEst = notional*MAKER_FEE_RATE;
@@ -28231,6 +28340,27 @@ function dailyAtr(c, end, len){
   for (let k=Math.max(1, end-len); k<end; k++){ s += Math.max(c[k][2]-c[k][3], Math.abs(c[k][2]-c[k-1][4]), Math.abs(c[k][3]-c[k-1][4])); n++; }
   return n ? s/n : 0;
 }
+// v3880 : graphique illisible (bougies plates ou sans volume, ou mèches qui
+// écrasent les corps : bougies trop grandes par rapport à la hauteur du
+// graphique). Mesuré sur la fenêtre affichée [a, ci]. Seuils calés sur Binance
+// (BTC, ETH, SOL, LINK, PAXG en 15 min et 1 h) : écarte ~10 % des graphiques
+// crypto et ~70 % de ceux de l'or (PAXG), le plus mince.
+function chartUnreadable(c, a, ci){
+  const rg = [], bd = [], wk = []; let lo = Infinity, hi = -Infinity, same = 0, novol = 0, n = 0;
+  for (let k=a;k<=ci;k++){ const x = c[k]; if (!x) continue; n++;
+    const r = x[2]-x[3], b = Math.abs(x[4]-x[1]); rg.push(r); bd.push(b); wk.push(r-b);
+    lo = Math.min(lo, x[3]); hi = Math.max(hi, x[2]);
+    if (k>a && c[k-1] && x[4]===c[k-1][4]) same++; if (!(x[5]>0)) novol++; }
+  if (n<20) return false;
+  const q = (arr,p)=>{ const v = arr.slice().sort((x,y)=>x-y); return v[Math.min(v.length-1, Math.floor(p*v.length))]; };
+  const med = q(rg,.5), mb = q(bd,.5), w90 = q(wk,.9), span = hi-lo;
+  if (!(med>0) || !(span>0)) return true;
+  const flat = rg.filter(r=>r<=0.2*med).length;
+  if (flat/n > 0.2 || same/n > 0.12 || novol/n > 0.05) return true;
+  return med/span > 0.1 || w90/span > 0.12 || (mb/med < 0.35 && med/span > 0.06);
+}
+const DAILY_READ_FROM = "2026-11-27";
+function dailyReadable(rd){ const ci = DAILY_WARM+DAILY_SHOW-1; return !chartUnreadable(rd.c, ci-DAILY_SHOW+1, ci); }
 function dailyQualifies(rd){
   const last = rd.c[DAILY_WARM+DAILY_SHOW-1][4], fin = rd.c[DAILY_WARM+DAILY_SHOW+DAILY_AFTER-1][4];
   return Math.abs(fin-last) >= 1.5*dailyAtr(rd.c, DAILY_WARM+DAILY_SHOW, 20);
@@ -28472,7 +28602,11 @@ function dailyLoad(day, seed, v){
         if (v==="bias"){ try{ const ci = DAILY_WARM+DAILY_SHOW-1, b = dxThemeRead(dxTheme(day).k, rd.c, ci, ci-DAILY_SHOW+1).bias; if (b && b!==t) return false; }catch(e){} }
         return true;
       };
-      const good = theory ? (rd=>dailyQualifies(rd) && win(rd)) : setups ? (rd=>dailyQualifies(rd) && clear(rd)) : dailyQualifies;
+      const good0 = theory ? (rd=>dailyQualifies(rd) && win(rd)) : setups ? (rd=>dailyQualifies(rd) && clear(rd)) : dailyQualifies;
+      // v3880 : depuis DAILY_READ_FROM (et en illimité), graphiques lisibles d'abord.
+      const readOn = !!seed || day >= DAILY_READ_FROM;
+      const R = fn=>readOn ? (rd=>dailyReadable(rd) && fn(rd)) : fn;
+      const good = R(good0);
       const cands = dailyPlan(day, seed, theory ? 120 : setups ? 45 : DAILY_CANDIDATES), got = [];
       for (let i=0; i<cands.length; i+=5){
         const batch = cands.slice(i, i+5);
@@ -28484,7 +28618,9 @@ function dailyLoad(day, seed, v){
       // net), en évitant si possible deux fois le même actif.
       const pick = [];
       const take = (ok, uniq)=>got.forEach(rd=>{ if (pick.length<DAILY_ROUNDS && !pick.includes(rd) && ok(rd) && (!uniq || !pick.some(x=>x.sym===rd.sym))) pick.push(rd); });
-      take(good, true); take(good, false); if (theory){ take(win, true); take(win, false); } if (setups){ take(clear, true); take(dailyQualifies, true); } take(dailyQualifies, false); take(()=>true, false);
+      take(good, true); take(good, false); if (theory){ take(R(win), true); take(R(win), false); } if (setups){ take(R(clear), true); take(R(dailyQualifies), true); }
+      if (readOn){ take(good0, true); take(good0, false); if (theory){ take(win, true); take(win, false); } if (setups){ take(clear, true); take(dailyQualifies, true); } }
+      take(dailyQualifies, false); take(()=>true, false);
       if (pick.length < DAILY_ROUNDS) throw new Error("klines indisponibles");
       pick.sort((a,b)=>got.indexOf(a)-got.indexOf(b));
       return pick;
@@ -29900,7 +30036,7 @@ function gqFeatures(rd){
     for (let k=a;k<=ci;k++) rg.push(c[k][2]-c[k][3]);
     const med = rg.slice().sort((x,y)=>x-y)[Math.floor(rg.length/2)] || 0;
     for (let k=a;k<=ci;k++){ n++; const r = c[k][2]-c[k][3]; if (r <= 0.2*med || r <= 0) flat++; if (k>a && c[k][4]===c[k-1][4]) same++; if (!(c[k][5]>0)) novol++; }
-    f.illiq = !(med>0) || flat/n > 0.2 || same/n > 0.12 || novol/n > 0.05; }
+    f.illiq = !(med>0) || flat/n > 0.2 || same/n > 0.12 || novol/n > 0.05 || chartUnreadable(c, a, ci); }
   let lo = Infinity, hi = -Infinity; for (let k=a;k<=ci;k++){ lo = Math.min(lo, c[k][3]); hi = Math.max(hi, c[k][2]); }
   f.lo = lo; f.hi = hi; f.span = hi-lo; f.width = f.span/atr;
   f.net = (cl[ci]-cl[a])/(f.span||1);
@@ -30360,6 +30496,381 @@ function ptQrSvg(text){
   for (let y=0;y<N;y++) for (let x=0;x<N;x++) if (M[y][x]) d += "M"+(x+q)+" "+(y+q)+"h1v1h-1z";
   return '<svg viewBox="0 0 '+(N+2*q)+' '+(N+2*q)+'" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
 }
+
+// ---------- Compète live (v3890) ----------
+// Un admin crée une compète (code à 6 chiffres) et l'affiche en régie
+// (?compete=CODE&regie=1) : les 3 écrans et les 3 caméras des équipes en
+// direct (WebRTC, signalisation par Firestore), le classement, les positions,
+// un clic pour zoomer sur une équipe. Chaque équipe ouvre ?compete=CODE sur son
+// ordinateur, choisit son équipe et partage son écran et sa caméra. Pendant la
+// compète : levier x5 max et exposition plafonnée (capital × levier), score =
+// gain en $ depuis le départ (équité). À la fin, les positions sont fermées.
+// Firestore : comp/{code} (admin), comp/{code}/teams/{tid} (l'équipe),
+// comp/{code}/rtc/{tid} + /cand (offre/réponse WebRTC et candidats ICE).
+const CL_TEAMS0 = ["Cerine & Jeanne", "Raph & Gabriel", "Arthur & Ruben"];
+const CL_ICE = {iceServers:[{urls:["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"]}]};
+const CL = {code:null, role:null, doc:null, teams:{}, tid:null, unsub:[], pcs:{}, focus:null, zoom:{}, built:false,
+  local:{scr:null, cam:null, pc:null, sess:null, unsub:[], state:"", lastWant:0}, eq0:null, finDone:false, pubT:0, tick:0, joining:false, err:""};
+function clRef(c){ return db.collection("comp").doc(String(c || CL.code)); }
+function clRtc(tid){ return clRef().collection("rtc").doc(tid); }
+function clUrl(c){ return location.origin + location.pathname + "?compete=" + c; }
+function clTeamsList(){ return (CL.doc && Array.isArray(CL.doc.teams) && CL.doc.teams.length) ? CL.doc.teams : CL_TEAMS0.map((n,i)=>({id:"t"+(i+1), name:n})); }
+function clTeamName(tid){ const t = clTeamsList().find(x=>x.id===tid); return t ? t.name : tid; }
+function clLeft(){ const d = CL.doc; if (!d || d.status!=="running" || !d.startAt) return null; return Math.max(0, d.startAt + (d.durMin||20)*60e3 - Date.now()); }
+function clPre(){ const d = CL.doc; return d && d.status==="running" && d.startAt && Date.now() < d.startAt ? d.startAt - Date.now() : 0; }
+function clFmtT(ms){ const s = Math.ceil(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2, "0"); }
+function clExposure(){ return state.positions.reduce((s,p)=>s+(+p.notional||0), 0); }
+function clLevCap(){ return (CL.role==="team" && CL.tid && CL.doc && CL.doc.status!=="done") ? (CL.doc.lev||5) : 0; }
+// Garde-fou appelé par submitOrder / submitLimitOrder : "" = ordre autorisé.
+function clOrderBlock(notional){
+  if (CL.role!=="team" || !CL.tid || !CL.doc) return "";
+  const d = CL.doc;
+  if (d.status==="lobby" || clPre()>0) return "Compète : attends le départ pour trader.";
+  if (d.status==="done" || clLeft()===0) return "Compète terminée : plus d'ordre possible.";
+  if (leverage > (d.lev||5)) return "Compète : levier x"+(d.lev||5)+" maximum.";
+  const max = (d.cap||10000)*(d.lev||5);
+  if (clExposure() + notional > max + 0.01) return "Compète : exposition max "+fmtMoney(max)+" (capital "+fmtMoney(d.cap||10000)+" × x"+(d.lev||5)+"), déjà "+fmtMoney(clExposure())+" ouverts.";
+  return "";
+}
+function clStop(){
+  CL.unsub.forEach(u=>{ try{ u(); }catch(e){} }); CL.unsub = [];
+  Object.values(CL.pcs).forEach(x=>{ try{ x.unsub && x.unsub(); x.pc.close(); }catch(e){} }); CL.pcs = {};
+  clLocalStop();
+  clearInterval(CL.tick); CL.tick = 0;
+  const r = document.getElementById("cl-regie"); if (r) r.remove();
+  const t = document.getElementById("cl-team"); if (t) t.remove();
+  document.body.classList.remove("cl-on");
+  Object.assign(CL, {code:null, role:null, doc:null, teams:{}, tid:null, focus:null, zoom:{}, built:false, eq0:null, finDone:false});
+  if (typeof enforceLeverageAccess==="function") enforceLeverageAccess();
+}
+function clSignedIn(){ return !!(gqCanSync() && accountDocExists); }
+
+// ===== Admin : créer la compète =====
+async function clCreate(){
+  if (!state.isAdmin){ appToast("Réservé aux admins."); return; }
+  if (!clSignedIn()){ appToast("Connecte-toi d'abord."); return; }
+  let code = null;
+  for (let t=0; t<6 && !code; t++){
+    const c = String(100000 + Math.floor(Math.random()*900000));
+    try{ const s = await clRef(c).get(); if (!s.exists) code = c; }catch(e){ appToast("Firebase indisponible."); return; }
+  }
+  if (!code){ appToast("Impossible de créer la compète, réessaie."); return; }
+  try{
+    await clRef(code).set({host:clientId, status:"lobby", durMin:20, cap:10000, lev:5, startAt:null,
+      teams:CL_TEAMS0.map((n,i)=>({id:"t"+(i+1), name:n})), created:firebase.firestore.FieldValue.serverTimestamp()});
+  }catch(e){ appToast("Création refusée : déploie les règles Firestore de la compète (SERVER_SETUP.md)."); return; }
+  try{ const u = new URL(location.href); u.searchParams.set("compete", code); u.searchParams.set("regie", "1"); history.replaceState(null, "", u.pathname+u.search+u.hash); }catch(e){}
+  clOpenRegie(code);
+}
+
+// ===== Régie =====
+function clOpenRegie(code){
+  clStop();
+  CL.code = code; CL.role = "regie";
+  document.body.classList.add("cl-on");
+  CL.unsub.push(clRef().onSnapshot(s=>{ CL.doc = s.exists ? s.data() : null; clRegiePaint(true); }, e=>{ CL.err = "Lecture refusée (règles Firestore ?)"; clRegiePaint(true); }));
+  CL.unsub.push(clRef().collection("teams").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if (ch.type==="removed") delete CL.teams[ch.doc.id]; else CL.teams[ch.doc.id] = ch.doc.data(); }); clRegiePaint(false); }));
+  CL.unsub.push(clRef().collection("rtc").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if (ch.type!=="removed") clRegieOffer(ch.doc.id, ch.doc.data()); }); }));
+  CL.tick = setInterval(()=>{ clRegieTick(); }, 500);
+}
+function clRegieBuild(){
+  const root = document.createElement("div"); root.id = "cl-regie";
+  root.innerHTML =
+    '<header class="cl-head"><div class="cl-brand"><b>EDB</b><span>Compète de Noël</span></div>'+
+      '<div class="cl-clock"><b id="cl-clock">20:00</b><span id="cl-status">En attente</span></div>'+
+      '<div class="cl-ctrl"><button type="button" data-cl="start">Démarrer</button><button type="button" data-cl="stop">Arrêter</button><button type="button" data-cl="reset">Nouvelle manche</button><button type="button" data-cl="fs">Plein écran</button><button type="button" data-cl="quit">Quitter</button></div></header>'+
+    '<div class="cl-lobby" id="cl-lobby"></div>'+
+    '<div class="cl-board" id="cl-board"></div>'+
+    '<div class="cl-grid" id="cl-grid">'+clTeamsList().map(t=>
+      '<section class="cl-tile" data-tid="'+t.id+'">'+
+        '<div class="cl-scr-wrap"><video class="cl-scr" autoplay playsinline muted></video><p class="cl-wait">En attente du partage d’écran…</p>'+
+          '<video class="cl-cam" autoplay playsinline muted></video><span class="cl-rank"></span></div>'+
+        '<div class="cl-meta"><div><h3 class="cl-name"></h3><span class="cl-sub"></span></div><div class="cl-pnl num">—</div></div>'+
+        '<div class="cl-pos"></div>'+
+        '<div class="cl-tools"><button type="button" data-cl="renew" data-tid="'+t.id+'">Reconnecter</button><button type="button" data-cl="free" data-tid="'+t.id+'">Libérer l’équipe</button><button type="button" data-cl="back">← Toutes les équipes</button><span class="cl-zoomhint">Molette : zoomer · glisser : se déplacer · double-clic : 100 %</span></div>'+
+      '</section>').join("")+'</div>';
+  document.body.appendChild(root);
+  root.addEventListener("click", clRegieClick);
+  root.querySelectorAll(".cl-scr-wrap").forEach(w=>clZoomWire(w));
+  document.addEventListener("keydown", clRegieKey);
+  CL.built = true;
+}
+function clRegieKey(e){ if (CL.role==="regie" && e.key==="Escape" && CL.focus){ CL.focus = null; clRegiePaint(false); } }
+async function clRegieClick(e){
+  const b = e.target.closest("[data-cl]");
+  if (b){
+    e.stopPropagation();
+    const a = b.dataset.cl, tid = b.dataset.tid;
+    try{
+      if (a==="start"){ const dur = Math.max(1, Math.min(120, parseInt((document.getElementById("cl-in-dur")||{}).value, 10) || CL.doc.durMin || 20)); await clRef().update({status:"running", startAt:Date.now()+5000, durMin:dur, endAt:null}); }
+      else if (a==="stop"){ await clRef().update({status:"done", endAt:Date.now()}); }
+      else if (a==="reset"){ await clRef().update({status:"lobby", startAt:null, endAt:null}); }
+      else if (a==="fs"){ if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }
+      else if (a==="quit"){ clStop(); try{ const u = new URL(location.href); u.searchParams.delete("compete"); u.searchParams.delete("regie"); history.replaceState(null, "", u.pathname+u.search+u.hash); }catch(err){} }
+      else if (a==="renew"){ await clRtc(tid).set({want:Date.now()}, {merge:true}); appToast("Demande de reconnexion envoyée à l’équipe."); }
+      else if (a==="free"){ if (confirm("Libérer l’équipe « "+clTeamName(tid)+" » ? Un autre compte pourra la rejoindre.")) await clRef().collection("teams").doc(tid).delete(); }
+      else if (a==="save"){
+        const teams = clTeamsList().map(t=>({id:t.id, name:String((document.getElementById("cl-in-"+t.id)||{}).value || t.name).slice(0, 40)}));
+        const cap = Math.max(100, parseFloat((document.getElementById("cl-in-cap")||{}).value) || 10000);
+        const dur = Math.max(1, Math.min(120, parseInt((document.getElementById("cl-in-dur")||{}).value, 10) || 20));
+        await clRef().update({teams, cap, durMin:dur}); appToast("Enregistré.");
+      }
+      else if (a==="back"){ CL.focus = null; clRegiePaint(false); }
+      else if (a==="copy"){ try{ await navigator.clipboard.writeText(clUrl(CL.code)); appToast("Lien copié."); }catch(err){ appToast(clUrl(CL.code)); } }
+    }catch(err){ console.warn("cl", err); appToast("Action refusée (règles Firestore ?)"); }
+    return;
+  }
+  if (e.target.closest("input, .cl-lobby")) return;
+  const tile = e.target.closest(".cl-tile");
+  if (tile && CL.focus===tile.dataset.tid && e.target.closest(".cl-scr-wrap")) return; // en vue détaillée, l'écran sert au zoom
+  if (tile){ CL.focus = CL.focus===tile.dataset.tid ? null : tile.dataset.tid; clRegiePaint(false); }
+}
+function clRanking(){
+  return clTeamsList().map(t=>{ const d = CL.teams[t.id] || {}; return {id:t.id, name:t.name, d, pnl:typeof d.pnl==="number" ? d.pnl : null}; })
+    .sort((a,b)=>(b.pnl==null ? -1e15 : b.pnl)-(a.pnl==null ? -1e15 : a.pnl));
+}
+function clRegiePaint(full){
+  if (CL.role!=="regie") return;
+  if (!CL.built) clRegieBuild();
+  const root = document.getElementById("cl-regie"); if (!root) return;
+  const d = CL.doc || {};
+  // Lobby : lien, QR, réglages.
+  const lob = document.getElementById("cl-lobby");
+  if (full){
+    lob.hidden = d.status!=="lobby";
+    if (d.status==="lobby") lob.innerHTML =
+      '<div class="cl-join"><div class="cl-qr">'+ptQrSvg(clUrl(CL.code))+'</div><div><span>Sur chaque ordinateur d’équipe, ouvrir</span><b>'+escapeHtml(clUrl(CL.code).replace(/^https?:\/\//, ""))+'</b><span>Code <b class="num">'+CL.code+'</b> · se connecter, choisir son équipe, puis « Partager écran + caméra ».</span><button type="button" data-cl="copy">Copier le lien</button></div></div>'+
+      '<div class="cl-set">'+clTeamsList().map(t=>'<label>'+t.id.toUpperCase()+'<input id="cl-in-'+t.id+'" value="'+escapeHtml(t.name)+'" maxlength="40"></label>').join("")+
+        '<label>Durée (min)<input id="cl-in-dur" type="number" min="1" max="120" value="'+(d.durMin||20)+'"></label><label>Capital ($)<input id="cl-in-cap" type="number" min="100" step="100" value="'+(d.cap||10000)+'"></label>'+
+        '<p>Levier x'+(d.lev||5)+' max · exposition max '+fmtMoney((d.cap||10000)*(d.lev||5))+' par équipe · le score = gain en $ pendant la compète.</p><button type="button" data-cl="save">Enregistrer</button></div>';
+  }
+  const rk = clRanking();
+  document.getElementById("cl-board").innerHTML = rk.map((r,i)=>'<div class="cl-b'+(i===0 && r.pnl!=null ? " lead" : "")+'"><i>'+(i+1)+'</i><b>'+escapeHtml(r.name)+'</b><span class="num '+(r.pnl==null ? "" : r.pnl>=0 ? "up" : "down")+'">'+(r.pnl==null ? "—" : fmtMoneySigned(r.pnl))+'</span></div>').join("");
+  const grid = document.getElementById("cl-grid");
+  grid.classList.toggle("focus", !!CL.focus);
+  clTeamsList().forEach(t=>{
+    const tile = grid.querySelector('.cl-tile[data-tid="'+t.id+'"]'); if (!tile) return;
+    const td = CL.teams[t.id] || null, rank = rk.findIndex(r=>r.id===t.id)+1;
+    tile.classList.toggle("on", CL.focus===t.id);
+    tile.querySelector(".cl-name").textContent = t.name;
+    const stale = td && td.upd && Date.now()-td.upd > 12000;
+    tile.querySelector(".cl-sub").textContent = !td ? "Équipe pas encore connectée" : (td.pseudo ? "Compte : "+td.pseudo : "")+(stale ? " · hors ligne" : "")+(td.fin ? " · terminé" : "");
+    const pnl = tile.querySelector(".cl-pnl");
+    pnl.textContent = td && typeof td.pnl==="number" ? fmtMoneySigned(td.pnl) : "—";
+    pnl.className = "cl-pnl num "+(td && typeof td.pnl==="number" ? (td.pnl>=0 ? "up" : "down") : "");
+    tile.querySelector(".cl-rank").textContent = td && typeof td.pnl==="number" ? "#"+rank : "";
+    const pos = (td && Array.isArray(td.pos)) ? td.pos : [];
+    tile.querySelector(".cl-pos").innerHTML = (td ? '<div class="cl-kpis"><span>Exposition <b class="num">'+fmtMoney(td.expo||0)+'</b></span><span>Trades <b class="num">'+(td.nT||0)+'</b></span><span>Équité <b class="num">'+(typeof td.eq==="number" ? fmtMoney(td.eq) : "—")+'</b></span></div>' : '')+
+      (pos.length ? '<table><tr><th>Actif</th><th>Sens</th><th>Levier</th><th>Taille</th><th>Entrée</th><th>P&amp;L</th></tr>'+pos.map(p=>'<tr><td>'+escapeHtml(p.s)+'</td><td class="'+(p.d==="long" ? "up" : "down")+'">'+(p.d==="long" ? "Long" : "Short")+'</td><td>x'+(+p.l||0).toFixed(0)+'</td><td class="num">'+fmtMoney(p.n||0)+'</td><td class="num">'+(+p.e||0).toLocaleString("fr-FR", {maximumFractionDigits:4})+'</td><td class="num '+((p.u||0)>=0 ? "up" : "down")+'">'+fmtMoneySigned(p.u||0)+'</td></tr>').join("")+'</table>' : (td ? '<p class="cl-none">Aucune position ouverte</p>' : ''));
+  });
+  clRegieTick();
+}
+function clRegieTick(){
+  if (CL.role!=="regie" || !CL.built) return;
+  const d = CL.doc || {}, clock = document.getElementById("cl-clock"), st = document.getElementById("cl-status");
+  if (!clock) return;
+  const pre = clPre(), left = clLeft();
+  if (d.status==="running" && pre>0){ clock.textContent = String(Math.ceil(pre/1000)); st.textContent = "Départ dans…"; }
+  else if (d.status==="running" && left>0){ clock.textContent = clFmtT(left); st.textContent = "En cours · levier x"+(d.lev||5)+" max"; }
+  else if (d.status==="running" && left===0){ clock.textContent = "0:00"; st.textContent = "Terminé"; if (d.host===clientId || state.isAdmin) clRef().update({status:"done", endAt:Date.now()}).catch(()=>{}); }
+  else if (d.status==="done"){ const w = clRanking()[0]; clock.textContent = "Fin"; st.textContent = w && w.pnl!=null ? "Victoire : "+w.name+" ("+fmtMoneySigned(w.pnl)+")" : "Compète terminée"; }
+  else { clock.textContent = clFmtT((d.durMin||20)*60e3); st.textContent = CL.err || "En attente du départ"; }
+  document.getElementById("cl-regie").classList.toggle("done", d.status==="done");
+}
+// --- WebRTC côté régie : une connexion par équipe, qui reçoit l'écran et la caméra.
+async function clRegieOffer(tid, d){
+  if (CL.role!=="regie" || !d || !d.offer || !d.sess) return;
+  const cur = CL.pcs[tid];
+  if (cur && cur.sess===d.sess) return;
+  if (d.ansSess===d.sess && !cur){ clRtc(tid).set({want:Date.now()}, {merge:true}).catch(()=>{}); return; } // offre déjà prise par une autre régie : on en redemande une
+  if (cur){ try{ cur.unsub && cur.unsub(); cur.pc.close(); }catch(e){} }
+  const pc = new RTCPeerConnection(CL_ICE), sess = d.sess;
+  CL.pcs[tid] = {pc, sess, unsub:null};
+  pc.ontrack = ev=>{
+    const sid = ev.streams && ev.streams[0] ? ev.streams[0].id : "";
+    const isCam = d.camId ? sid===d.camId : false;
+    const tile = document.querySelector('#cl-grid .cl-tile[data-tid="'+tid+'"]'); if (!tile) return;
+    const v = tile.querySelector(isCam ? ".cl-cam" : ".cl-scr");
+    v.srcObject = ev.streams[0] || new MediaStream([ev.track]);
+    v.play().catch(()=>{});
+    tile.classList.add(isCam ? "has-cam" : "has-scr");
+  };
+  pc.onconnectionstatechange = ()=>{ const tile = document.querySelector('#cl-grid .cl-tile[data-tid="'+tid+'"]'); if (tile && (pc.connectionState==="failed" || pc.connectionState==="closed")) tile.classList.remove("has-scr", "has-cam"); };
+  pc.onicecandidate = ev=>{ if (ev.candidate) clRtc(tid).collection("cand").add({from:"regie", sess, c:ev.candidate.toJSON(), at:Date.now()}).catch(()=>{}); };
+  try{
+    await pc.setRemoteDescription(d.offer);
+    const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+    await clRtc(tid).set({answer:{type:ans.type, sdp:ans.sdp}, ansSess:sess}, {merge:true});
+    CL.pcs[tid].unsub = clRtc(tid).collection("cand").where("sess", "==", sess).onSnapshot(s=>s.docChanges().forEach(ch=>{
+      if (ch.type!=="added") return; const x = ch.doc.data(); if (x.from==="team") pc.addIceCandidate(x.c).catch(()=>{});
+    }));
+  }catch(e){ console.warn("cl rtc", e); }
+}
+// --- Zoom dans l'écran d'une équipe : molette, glisser, double-clic.
+function clZoomWire(w){
+  const v = w.querySelector(".cl-scr"), tid = w.closest(".cl-tile").dataset.tid;
+  const Z = CL.zoom[tid] = {s:1, x:0, y:0};
+  const apply = ()=>{ v.style.transform = "translate("+Z.x+"px,"+Z.y+"px) scale("+Z.s+")"; w.classList.toggle("zoomed", Z.s>1.01); };
+  w.addEventListener("wheel", e=>{
+    if (!w.closest(".cl-tile").classList.contains("on") && !CL.focus) return; // zoom en vue détaillée
+    e.preventDefault();
+    const r = w.getBoundingClientRect(), mx = e.clientX-r.left, my = e.clientY-r.top;
+    const ns = Math.max(1, Math.min(5, Z.s*(e.deltaY<0 ? 1.18 : 1/1.18)));
+    Z.x = mx-(mx-Z.x)*(ns/Z.s); Z.y = my-(my-Z.y)*(ns/Z.s); Z.s = ns;
+    if (Z.s<=1.01){ Z.s = 1; Z.x = 0; Z.y = 0; }
+    Z.x = Math.min(0, Math.max(r.width-r.width*Z.s, Z.x)); Z.y = Math.min(0, Math.max(r.height-r.height*Z.s, Z.y));
+    apply();
+  }, {passive:false});
+  let drag = null;
+  w.addEventListener("mousedown", e=>{ if (Z.s>1.01){ drag = {x:e.clientX-Z.x, y:e.clientY-Z.y}; e.preventDefault(); } });
+  window.addEventListener("mousemove", e=>{ if (!drag) return; const r = w.getBoundingClientRect(); Z.x = Math.min(0, Math.max(r.width-r.width*Z.s, e.clientX-drag.x)); Z.y = Math.min(0, Math.max(r.height-r.height*Z.s, e.clientY-drag.y)); apply(); });
+  window.addEventListener("mouseup", ()=>{ drag = null; });
+  w.addEventListener("dblclick", e=>{ e.stopPropagation(); Z.s = 1; Z.x = 0; Z.y = 0; apply(); });
+}
+
+// ===== Équipe =====
+function clOpenTeam(code){
+  clStop();
+  CL.code = code; CL.role = "team";
+  const p = document.createElement("div"); p.id = "cl-team"; document.body.appendChild(p);
+  p.addEventListener("click", clTeamClick);
+  CL.unsub.push(clRef().onSnapshot(s=>{
+    const prev = CL.doc ? CL.doc.status : null; CL.doc = s.exists ? s.data() : null;
+    if (!CL.doc){ CL.err = "Compète introuvable : vérifie le lien."; }
+    if (CL.doc && CL.doc.status==="lobby" && prev && prev!=="lobby"){ CL.eq0 = null; CL.finDone = false; clPublish(true); }
+    enforceLeverageAccess(); clTeamPaint();
+  }, ()=>{ CL.err = "Lecture refusée : connecte-toi, ou les règles Firestore ne sont pas déployées."; clTeamPaint(); }));
+  CL.unsub.push(clRef().collection("teams").onSnapshot(s=>{
+    s.docChanges().forEach(ch=>{ if (ch.type==="removed") delete CL.teams[ch.doc.id]; else CL.teams[ch.doc.id] = ch.doc.data(); });
+    const mine = Object.keys(CL.teams).find(k=>CL.teams[k].uid===clientId);
+    if (CL.tid && !mine){ CL.tid = null; clLocalStop(); }
+    else if (mine && !CL.tid){ CL.tid = mine; if (typeof CL.teams[mine].eq0==="number" && CL.eq0==null) CL.eq0 = CL.teams[mine].eq0; clWatchWant(); }
+    enforceLeverageAccess(); clTeamPaint();
+  }));
+  CL.tick = setInterval(clTeamTick, 1000);
+  clTeamPaint();
+}
+async function clClaim(tid){
+  if (!clSignedIn()){ appToast("Connecte-toi d’abord à ton compte Paper Tape."); return; }
+  const cur = CL.teams[tid];
+  if (cur && cur.uid && cur.uid!==clientId){ appToast("Cette équipe est déjà prise par un autre ordinateur."); return; }
+  try{
+    await clRef().collection("teams").doc(tid).set({uid:clientId, pseudo:String(state.username||""), joinedAt:Date.now(), upd:Date.now(), pnl:0, pos:[], nT:0, expo:0, eq:equity(), fin:false});
+    CL.tid = tid; clWatchWant(); enforceLeverageAccess(); clTeamPaint();
+    if (state.positions.length) appToast("Ferme tes positions ouvertes avant le départ.");
+  }catch(e){ appToast("Impossible de rejoindre cette équipe (déjà prise ou règles Firestore)."); }
+}
+function clTeamClick(e){
+  const b = e.target.closest("[data-clt]"); if (!b) return;
+  const a = b.dataset.clt;
+  if (a==="claim") clClaim(b.dataset.tid);
+  else if (a==="share") clShare();
+  else if (a==="min") document.getElementById("cl-team").classList.toggle("min");
+  else if (a==="leave"){ clStop(); try{ const u = new URL(location.href); u.searchParams.delete("compete"); history.replaceState(null, "", u.pathname+u.search+u.hash); }catch(err){} }
+}
+function clTeamPaint(){
+  const p = document.getElementById("cl-team"); if (!p || CL.role!=="team") return;
+  const d = CL.doc, mine = CL.tid;
+  let body = "";
+  if (CL.err && !d) body = '<p class="clt-err">'+escapeHtml(CL.err)+'</p>';
+  else if (!clSignedIn()) body = '<p>Connecte-toi à ton compte Paper Tape pour rejoindre la compète.</p>';
+  else if (!d) body = '<p>Chargement…</p>';
+  else if (!mine) body = '<p>Choisis ton équipe :</p><div class="clt-teams">'+clTeamsList().map(t=>{ const taken = CL.teams[t.id] && CL.teams[t.id].uid && CL.teams[t.id].uid!==clientId; return '<button type="button" data-clt="claim" data-tid="'+t.id+'"'+(taken ? " disabled" : "")+'>'+escapeHtml(t.name)+(taken ? " · prise" : "")+'</button>'; }).join("")+'</div>';
+  else {
+    const me = CL.teams[mine] || {}, rk = clRanking(), rank = rk.findIndex(r=>r.id===mine)+1;
+    const pnl = typeof me.pnl==="number" ? me.pnl : 0, ls = CL.local.state;
+    body = '<div class="clt-row"><b>'+escapeHtml(clTeamName(mine))+'</b><span id="clt-clock" class="num"></span></div>'+
+      '<div class="clt-row"><span>Gain</span><b class="num '+(pnl>=0 ? "up" : "down")+'" id="clt-pnl">'+fmtMoneySigned(pnl)+'</b>'+(d.status!=="lobby" && rank ? '<span>#'+rank+' / '+clTeamsList().length+'</span>' : '')+'</div>'+
+      '<p class="clt-rules">Levier x'+(d.lev||5)+' max · exposition max '+fmtMoney((d.cap||10000)*(d.lev||5))+'</p>'+
+      '<button type="button" data-clt="share" class="clt-share'+(ls==="connected" ? " ok" : "")+'">'+(ls==="connected" ? "Diffusion en cours ✓ (relancer)" : ls==="connecting" ? "Connexion à la régie…" : ls==="waiting" ? "En attente de la régie…" : "Partager écran + caméra")+'</button>';
+  }
+  p.innerHTML = '<header><span>Compète EDB</span><div><button type="button" data-clt="min" title="Réduire">–</button><button type="button" data-clt="leave" title="Quitter la compète">×</button></div></header><div class="clt-body">'+body+'</div>';
+  clTeamTick();
+}
+function clTeamTick(){
+  if (CL.role!=="team") return;
+  const d = CL.doc, el = document.getElementById("clt-clock");
+  if (d && el){
+    const pre = clPre(), left = clLeft();
+    el.textContent = d.status==="lobby" ? "En attente du départ" : pre>0 ? "Départ dans "+Math.ceil(pre/1000)+" s" : (left>0 ? clFmtT(left) : "Terminé");
+  }
+  if (!CL.tid || !d) return;
+  // Départ : on fige l'équité de référence.
+  if (d.status==="running" && clPre()===0 && clLeft()>0 && CL.eq0==null){ CL.eq0 = equity(); CL.finDone = false; clPublish(true); }
+  // Fin : positions fermées, score final.
+  if ((d.status==="done" || (d.status==="running" && clLeft()===0)) && CL.eq0!=null && !CL.finDone){
+    CL.finDone = true;
+    state.positions.slice().forEach(p=>{ try{ closePosition(p.id, "closed"); }catch(e){} });
+    try{ renderAll(); persistAccount(); }catch(e){}
+    clPublish(true, true);
+    appToast("Compète terminée ! Positions fermées.");
+  }
+  if (Date.now()-CL.pubT > 2000) clPublish(false);
+}
+function clPublish(force, fin){
+  if (!CL.tid || !CL.doc || !gqCanSync()) return;
+  CL.pubT = Date.now();
+  const d = CL.doc, start = d.startAt || 0;
+  const eq = equity(), pnl = CL.eq0!=null ? eq-CL.eq0 : 0;
+  const pos = state.positions.map(p=>({s:p.symbol, d:p.side, l:+(+p.leverage||0).toFixed(1), n:Math.round(+p.notional||0), e:+p.entryPrice, u:Math.round(posUnrealized(p)*100)/100}));
+  const nT = start ? (state.history||[]).filter(h=>Date.parse(h.closedAt)>=start).length : 0;
+  const data = {uid:clientId, pseudo:String(state.username||""), upd:Date.now(), eq:Math.round(eq*100)/100, pnl:Math.round(pnl*100)/100, pos, nT, expo:Math.round(clExposure())};
+  if (CL.eq0!=null) data.eq0 = CL.eq0; else data.eq0 = null;
+  if (fin) data.fin = true; else if (force) data.fin = false;
+  clRef().collection("teams").doc(CL.tid).set(data, {merge:true}).catch(()=>{});
+  const pe = document.getElementById("clt-pnl"); if (pe){ pe.textContent = fmtMoneySigned(pnl); pe.className = "num "+(pnl>=0 ? "up" : "down"); }
+}
+// --- WebRTC côté équipe : écran + caméra envoyés à la régie.
+function clLocalStop(keepMedia){
+  const L = CL.local;
+  L.unsub.forEach(u=>{ try{ u(); }catch(e){} }); L.unsub = [];
+  if (L.pc){ try{ L.pc.close(); }catch(e){} L.pc = null; }
+  if (!keepMedia){ [L.scr, L.cam].forEach(s=>{ if (s) s.getTracks().forEach(t=>t.stop()); }); L.scr = null; L.cam = null; L.wantUnsub && L.wantUnsub(); L.wantUnsub = null; }
+  L.state = keepMedia ? L.state : "";
+}
+async function clShare(){
+  if (!CL.tid) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){ appToast("Ce navigateur ne permet pas de partager l’écran : utilise Chrome sur ordinateur."); return; }
+  clLocalStop();
+  const L = CL.local;
+  try{ L.scr = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:12, max:15}, width:{max:1920}, height:{max:1080}}, audio:false}); }
+  catch(e){ appToast("Partage d’écran refusé. Sur Mac : Réglages › Confidentialité › Enregistrement de l’écran, autoriser le navigateur."); clTeamPaint(); return; }
+  try{ L.cam = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640}, height:{ideal:360}, frameRate:{ideal:15}}, audio:false}); }
+  catch(e){ L.cam = null; appToast("Caméra refusée : seul l’écran est partagé."); }
+  L.scr.getVideoTracks()[0].addEventListener("ended", ()=>{ clLocalStop(); clTeamPaint(); });
+  clWatchWant();
+  await clOffer();
+}
+function clWatchWant(){
+  const L = CL.local;
+  if (L.wantUnsub || !CL.tid || !CL.code) return;
+  L.wantUnsub = clRtc(CL.tid).onSnapshot(s=>{ const d = s.data() || {}; if (d.want && d.want>L.lastWant){ const first = !L.lastWant; L.lastWant = d.want; if (!first && L.scr) clOffer(); } });
+}
+async function clOffer(){
+  const L = CL.local; if (!L.scr || !CL.tid) return;
+  clLocalStop(true);
+  const sess = uid(), pc = new RTCPeerConnection(CL_ICE), tid = CL.tid;
+  L.pc = pc; L.sess = sess; L.state = "waiting"; clTeamPaint();
+  L.scr.getTracks().forEach(t=>pc.addTrack(t, L.scr));
+  if (L.cam) L.cam.getTracks().forEach(t=>pc.addTrack(t, L.cam));
+  try{ const snd = pc.getSenders().find(s=>s.track && L.scr.getVideoTracks()[0]===s.track); if (snd){ const prm = snd.getParameters(); prm.encodings = prm.encodings && prm.encodings.length ? prm.encodings : [{}]; prm.encodings[0].maxBitrate = 2500000; snd.setParameters(prm).catch(()=>{}); } }catch(e){}
+  const pend = [];
+  pc.onicecandidate = ev=>{ if (ev.candidate) clRtc(tid).collection("cand").add({from:"team", sess, c:ev.candidate.toJSON(), at:Date.now()}).catch(()=>{}); };
+  pc.onconnectionstatechange = ()=>{ const st = pc.connectionState; L.state = st==="connected" ? "connected" : st==="connecting" ? "connecting" : (st==="failed" || st==="disconnected") ? "" : L.state; clTeamPaint(); };
+  const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+  await clRtc(tid).set({sess, offer:{type:offer.type, sdp:offer.sdp}, scrId:L.scr.id, camId:L.cam ? L.cam.id : null, answer:null, ansSess:null, uid:clientId, upd:Date.now()}, {merge:true});
+  L.unsub.push(clRtc(tid).onSnapshot(async s=>{
+    const d = s.data() || {};
+    if (d.answer && d.ansSess===sess && !pc.currentRemoteDescription){
+      try{ await pc.setRemoteDescription(d.answer); L.state = "connecting"; clTeamPaint(); while (pend.length) pc.addIceCandidate(pend.shift()).catch(()=>{}); }catch(e){ console.warn("cl answer", e); }
+    }
+  }));
+  L.unsub.push(clRtc(tid).collection("cand").where("sess", "==", sess).onSnapshot(s=>s.docChanges().forEach(ch=>{
+    if (ch.type!=="added") return; const x = ch.doc.data(); if (x.from!=="regie") return;
+    if (pc.currentRemoteDescription) pc.addIceCandidate(x.c).catch(()=>{}); else pend.push(x.c);
+  })));
+}
+document.addEventListener("click", e=>{ if (e.target.closest("#adm-compete")) clCreate(); });
 
 // ---------- Chart Check en direct (mode « Kahoot ») ----------
 // Un admin anime une partie projetée en salle (code à 6 chiffres + QR code),
@@ -33281,7 +33792,7 @@ function investSanitize(d){
     const out = {};
     if (h && typeof h==="object") Object.keys(h).forEach(id=>{
       const x = h[id];
-      if (x && num(x.qty,0)>0) out[id] = {qty:x.qty, cost:num(x.cost,0), lastPx:num(x.lastPx,null)};
+      if (x && num(x.qty,0)>0) out[id] = {qty:x.qty, cost:num(x.cost,0), lastPx:num(x.lastPx,null)}; if (num(x.gross,null)!=null) out[id].gross = x.gross;
     });
     return out;
   };
@@ -33417,6 +33928,9 @@ function investExecute(id, env, side, qty, exceptId){
     e.cash -= chk.total;
     const h = e.holdings[id] || {qty:0, cost:0, lastPx:chk.px};
     h.qty = a.fractional ? Math.round((h.qty+qty)*1e6)/1e6 : h.qty+qty;
+    // v3870 : `gross` = montant acheté hors frais, pour afficher le prix
+    // d'entrée moyen à côté du PRU (frais inclus). Anciennes lignes : déduit du coût.
+    h.gross = (h.gross!=null ? h.gross : h.cost/(1+INVEST_FEE_RATE)) + chk.gross;
     h.cost += chk.total; // fees are part of the cost basis (PRU), as in real French tax rules
     h.lastPx = chk.px;
     e.holdings[id] = h;
@@ -33427,6 +33941,7 @@ function investExecute(id, env, side, qty, exceptId){
   } else {
     const h = e.holdings[id];
     e.cash += chk.total;
+    if (h.gross!=null) h.gross -= h.gross*(qty/h.qty);
     h.cost -= chk.costOut;
     h.qty = a.fractional ? Math.round((h.qty-qty)*1e6)/1e6 : h.qty-qty;
     if (h.qty<=1e-9) delete e.holdings[id];
@@ -33668,22 +34183,33 @@ function investEnvPageHtml(env){
 function investRangeChips(){
   return '<div class="iv-chips sm">'+[["1m","1M"],["3m","3M"],["1y","1A"],["all","Tout"]].map(([k,l])=>'<button type="button" class="'+(investRange===k ? "on" : "")+'" data-inv-act="range" data-range="'+k+'">'+l+'</button>').join("")+'</div>';
 }
+// v3870 : prix d'entrée moyen (hors frais) et PRU (prix de revient unitaire, frais inclus).
+function investEntryPx(h){ return h && h.qty ? (h.gross!=null ? h.gross : h.cost/(1+INVEST_FEE_RATE))/h.qty : 0; }
+function investPru(h){ return h && h.qty ? h.cost/h.qty : 0; }
 function investHoldingsHtml(env){
   const e = state.invest[env], ids = Object.keys(e.holdings);
   if (!ids.length) return '<div class="iv-empty"><b>Aucune ligne pour l\'instant.</b><span>Choisis un actif dans le marché ci-dessous : tu as '+fmtMoney(e.cash)+' d\'espèces pour commencer.</span></div>';
+  const tot = ids.reduce((x,id)=>x+e.holdings[id].cost, 0);
   return '<div class="iv-table iv-hold">'+
-    '<div class="iv-th"><span>Actif</span><span class="r">Cours</span><span class="r">Valeur</span><span class="r">+/- value</span><span class="r iv-col-opt">Poids</span><span></span></div>'+
+    '<div class="iv-th"><span>Actif</span><span class="r iv-col-wide" title="Prix moyen payé par part, hors frais · PRU = frais inclus">Prix d\'entrée</span><span class="r iv-col-wide">Cours</span><span class="r iv-col-wide" title="Prix de revient total : ce que la ligne t\'a coûté, frais inclus">Investi</span><span class="r">Valeur</span><span class="r">+/- value</span><span class="r iv-col-opt">Poids</span><span></span></div>'+
     ids.map(id=>{
       const a = investAssetById(id) || {id, name:id, short:id, cat:"etf"}, h = e.holdings[id], k = env+"."+id;
+      const unit = a.fractional ? escapeHtml(a.short) : "part"+(h.qty>1?"s":"");
       return '<div class="iv-tr" data-inv-act="asset" data-id="'+id+'">'+
-        '<span class="iv-asset">'+investMonogram(a)+'<span><b>'+escapeHtml(a.name)+'</b><em>'+investFmtQty(a,h.qty)+' '+(a.fractional ? escapeHtml(a.short) : "part"+(h.qty>1?"s":""))+' · PRU '+investFmtPx(h.cost/h.qty)+'</em></span></span>'+
-        '<span class="r num" data-live="h.'+k+'.px">—</span>'+
+        '<span class="iv-asset">'+investMonogram(a)+'<span><b>'+escapeHtml(a.name)+'</b><em>'+investFmtQty(a,h.qty)+' '+unit+'</em>'+
+          '<em class="iv-hold-mob">Entrée '+investFmtPx(investEntryPx(h))+' · PRU '+investFmtPx(investPru(h))+' · investi '+fmtMoney(h.cost)+'</em></span></span>'+
+        '<span class="r num iv-col-wide iv-hold-entry"><b>'+investFmtPx(investEntryPx(h))+'</b><small>PRU '+investFmtPx(investPru(h))+'</small></span>'+
+        '<span class="r num iv-col-wide iv-hold-px"><b data-live="h.'+k+'.px">—</b><small data-live="h.'+k+'.vs">—</small></span>'+
+        '<span class="r num iv-col-wide">'+fmtMoney(h.cost)+'</span>'+
         '<span class="r num" data-live="h.'+k+'.value">—</span>'+
         '<span class="r num" data-live="h.'+k+'.gain">—</span>'+
         '<span class="r num iv-col-opt" data-live="h.'+k+'.w">—</span>'+
         '<span class="iv-row-acts"><button type="button" class="iv-btn xs" data-inv-act="order" data-id="'+id+'" data-env="'+env+'" data-side="buy">Acheter</button><button type="button" class="iv-btn xs ghost" data-inv-act="order" data-id="'+id+'" data-env="'+env+'" data-side="sell">Vendre</button></span>'+
       '</div>';
-    }).join("")+'</div>';
+    }).join("")+
+    '<div class="iv-tr iv-hold-tot"><span class="iv-asset"><span><b>Total des lignes</b><em class="iv-hold-mob">investi '+fmtMoney(tot)+'</em></span></span><span class="iv-col-wide"></span><span class="iv-col-wide"></span>'+
+      '<span class="r num iv-col-wide">'+fmtMoney(tot)+'</span><span class="r num" data-live="'+env+'.holdings">—</span><span class="r num" data-live="'+env+'.hgain">—</span><span class="iv-col-opt"></span><span></span></div>'+
+  '</div>';
 }
 function investMarketHtml(env){
   const held = id=>!!(state.invest && ["pea","cto"].some(x=>state.invest[x].holdings[id]));
@@ -33902,9 +34428,13 @@ function renderInvestLive(){
     vals[env+".holdings"] = [fmtMoney(e.holdings)];
     vals[env+".lines"] = [e.lines+" ligne"+(e.lines>1 ? "s" : "")];
     vals[env+".deposits"] = [fmtMoney(e.deposits)];
+    { let hc = 0, hv = 0; Object.keys(state.invest[env].holdings).forEach(id=>{ const h = state.invest[env].holdings[id]; hc += h.cost; hv += h.qty*investHoldingPx(id, h); });
+      const hg = hv-hc; vals[env+".hgain"] = [fmtMoneySigned(hg)+" · "+fmtPct(hc ? hg/hc*100 : 0), investSignedCls(hg)]; }
     Object.keys(state.invest[env].holdings).forEach(id=>{
       const h = state.invest[env].holdings[id], px = investHoldingPx(id, h), value = h.qty*px, gain = value-h.cost;
       vals["h."+env+"."+id+".px"] = [investFmtPx(px)];
+      const ent = investEntryPx(h), vs = ent ? (px/ent-1)*100 : 0;
+      vals["h."+env+"."+id+".vs"] = [fmtPct(vs)+" vs entrée", investSignedCls(vs)];
       vals["h."+env+"."+id+".value"] = [fmtMoney(value)];
       vals["h."+env+"."+id+".gain"] = [fmtMoneySigned(gain)+" · "+fmtPct(h.cost ? gain/h.cost*100 : 0), investSignedCls(gain)];
       vals["h."+env+"."+id+".w"] = [(value/Math.max(1,e.value)*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %"];
@@ -34316,7 +34846,8 @@ function openInvestAsset(id, range){
   const m = investMeta(id), venue = INVEST_VENUES[a.venue], q = investQuote(a), st = investVenueStatus(a);
   const pos = ["pea","cto"].map(env=>{ const h = state.invest[env].holdings[id]; if (!h) return "";
     const px = investHoldingPx(id, h), val = h.qty*px, g = val-h.cost;
-    return '<div class="iv-fa-pos"><span><i class="iv-dot '+env+'"></i>'+investEnvName(env)+'</span><b>'+investFmtQty(a,h.qty)+' · '+fmtMoney(val)+'</b><em class="'+investSignedCls(g)+'">'+fmtMoneySigned(g)+' ('+fmtPct(h.cost ? g/h.cost*100 : 0)+')</em></div>'; }).join("");
+    return '<div class="iv-fa-pos"><span><i class="iv-dot '+env+'"></i>'+investEnvName(env)+'</span><b>'+investFmtQty(a,h.qty)+' · '+fmtMoney(val)+'</b><em class="'+investSignedCls(g)+'">'+fmtMoneySigned(g)+' ('+fmtPct(h.cost ? g/h.cost*100 : 0)+')</em>'+
+      '<div class="iv-fa-pos-d"><div><span>Prix d\'entrée moyen</span><b>'+investFmtPx(investEntryPx(h))+'</b><small>hors frais</small></div><div><span>PRU</span><b>'+investFmtPx(investPru(h))+'</b><small>prix de revient unitaire, frais inclus</small></div><div><span>Prix de revient</span><b>'+fmtMoney(h.cost)+'</b><small>total investi sur la ligne</small></div><div><span>Cours actuel</span><b>'+investFmtPx(px)+'</b><small class="'+investSignedCls(px-investEntryPx(h))+'">'+fmtPct(investEntryPx(h) ? (px/investEntryPx(h)-1)*100 : 0)+' vs entrée</small></div></div></div>'; }).join("");
   const ranges = (a.src.eu || a.src.bond) ? [["1m","1M"],["1y","1A"]] : [["1d","1J"],["1w","1S"],["1m","1M"],["1y","1A"]];
   openModal(
     '<div class="iv-fa" id="iv-fa">'+
@@ -35227,7 +35758,9 @@ function enforceLeverageAccess(){
   if (!slider) return; // order ticket not wired yet
   const tradesClosed = state.stats && state.stats.tradesClosed;
   const onChallenge = state.activeBookName==="prop";
-  const cap = onChallenge ? CHALLENGE_LEVERAGE_CAP : progressiveLeverageCap(tradesClosed);
+  const cap0 = onChallenge ? CHALLENGE_LEVERAGE_CAP : progressiveLeverageCap(tradesClosed);
+  const clc = typeof clLevCap==="function" ? clLevCap() : 0; // v3890 : compète live, levier plafonné
+  const cap = clc ? Math.min(cap0, clc) : cap0;
   slider.max = cap;
   if (leverage > cap){
     leverage = cap;
@@ -38222,6 +38755,19 @@ async function init(){
         if (!GQ.liveAuto || LV.role || Date.now()-t0 > 15*60e3){ clearInterval(iv); return; }
         if (lvSignedIn() && !LV.joining){ const c = GQ.liveAuto; lvJoin(c).then(()=>{ if (LV.role) GQ.liveAuto = null; }); }
       }, 1000);
+    }
+  }catch(e){}
+  // v3890 : compète live. ?compete=123456 (équipe) ou ?compete=123456&regie=1 (régie, admins).
+  try{
+    const qs = new URLSearchParams(location.search), cc = (qs.get("compete")||"").replace(/\D/g, "").slice(0, 6);
+    if (cc.length===6 && !EMB){
+      const asRegie = qs.has("regie"), t0 = Date.now(), iv = setInterval(()=>{
+        if (Date.now()-t0 > 30*60e3){ clearInterval(iv); return; }
+        if (!clSignedIn()) return;
+        clearInterval(iv);
+        if (asRegie){ if (state.isAdmin) clOpenRegie(cc); else clOpenTeam(cc); } else clTeamPaint();
+      }, 800);
+      if (!asRegie) clOpenTeam(cc);
     }
   }catch(e){}
   if (!EMB) setInterval(()=>{ if (state.positions.length>0 || state.pendingOrders.length>0) persistAccount(); }, 10000); // un graphique seul ne sauvegarde que sur ses propres actions
