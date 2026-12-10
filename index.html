@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="3940">
+<meta name="pt-build" content="3951">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -6646,29 +6646,55 @@
   .clr-spin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#ffd76a;animation:clrSpin .8s linear infinite;}
   @keyframes clrSpin{to{transform:rotate(360deg);}}
   .clr-ov.win{--c:#F06429;justify-content:flex-start;padding:28px 40px;overflow:auto;background:radial-gradient(1100px 600px at 50% 0%, color-mix(in srgb, var(--c) 32%, transparent), transparent 70%), radial-gradient(900px 500px at 50% 110%, rgba(255,215,106,.12), transparent 70%), rgba(6,7,10,.96);}
-  .clw-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;}
+  .clr-ov.win{--wb:10.2s;}
+  .clr-ov.win.skip{--wb:0s;} .clr-ov.win.skip .clws{display:none;}
+  .clws{position:absolute;inset:0;z-index:3;cursor:pointer;animation:clwsOut .6s 10s both;pointer-events:auto;}
+  .clws > div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;opacity:0;}
+  .clws small{font-size:18px;letter-spacing:.42em;text-transform:uppercase;color:#ffd76a;}
+  .clws b{font-family:var(--sans, system-ui, sans-serif);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff;}
+  .clws-intro{background:radial-gradient(circle at 50% 50%, rgba(255,215,106,.14), #050608 60%);animation:clwsStage 1.7s 0s both;}
+  .clws-intro b{font-size:clamp(70px, 10vw, 150px);text-shadow:0 0 60px rgba(255,215,106,.35);}
+  .clws-stage{--c:#fff;background:radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c) 38%, transparent), #050608 62%);}
+  .clws-stage b{font-size:clamp(64px, 9vw, 140px);text-shadow:0 0 50px color-mix(in srgb, var(--c) 80%, transparent);}
+  .clws-stage span{font-family:var(--mono, monospace);font-size:clamp(44px, 5.5vw, 84px);font-weight:700;}
+  .clws-stage .up{color:#4be39b;text-shadow:0 0 30px rgba(49,200,130,.6);} .clws-stage .down{color:#ff6f84;text-shadow:0 0 30px rgba(240,84,106,.6);}
+  .clws-stage.s3{animation:clwsStage 2.6s 1.7s both;} .clws-stage.s2{animation:clwsStage 2.6s 4.3s both;}
+  .clws-drum{background:#050608;animation:clwsStage 1.3s 6.7s both;}
+  .clws-drum b{font-size:clamp(46px, 5vw, 80px);animation:clwsShake .1s 6.7s 12 linear;}
+  .clws-stage.s1{animation:clwsWin 2.3s 8s both;}
+  .clws-stage.s1 b{font-size:clamp(80px, 12vw, 190px);}
+  .clws-stage.s1 small{font-size:24px;}
+  .clws-stage.s1 em{color:#ffd76a;filter:drop-shadow(0 0 30px rgba(255,215,106,.7));transform:scale(1.6);margin-bottom:10px;order:-1;}
+  .clws-stage.s1::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:clwsFlash .7s 8s both;pointer-events:none;}
+  .clws-skip{position:absolute;right:24px;bottom:18px;margin:0;font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.08em;}
+  @keyframes clwsStage{0%{opacity:0;transform:scale(1.12);}12%{opacity:1;transform:scale(1);}85%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.96);}}
+  @keyframes clwsWin{0%{opacity:0;transform:scale(.6);}18%{opacity:1;transform:scale(1.04);}26%{transform:scale(1);}90%{opacity:1;}100%{opacity:1;}}
+  @keyframes clwsFlash{0%{opacity:.9;}100%{opacity:0;}}
+  @keyframes clwsShake{25%{transform:translate(2px,-1px);}50%{transform:translate(-2px,1px);}75%{transform:translate(1px,2px);}}
+  @keyframes clwsOut{to{opacity:0;visibility:hidden;}}
+  .clw-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;}
   .clw{position:relative;z-index:1;width:min(1300px, 100%);display:flex;flex-direction:column;align-items:center;gap:18px;}
-  .clw-head{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;animation:clwIn .8s 3.4s both cubic-bezier(.2,.9,.2,1);}
+  .clw-head{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;animation:clwIn .8s calc(var(--wb, 0s) + .2s) both cubic-bezier(.2,.9,.2,1);}
   .clw-cup{color:#ffd76a;filter:drop-shadow(0 0 24px rgba(255,215,106,.6));animation:clwFloat 3s ease-in-out infinite;}
   .clw-head small{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#ffd76a;}
   .clw-head h1{margin:2px 0;font-size:clamp(48px, 7vw, 96px);line-height:1;letter-spacing:-.03em;background:linear-gradient(180deg, #fff 30%, color-mix(in srgb, var(--c) 60%, #fff));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 36px color-mix(in srgb, var(--c) 55%, transparent));}
   .clw-score{margin:0;display:flex;align-items:baseline;gap:14px;} .clw-score b{font-size:44px;color:#31c882;} .clw-score span{font-size:18px;color:#bdb5aa;}
-  .clw-prize{display:flex;align-items:center;gap:16px;padding:14px 26px;border-radius:18px;background:linear-gradient(135deg, rgba(255,215,106,.22), rgba(255,215,106,.06));border:1px solid rgba(255,215,106,.5);box-shadow:0 0 40px rgba(255,215,106,.18);color:#ffd76a;animation:clwIn .7s 4s both cubic-bezier(.2,.9,.2,1);}
+  .clw-prize{display:flex;align-items:center;gap:16px;padding:14px 26px;border-radius:18px;background:linear-gradient(135deg, rgba(255,215,106,.22), rgba(255,215,106,.06));border:1px solid rgba(255,215,106,.5);box-shadow:0 0 40px rgba(255,215,106,.18);color:#ffd76a;animation:clwIn .7s calc(var(--wb, 0s) + .7s) both cubic-bezier(.2,.9,.2,1);}
   .clw-prize div{display:flex;flex-direction:column;} .clw-prize small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d8c48a;} .clw-prize b{font-size:28px;color:#fff3cf;} .clw-prize span{font-size:13px;color:#d8c48a;}
   .clw-mid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:end;}
   .clw-podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:300px;}
-  .clw-step{--c:#fff;flex:1;max-width:190px;display:flex;flex-direction:column;align-items:stretch;gap:10px;animation:clwRise .9s var(--d) both cubic-bezier(.2,.9,.2,1);}
+  .clw-step{--c:#fff;flex:1;max-width:190px;display:flex;flex-direction:column;align-items:stretch;gap:10px;animation:clwRise .9s calc(var(--wb, 0s) + var(--d) * .4) both cubic-bezier(.2,.9,.2,1);}
   .clw-who{text-align:center;} .clw-who b{display:block;font-size:17px;} .clw-who span{font-size:16px;font-weight:700;}
   .clw-block{display:flex;justify-content:center;padding-top:14px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #000), color-mix(in srgb, var(--c) 20%, #0b0c10));border:1px solid color-mix(in srgb, var(--c) 80%, transparent);box-shadow:0 0 30px color-mix(in srgb, var(--c) 35%, transparent);}
   .clw-block i{font-style:normal;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);}
   .clw-step.p1 .clw-block{height:190px;} .clw-step.p2 .clw-block{height:130px;} .clw-step.p3 .clw-block{height:90px;}
   .clw-step.p1 .clw-who b{font-size:20px;}
-  .clw-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border-radius:16px;overflow:hidden;background:rgba(18,19,24,.85);border:1px solid rgba(255,255,255,.08);animation:clwIn .7s 4.4s both;}
+  .clw-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border-radius:16px;overflow:hidden;background:rgba(18,19,24,.85);border:1px solid rgba(255,255,255,.08);animation:clwIn .7s calc(var(--wb, 0s) + 1.6s) both;}
   .clw-tbl th{--c:#fff;padding:12px 10px;text-align:right;font-size:13px;border-bottom:2px solid var(--c);white-space:nowrap;}
   .clw-tbl th i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--c);color:#000;font-size:11px;font-weight:800;}
   .clw-tbl td{padding:8px 10px;text-align:right;border-top:1px solid rgba(255,255,255,.05);} .clw-tbl td:first-child{text-align:left;color:#9a948a;font-size:12px;text-transform:uppercase;letter-spacing:.06em;}
   .clw-tbl tbody tr:first-child td{font-weight:700;font-size:15px;}
-  .clw-foot{display:flex;justify-content:space-between;align-items:center;width:100%;color:#6f6a62;font-size:12px;animation:clwIn .6s 4.8s both;}
+  .clw-foot{display:flex;justify-content:space-between;align-items:center;width:100%;color:#6f6a62;font-size:12px;animation:clwIn .6s calc(var(--wb, 0s) + 2s) both;}
   @keyframes clwRise{from{opacity:0;transform:translateY(60px);}}
   @keyframes clwIn{from{opacity:0;transform:scale(.92) translateY(10px);}}
   @keyframes clwFloat{50%{transform:translateY(-6px);}}
@@ -6799,6 +6825,13 @@
   #cl-stage #chart-src-tv, #cl-stage #chart-src-tpo, #cl-stage #chart-src-liq, #cl-stage #chart-liq-gear, #cl-stage #chart-tpo-gear, #cl-stage #chart-source-seg, #cl-stage #candle-theme-seg, #cl-stage #chart-zoom-seg, #cl-stage .tv-chart-wrap{display:none !important;}
   .cls-side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-right:2px;}
   .cls-side > *{flex:none;}
+  .cls-cam{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#111;border:3px solid var(--clc);box-shadow:0 10px 40px rgba(40,30,10,.12), 0 0 0 4px color-mix(in srgb, var(--clc) 18%, transparent);}
+  .cls-cam[hidden]{display:none;}
+  .cls-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;}
+  .cls-cam-tag{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);font-size:11px;font-weight:700;color:#17140f;font-family:var(--sans, system-ui, sans-serif);}
+  .cls-cam-tag i{width:8px;height:8px;border-radius:50%;background:#e5263f;animation:clrPulse 1.6s infinite;}
+  .cls-cam-off{position:absolute;inset:0;display:none;place-items:center;background:rgba(20,18,15,.82);color:#fff;font-size:14px;font-family:var(--sans, system-ui, sans-serif);}
+  .cls-cam.off .cls-cam-off{display:grid;} .cls-cam.off .cls-cam-tag{display:none;}
   #cl-stage .wz-grip, #cl-stage .widget-head > button, #cl-stage .widget-head .widget-help{display:none !important;}
   .cls-ticket > .widget{margin:0 !important;height:auto !important;border-radius:18px !important;}
   .cls-eq{position:relative;padding:18px 18px 16px;border-radius:20px;background:#fff;border:1px solid rgba(30,25,15,.08);box-shadow:0 10px 40px rgba(40,30,10,.08);overflow:hidden;color:#17140f;font-family:var(--sans, system-ui, sans-serif);}
@@ -8053,7 +8086,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v3940 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v3951 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -10490,6 +10523,7 @@ async function loadAccountForClientId(id){
 //    quelqu'un d'autre (autre onglet, appareil ou serveur) l'a modifié.
 let ownResyncAt = 0;
 async function resyncOwnTraderDoc(){
+  if (window.__clComp) return; // compète : le compte réel est relu en quittant
   if (!dbReady || !db || !clientId || !accountDocExists) return;
   if (Date.now()-ownResyncAt < 15000) return; // au plus une relecture toutes les 15 s
   ownResyncAt = Date.now();
@@ -10511,6 +10545,7 @@ async function resyncOwnTraderDoc(){
 // challenge, investissement) depuis le document, en gardant le compte
 // actuellement affiché.
 function applyRemoteTradingState(raw){
+  if (window.__clComp){ window.__clPendRemote = raw; return; } // compète : appliqué en quittant, le compte de compète ne doit pas être écrasé
   if (inBackgroundBookCheck || __liveBookNameOverride) return; // jamais au milieu d'un échange de comptes
   const d = deepClone(raw) || {};
   const arr = (v)=>Array.isArray(v) ? v : [];
@@ -10633,6 +10668,7 @@ function tradingSig(d){
     inv ? arr(inv.history).length+":"+Math.round((+inv.reserve||0)*100) : "-"].join("#");
 }
 function adoptAdminChanges(raw, silent){
+  if (window.__clComp){ const r0 = raw; window.__clPendHyd = {data:()=>r0}; return; }
   if (inBackgroundBookCheck || __liveBookNameOverride){ setTimeout(()=>adoptAdminChanges(raw, silent), 400); return; }
   clearTimeout(persistTimer); persistPendingRun = null;
   if (typeof sfAbort==="function") sfAbort();
@@ -22035,6 +22071,7 @@ function catchupScanPosition(p, candles, fromMs){
   return null;
 }
 async function runOfflineCatchup(fromIso){
+  if (window.__clComp) return;
   const fromMs = Date.parse(fromIso||"");
   const nowMs = Date.now();
   if (!isFinite(fromMs) || nowMs-fromMs < OFFLINE_CATCHUP_MIN_MS || offlineCatchupBusy) return [];
@@ -30860,7 +30897,7 @@ function ptQrSvg(text){
 // plafonnée (capital × levier), score = gain en $ depuis le départ.
 // Firestore : comp/{code} (admin), comp/{code}/teams/{tid} (l'équipe),
 // comp/{code}/rtc/{tid} + /cand (WebRTC, micro, reconnexion).
-const CL_TEAMS0 = ["Cerine & Jeanne", "Raph & Gabriel", "Arthur & Ruben"];
+const CL_TEAMS0 = ["Cerine & Jeanne", "Raph & Gabriel", "Arthur & Vicente"];
 const CL_COLORS = {t1:"#F06429", t2:"#3D8BFF", t3:"#B57CFF"};
 const CL_ICE = {iceServers:[{urls:["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"]}]};
 const CL = {code:null, role:null, doc:null, teams:{}, rtc:{}, tid:null, unsub:[], pcs:{}, focus:null, zoom:{}, built:false,
@@ -30918,7 +30955,7 @@ function clBeep(go, vol){
     g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol||.25, t0+.01); g.gain.exponentialRampToValueAtTime(.0001, t0+d);
     o.connect(g).connect(A.destination); o.start(t0); o.stop(t0+d+.05); }catch(e){}
 }
-function clPrize(){ return String((CL.doc && CL.doc.prize) || "Restau offert"); }
+function clPrize(){ return String((CL.doc && CL.doc.prize) || "2 entrecôtes au restau"); }
 function clSt(tid){ return CL.stats[tid] || (CL.stats[tid] = {opens:0, best:null, worst:null, peak:0, low:0, maxExpo:0}); }
 function clStatPnl(tid, pnl, expo){ const s = clSt(tid); if (typeof pnl==="number"){ s.peak = Math.max(s.peak, pnl); s.low = Math.min(s.low, pnl); } if (expo) s.maxExpo = Math.max(s.maxExpo, expo); }
 const CL_IC = {
@@ -31140,12 +31177,13 @@ async function clRegieClick(e){
       else if (a==="free"){ if (confirm("Libérer l’équipe « "+clTeamName(tid)+" » ? Un autre compte pourra la rejoindre.")) await clRef().collection("teams").doc(tid).delete(); }
       else if (a==="mic"){ const r = CL.rtc[tid] || {}; await clRtc(tid).set({adminMute:!r.adminMute}, {merge:true}); clUnlockAudio(); }
       else if (a==="listen"){ clUnlockAudio(); appToast("Son des équipes activé dans la régie."); }
+      else if (a==="ov-skip"){ const ov = document.getElementById("clr-ov"); if (ov && !ov.classList.contains("skip")){ ov.classList.add("skip"); (ov._clwT||[]).forEach(clearTimeout); ov.querySelectorAll(".clws [data-to]").forEach(el=>{ const v = parseFloat(el.dataset.to); if (isFinite(v)) el.textContent = fmtMoneySigned(v); }); clConfetti(ov); } }
       else if (a==="ov-close"){ document.getElementById("clr-ov").hidden = true; CL.ovClosed = true; }
       else if (a==="save"){
         const teams = clTeamsList().map(t=>({id:t.id, name:String((document.getElementById("cl-in-"+t.id)||{}).value || t.name).slice(0, 40)}));
         const cap = Math.max(100, parseFloat((document.getElementById("cl-in-cap")||{}).value) || 10000);
         const dur = Math.max(1, Math.min(120, parseInt((document.getElementById("cl-in-dur")||{}).value, 10) || 20));
-        const prize = String((document.getElementById("cl-in-prize")||{}).value || "Restau offert").slice(0, 40);
+        const prize = String((document.getElementById("cl-in-prize")||{}).value || "2 entrecôtes au restau").slice(0, 40);
         await clRef().update({teams, cap, durMin:dur, prize}); appToast("Enregistré.");
       }
       else if (a==="copy"){ try{ await navigator.clipboard.writeText(clUrl(CL.code)); appToast("Lien copié."); }catch(err){ appToast(clUrl(CL.code)); } }
@@ -31238,12 +31276,28 @@ function clWinHtml(){
     ["Meilleur trade", r=>ms(clSt(r.id).best)], ["Pire trade", r=>ms(clSt(r.id).worst)], ["Pic de gain", r=>ms(clSt(r.id).peak)], ["Plus bas", r=>ms(clSt(r.id).low)], ["Exposition max", r=>fmtMoneyCompact(clSt(r.id).maxExpo || r.d.expo || 0)]];
   const tbl = '<table class="clw-tbl"><thead><tr><th></th>'+rk.map((r,i)=>'<th style="--c:'+clColor(r.id)+'"><i>'+(i+1)+'</i>'+escapeHtml(r.name)+'</th>').join("")+'</tr></thead><tbody>'+
     rows.map(([k,f])=>'<tr><td>'+k+'</td>'+rk.map(r=>'<td class="num">'+f(r)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
-  return '<canvas class="clw-confetti"></canvas><div class="clw">'+
+  const st = (r, i)=>r ? '<div class="clws-stage s'+i+'" style="--c:'+clColor(r.id)+'"><small>'+(i===1 ? "Vainqueurs" : i+"e place")+'</small><b>'+escapeHtml(r.name)+'</b><span class="num '+((r.pnl||0)>=0 ? "up" : "down")+'" data-to="'+(r.pnl==null ? "" : r.pnl)+'" data-at="'+({3:1700, 2:4300, 1:8000})[i]+'">'+(r.pnl==null ? "—" : fmtMoneySigned(0))+'</span>'+(i===1 ? '<em>'+CL_IC.cup+'</em>' : '')+'</div>' : '';
+  const seq = '<div class="clws" data-cl="ov-skip"><div class="clws-intro"><small>Compète de Noël</small><b>Les résultats</b></div>'+st(rk[2], 3)+st(rk[1], 2)+
+    '<div class="clws-drum"><b>Et les vainqueurs sont…</b></div>'+st(rk[0], 1)+'<p class="clws-skip">Clic pour passer</p></div>';
+  return seq+'<canvas class="clw-confetti"></canvas><div class="clw">'+
     '<div class="clw-head"><span class="clw-cup">'+CL_IC.cup+'</span><small>Compète de Noël · Vainqueurs</small><h1>'+escapeHtml(w.name)+'</h1>'+
     '<p class="clw-score"><b class="num">'+ms(w.pnl)+'</b><span class="num">'+(w.pnl==null ? "" : pct(w.pnl))+' en '+(d.durMin||20)+' min</span></p></div>'+
     '<div class="clw-prize">'+CL_IC.fork+'<div><small>Récompense</small><b>'+escapeHtml(clPrize())+'</b><span>pour '+escapeHtml(w.name)+'</span></div></div>'+
     '<div class="clw-mid"><div class="clw-podium">'+pod+'</div>'+tbl+'</div>'+
     '<footer class="clw-foot"><span>École de la Bourse · Paper Tape · '+new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"})+'</span><button type="button" data-cl="ov-close">Fermer</button></footer></div>';
+}
+function clWinSeq(ov){
+  const T = [];
+  const at = (ms, fn)=>T.push(setTimeout(()=>{ if (ov.isConnected && ov.classList.contains("win")) fn(); }, ms));
+  ov.querySelectorAll(".clws [data-to]").forEach(el=>{ const to = parseFloat(el.dataset.to); if (!isFinite(to)) return; at(+el.dataset.at, ()=>{
+    const t0 = performance.now(), dur = 1300; const step = now=>{ const k = Math.min(1, (now-t0)/dur), e = 1-Math.pow(1-k, 3); el.textContent = fmtMoneySigned(to*e); if (k<1 && el.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); }); });
+  // ambiance : roulement puis fanfare
+  const tone = (f, d, v, type)=>{ const A = clAudio(); if (!A) return; try{ const o = A.createOscillator(), g = A.createGain(), t0 = A.currentTime; o.type = type || "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(v||.2, t0+.02); g.gain.exponentialRampToValueAtTime(.0001, t0+d); o.connect(g).connect(A.destination); o.start(t0); o.stop(t0+d+.05); }catch(e){} };
+  at(150, ()=>tone(220, .6, .18)); at(1700, ()=>tone(440, .5, .2)); at(4300, ()=>tone(554, .5, .2));
+  for (let i=0; i<24; i++) at(6700+i*50, ()=>tone(110+Math.random()*30, .06, .12, "square"));
+  [523, 659, 784, 1047].forEach((f, i)=>at(8000+i*130, ()=>tone(f, i===3 ? 1.2 : .3, .22)));
+  at(8000, ()=>clConfetti(ov));
+  ov._clwT = T;
 }
 function clConfetti(ov){
   const cv = ov.querySelector(".clw-confetti"); if (!cv) return;
@@ -31295,7 +31349,7 @@ function clRegieTick(){
     if (!CL.ovClosed && w && w.pnl!=null){
       ov.hidden = false;
       if (Date.now()-CL.doneAt<2500){ if (!ov.classList.contains("calc")){ ov.className = "clr-ov calc"; ov.dataset.w = ""; ov.innerHTML = '<i class="clr-spin"></i><span>Clôture des positions et calcul des résultats…</span>'; } }
-      else if (ov.dataset.w!==w.id){ ov.dataset.w = w.id; ov.className = "clr-ov win"; ov.style.setProperty("--c", clColor(w.id)); ov.innerHTML = clWinHtml(); clConfetti(ov); }
+      else if (ov.dataset.w!==w.id){ ov.dataset.w = w.id; ov.className = "clr-ov win"; ov.style.setProperty("--c", clColor(w.id)); (ov._clwT||[]).forEach(clearTimeout); ov.innerHTML = clWinHtml(); clWinSeq(ov); }
     }
     sub.textContent = w && w.pnl!=null ? "Victoire : "+w.name : "Compète terminée";
   }
@@ -31373,7 +31427,7 @@ function clCompEnter(){
   window.__clComp = true;
   state.parked = null; state.activeBookName = "normal"; state.challenge = null;
   let b = null;
-  try{ const sv = JSON.parse(localStorage.getItem(clCompKey()) || "null"); if (sv && sv.book && typeof sv.book.cash==="number") b = sv.book; }catch(e){}
+  try{ const sv = JSON.parse(localStorage.getItem(clCompKey()) || "null"); if (sv && sv.v===2 && sv.book && typeof sv.book.cash==="number") b = sv.book; }catch(e){} // v2 seulement : les sauvegardes plus anciennes pouvaient contenir le vrai compte
   loadBookSnapshot(b || freshBookObj(10000));
   if (!state.stats) state.stats = freshBookStats();
   try{ renderAll(); }catch(e){}
@@ -31384,7 +31438,7 @@ function clCompReset(cap){
   try{ localStorage.removeItem(clCompKey()); }catch(e){}
   try{ renderAll(); }catch(e){}
 }
-function clCompSave(){ if (!window.__clComp || !CL.code) return; try{ localStorage.setItem(clCompKey(), JSON.stringify({at:Date.now(), book:bookSnapshot()})); }catch(e){} }
+function clCompSave(){ if (!window.__clComp || !CL.code) return; try{ localStorage.setItem(clCompKey(), JSON.stringify({v:2, at:Date.now(), book:bookSnapshot()})); }catch(e){} }
 function clCompExit(){
   if (!window.__clComp) return;
   clCompSave();
@@ -31392,13 +31446,13 @@ function clCompExit(){
   if (r.book) loadBookSnapshot(r.book);
   state.parked = r.parked || null; if (r.active) state.activeBookName = r.active; state.challenge = r.challenge || null;
   window.__clComp = false; CL.real = null;
-  const ph = window.__clPendHyd; window.__clPendHyd = null;
-  try{ if (ph) hydrateStateFromDoc(ph); renderAll(); }catch(e){}
+  const ph = window.__clPendHyd, pr = window.__clPendRemote; window.__clPendHyd = null; window.__clPendRemote = null;
+  try{ if (ph) hydrateStateFromDoc(ph); else if (pr) applyRemoteTradingState(pr); renderAll(); }catch(e){}
 }
 function clStageBuild(){
   if (document.getElementById("cl-stage")) return;
   const st = document.createElement("div"); st.id = "cl-stage";
-  st.innerHTML = '<div class="cls-chart" id="cls-chart"></div><aside class="cls-side"><section class="cls-eq" id="cls-eq"></section>'+
+  st.innerHTML = '<div class="cls-chart" id="cls-chart"></div><aside class="cls-side"><section class="cls-cam" id="cls-cam" hidden><video autoplay playsinline muted></video><span class="cls-cam-tag"><i></i>Ta caméra · en direct sur le stream</span><b class="cls-cam-off">Caméra coupée par la régie</b></section><section class="cls-eq" id="cls-eq"></section>'+
     '<section class="cls-card"><h4>Positions ouvertes <span id="cls-npos"></span></h4><div id="cls-pos"></div></section><div class="cls-ticket" id="cls-ticket"></div></aside>';
   document.body.appendChild(st);
   CL.moved = [];
@@ -31409,6 +31463,12 @@ function clStageBuild(){
   st.addEventListener("click", e=>{ const b = e.target.closest("[data-cls-close]"); if (!b) return; try{ closePosition(b.dataset.clsClose, "closed"); renderAll(); persistAccount(); }catch(err){} clSidePaint(true); });
   [60, 400, 1200].forEach(ms=>setTimeout(()=>{ try{ window.dispatchEvent(new Event("resize")); if (typeof updateChart==="function") updateChart(); }catch(e){} }, ms));
   clSidePaint(true);
+}
+function clCamPreview(){
+  const box = document.getElementById("cls-cam"); if (!box) return; const L = CL.local, v = box.querySelector("video");
+  const live = !!(L.cam && L.cam.getVideoTracks()[0] && L.cam.getVideoTracks()[0].readyState==="live");
+  box.hidden = !live; box.classList.toggle("off", !!L.camOff);
+  if (live && v.srcObject!==L.cam){ v.srcObject = L.cam; v.play().catch(()=>{}); } else if (!live) v.srcObject = null;
 }
 function clStageRestore(){
   (CL.moved || []).forEach(m=>{ try{ m.ph.parentNode.insertBefore(m.el, m.ph); m.ph.remove(); if (m.drag!=null) m.el.setAttribute("draggable", m.drag); if (m.style!=null) m.el.setAttribute("style", m.style); m.el.hidden = m.hidden; }catch(e){} });
@@ -31619,7 +31679,7 @@ function clLocalStop(keepMedia){
   const L = CL.local;
   L.unsub.forEach(u=>{ try{ u(); }catch(e){} }); L.unsub = [];
   if (L.pc){ try{ L.pc.close(); }catch(e){} L.pc = null; } L.dc = null;
-  if (!keepMedia){ [L.scr, L.cam, L.mic].forEach(s=>{ if (s) s.getTracks().forEach(t=>t.stop()); }); L.scr = null; L.cam = null; L.mic = null; if (L.wantUnsub){ L.wantUnsub(); L.wantUnsub = null; } L.state = ""; L.lastWant = 0; }
+  if (!keepMedia){ [L.scr, L.cam, L.mic].forEach(s=>{ if (s) s.getTracks().forEach(t=>t.stop()); }); L.scr = null; L.cam = null; L.mic = null; clCamPreview(); if (L.wantUnsub){ L.wantUnsub(); L.wantUnsub = null; } L.state = ""; L.lastWant = 0; }
 }
 async function clShare(){
   if (!CL.tid) return;
@@ -31635,6 +31695,7 @@ async function clShare(){
   catch(e){ L.mic = null; }
   L.micOn = false; clMicApply();
   if (L.cam && L.camOff) L.cam.getVideoTracks().forEach(tr=>{ tr.enabled = false; });
+  clCamPreview();
   L.scr.getVideoTracks()[0].addEventListener("ended", ()=>{ clLocalStop(); clTeamPaint(); });
   clWatchRtc();
   await clOffer();
@@ -31644,7 +31705,7 @@ function clWatchRtc(){
   if (L.wantUnsub || !CL.tid || !CL.code) return;
   L.wantUnsub = clRtc(CL.tid).onSnapshot(s=>{
     const d = s.data() || {};
-    if (!!d.camOff!==!!L.camOff){ L.camOff = !!d.camOff; if (L.cam) L.cam.getVideoTracks().forEach(tr=>{ tr.enabled = !L.camOff; }); }
+    if (!!d.camOff!==!!L.camOff){ L.camOff = !!d.camOff; if (L.cam) L.cam.getVideoTracks().forEach(tr=>{ tr.enabled = !L.camOff; }); clCamPreview(); }
     if (!!d.adminMute!==L.adminMute){ L.adminMute = !!d.adminMute; clMicApply(); clTeamPaint(); if (L.adminMute) appToast("La régie a coupé votre micro."); }
     if (d.want && d.want>L.lastWant){ const first = !L.lastWant; L.lastWant = d.want; if (!first && L.scr) clOffer(); }
   });
