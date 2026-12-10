@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="3970">
+<meta name="pt-build" content="3981">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -6589,6 +6589,9 @@
   .clr-dr-com{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:rgba(255,215,106,.06);border:1px solid rgba(255,215,106,.2);}
   .clr-dr-com>b{font-size:12px;color:#e9d9a8;}
   .clr-com.nomirror video{transform:none;}
+  /* v3980 : pas de flou d’arrière-plan au-dessus des vidéos (recalculé à chaque image, ça faisait ramer la régie). */
+  .clr-com-tag, .clr-st.full .clr-st-head, .clr-st.full .clr-st-body, .cls-cam-tag, .clr-lower{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+  .clr-com-tag{background:rgba(8,9,12,.88);}
   .clr-com.sz-f{left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto;aspect-ratio:auto;border-radius:0;border:0;z-index:6;cursor:zoom-out;box-shadow:none;transition:none;}
   .clr-com.sz-f video{object-fit:contain;}
   .clr-com.sz-f .clr-com-tag{left:32px;bottom:32px;padding:12px 18px;gap:12px;border-left-width:5px;}
@@ -6839,7 +6842,12 @@
   body.cl-lock #app > main{display:none !important;}
   body.cl-lock #app{padding-top:0;}
   #cl-stage{position:fixed;top:70px;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;padding:14px;background:linear-gradient(180deg, color-mix(in srgb, var(--clc) 7%, #f6f2ea), #f3efe7);}
-  .cls-main{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;}
+  .cls-main{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;}
+  #cl-stage.focus{grid-template-columns:minmax(0,1fr);}
+  #cl-stage.focus .cls-side, #cl-stage.focus .cls-assets{display:none;}
+  .cls-unfocus{display:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;padding:7px 14px;border-radius:999px;border:1px solid rgba(20,17,15,.15);background:rgba(255,255,255,.92);color:#14110F;font:inherit;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(40,30,10,.12);}
+  #cl-stage.focus .cls-unfocus{display:block;}
+  .clsp{cursor:pointer;} .clsp:hover{box-shadow:0 0 0 1px color-mix(in srgb, var(--clc, #F06429) 40%, transparent);} .clsp[data-on]{background:color-mix(in srgb, var(--clc, #F06429) 8%, #fff);box-shadow:0 0 0 1.5px var(--clc, #F06429);}
   .cls-chart{min-width:0;min-height:0;display:flex;flex:1 1 auto;}
   .cls-assets{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin;flex:none;}
   .cls-assets button{flex:none;display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid rgba(20,17,15,.1);background:#fff;color:#14110F;font:inherit;cursor:pointer;text-align:left;box-shadow:0 2px 8px rgba(40,30,10,.05);transition:border-color .15s, box-shadow .15s;}
@@ -6847,6 +6855,8 @@
   .cls-assets button b{font-size:13px;letter-spacing:.02em;}
   .cls-assets button span{font-size:12px;color:#4a443e;grid-column:2;}
   .cls-assets button b{grid-column:2;grid-row:1;}
+  .cls-acat{flex:none;align-self:center;max-width:74px;white-space:normal;line-height:1.2;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8178;padding:0 2px 0 10px;border-left:1px solid rgba(20,17,15,.12);}
+  .cls-acat:first-child{border-left:0;padding-left:0;}
   .cls-assets button em{grid-column:3;grid-row:1 / 3;font-style:normal;font-size:11px;font-weight:600;padding:3px 6px;border-radius:6px;}
   .cls-assets button em:empty{display:none;}
   .cls-assets button em.up{color:#12805c;background:rgba(18,128,92,.1);} .cls-assets button em.down{color:#c0392b;background:rgba(192,57,43,.1);}
@@ -8122,7 +8132,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v3970 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v3981 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -18022,6 +18032,7 @@ function chartDblFs(){
   if (typeof RPV!=="undefined" && RPV) return; // Replay : pas de plein écran au double-clic
   const E = window.PT_EMBED;
   if (E){ try{ window.parent.postMessage({pt:"pane", pane:E.pane, dbl:true}, location.protocol==="file:" ? "*" : location.origin); }catch(e){} return; }
+  if (document.getElementById("cl-stage")){ clStageFocus(); return; } // compète : grand écran dans la page trader
   if (!chartFs){ chartFsSet(true); return; }
   mcDblPane("main");
 }
@@ -31197,7 +31208,7 @@ async function clComRemote(d){
   clComPhoneClose();
   const pc = new RTCPeerConnection(CL_ICE), sess = d.sess;
   C.ppc = {pc, sess, unsub:null, facing:d.facing || "environment"};
-  pc.ontrack = ev=>{ if (ev.track.kind!=="video") return; C.rstream = ev.streams && ev.streams[0] ? ev.streams[0] : new MediaStream([ev.track]); C.phoneHide = false; ev.track.onended = ()=>{ clComShow(); clRegiePaint(true); }; clComShow(); clRegiePaint(true); };
+  pc.ontrack = ev=>{ clLowDelay(ev.receiver); if (ev.track.kind!=="video") return; C.rstream = ev.streams && ev.streams[0] ? ev.streams[0] : new MediaStream([ev.track]); C.phoneHide = false; ev.track.onended = ()=>{ clComShow(); clRegiePaint(true); }; clComShow(); clRegiePaint(true); };
   pc.onconnectionstatechange = ()=>{ const st = pc.connectionState;
     if (st==="failed" || st==="disconnected") setTimeout(()=>{ if (C.ppc && C.ppc.pc===pc && pc.connectionState!=="connected") clRtc("com").set({want:Date.now()}, {merge:true}).catch(()=>{}); }, 4000);
     if ((st==="failed" || st==="closed") && C.ppc && C.ppc.pc===pc){ C.rstream = null; clComShow(); clRegiePaint(true); } };
@@ -31267,7 +31278,7 @@ async function clPcamOffer(){
   try{ P.candUnsub && P.candUnsub(); P.pc && P.pc.close(); }catch(e){}
   const pc = P.pc = new RTCPeerConnection(CL_ICE), sess = P.sess = Math.random().toString(36).slice(2, 10)+Date.now().toString(36);
   P.q = [];
-  P.stream.getVideoTracks().forEach(t=>pc.addTrack(t, P.stream));
+  P.stream.getVideoTracks().forEach(t=>{ pc.addTrack(t, P.stream); clTune(pc, t, {br:2500000, fps:30, hint:"motion", deg:"maintain-framerate", prio:"high"}); });
   pc.onicecandidate = ev=>{ if (ev.candidate) clRtc("com").collection("cand").add({from:"phone", sess, c:ev.candidate.toJSON(), at:Date.now()}).catch(()=>{}); };
   pc.onconnectionstatechange = ()=>{ if (P.pc!==pc) return; const st = pc.connectionState;
     if (st==="connected") clPcamSt("● En direct sur la régie", true);
@@ -31523,6 +31534,7 @@ async function clRegieOffer(tid, d){
   CL.pcs[tid] = {pc, sess, unsub:null};
   pc.ondatachannel = ev=>{ ev.channel.onmessage = m=>{ try{ clLive(tid, JSON.parse(m.data)); }catch(e){} }; };
   pc.ontrack = ev=>{
+    clLowDelay(ev.receiver);
     const st = document.querySelector('#clr-grid .clr-st[data-tid="'+tid+'"]'); if (!st) return;
     const stream = ev.streams && ev.streams[0] ? ev.streams[0] : new MediaStream([ev.track]);
     if (ev.track.kind==="audio"){ const a = st.querySelector(".cl-aud"); a.srcObject = new MediaStream([ev.track]); a.play().catch(()=>{}); return; }
@@ -31603,7 +31615,7 @@ function clCompExit(){
 function clStageBuild(){
   if (document.getElementById("cl-stage")) return;
   const st = document.createElement("div"); st.id = "cl-stage";
-  st.innerHTML = '<div class="cls-main"><div class="cls-assets" id="cls-assets"></div><div class="cls-chart" id="cls-chart"></div></div><aside class="cls-side"><section class="cls-cam" id="cls-cam" hidden><video autoplay playsinline muted></video><span class="cls-cam-tag"><i></i>Ta caméra · en direct sur le stream</span><b class="cls-cam-off">Caméra coupée par la régie</b></section><section class="cls-eq" id="cls-eq"></section>'+
+  st.innerHTML = '<div class="cls-main"><button type="button" class="cls-unfocus" data-cls-unfocus>Quitter le grand écran · Échap</button><div class="cls-assets" id="cls-assets"></div><div class="cls-chart" id="cls-chart"></div></div><aside class="cls-side"><section class="cls-cam" id="cls-cam" hidden><video autoplay playsinline muted></video><span class="cls-cam-tag"><i></i>Ta caméra · en direct sur le stream</span><b class="cls-cam-off">Caméra coupée par la régie</b></section><section class="cls-eq" id="cls-eq"></section>'+
     '<section class="cls-card"><h4>Positions ouvertes <span id="cls-npos"></span></h4><div id="cls-pos"></div></section><div class="cls-ticket" id="cls-ticket"></div></aside>';
   document.body.appendChild(st);
   CL.moved = [];
@@ -31614,7 +31626,9 @@ function clStageBuild(){
   // Ticket simplifié : ordre au marché, taille en marge.
   ["otype-market", "unit-margin"].forEach(id=>{ const b = document.getElementById(id); if (b && !b.classList.contains("active")) try{ b.click(); }catch(e){} });
   clAssetsBuild();
-  st.addEventListener("click", e=>{ const a = e.target.closest("[data-cls-sym]"); if (a){ try{ selectSymbol(a.dataset.clsSym); }catch(err){} clAssetsPaint(true); return; } const b = e.target.closest("[data-cls-close]"); if (!b) return; try{ closePosition(b.dataset.clsClose, "closed"); renderAll(); persistAccount(); }catch(err){} clSidePaint(true); });
+  document.removeEventListener("keydown", clStageKey); document.addEventListener("keydown", clStageKey);
+  { const ab = document.getElementById("cls-assets"); ab.addEventListener("wheel", e=>{ if (Math.abs(e.deltaY)>Math.abs(e.deltaX)){ ab.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false}); }
+  st.addEventListener("click", e=>{ const a = e.target.closest("[data-cls-sym]"); if (a){ try{ selectSymbol(a.dataset.clsSym); }catch(err){} clAssetsPaint(true); return; } if (e.target.closest("[data-cls-unfocus]")){ clStageFocus(false); return; } const b = e.target.closest("[data-cls-close]"); if (!b){ const r = e.target.closest(".clsp"); const p = r && state.positions.find(x=>String(x.id)===r.dataset.id); if (p){ try{ if (selectedSymbol!==p.symbol) selectSymbol(p.symbol); }catch(err){} clSidePaint(true); clAssetsPaint(true); const ch = document.querySelector('#cls-assets [data-cls-sym="'+p.symbol+'"]'); if (ch) ch.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); } return; } try{ closePosition(b.dataset.clsClose, "closed"); renderAll(); persistAccount(); }catch(err){} clSidePaint(true); });
   [60, 400, 1200].forEach(ms=>setTimeout(()=>{ try{ window.dispatchEvent(new Event("resize")); if (typeof updateChart==="function") updateChart(); }catch(e){} }, ms));
   clSidePaint(true);
 }
@@ -31622,7 +31636,8 @@ function clStageBuild(){
 function clAssetsList(){ return ASSETS.filter(a=>!a.delisted && !(a.optional && !(market[a.symbol] && market[a.symbol].last!=null))); }
 function clAssetsBuild(){
   const el = document.getElementById("cls-assets"); if (!el) return;
-  el.innerHTML = clAssetsList().map(a=>'<button type="button" data-cls-sym="'+a.symbol+'" style="--ac:'+(a.color||"#888")+'"><i>'+escapeHtml(a.icon||"")+'</i><b>'+a.symbol+'</b><span class="num" data-p></span><em class="num" data-c></em></button>').join("");
+  const CAT = {crypto:"Crypto", forex:"Forex", index:"Indices", commodity:"Matières premières", stock:"Actions"}; let last = "";
+  el.innerHTML = clAssetsList().map(a=>{ const c = a.cat || "crypto", h = c!==last ? '<span class="cls-acat">'+(CAT[c] || c)+'</span>' : ""; last = c; return h; }).map((h,i)=>h+(a=>'<button type="button" data-cls-sym="'+a.symbol+'" style="--ac:'+(a.color||"#888")+'"><i>'+escapeHtml(a.icon||"")+'</i><b>'+a.symbol+'</b><span class="num" data-p></span><em class="num" data-c></em></button>')(clAssetsList()[i])).join("");
   el.dataset.n = String(clAssetsList().length); CL.astT = 0; clAssetsPaint(true);
 }
 function clAssetsPaint(force){
@@ -31630,12 +31645,21 @@ function clAssetsPaint(force){
   if (!force && Date.now()-(CL.astT||0)<1000) return; CL.astT = Date.now();
   if (el.dataset.n!==String(clAssetsList().length)){ clAssetsBuild(); return; }
   const held = new Set(state.positions.map(p=>p.symbol));
+  document.querySelectorAll("#cls-pos .clsp").forEach(r=>{ const p = state.positions.find(x=>String(x.id)===r.dataset.id); r.toggleAttribute("data-on", !!p && p.symbol===selectedSymbol); });
   el.querySelectorAll("[data-cls-sym]").forEach(b=>{ const sym = b.dataset.clsSym, m = market[sym];
     b.classList.toggle("on", sym===selectedSymbol); b.classList.toggle("held", held.has(sym));
     b.querySelector("[data-p]").textContent = m && m.last!=null ? clPx(sym, m.last) : "—";
     const ch = m && typeof m.changePct==="number" && isFinite(m.changePct) ? m.changePct : null, c = b.querySelector("[data-c]");
     c.textContent = ch==null ? "" : (ch>=0 ? "+" : "")+ch.toFixed(2)+" %"; c.className = "num "+(ch==null ? "" : ch>=0 ? "up" : "down"); });
 }
+// Double-clic sur le graphique (page trader) : graphique en grand dans la page
+// (barre d'actifs et colonne de droite masquées). Double-clic ou Échap pour revenir.
+function clStageFocus(on){
+  const st = document.getElementById("cl-stage"); if (!st) return;
+  const v = on==null ? !st.classList.contains("focus") : !!on; st.classList.toggle("focus", v);
+  [60, 300].forEach(ms=>setTimeout(()=>{ try{ window.dispatchEvent(new Event("resize")); if (typeof updateChart==="function") updateChart(); }catch(e){} }, ms));
+}
+function clStageKey(e){ if (e.key==="Escape" && document.querySelector("#cl-stage.focus")){ e.preventDefault(); clStageFocus(false); } }
 function clCamPreview(){
   const box = document.getElementById("cls-cam"); if (!box) return; const L = CL.local, v = box.querySelector("video");
   const live = !!(L.cam && L.cam.getVideoTracks()[0] && L.cam.getVideoTracks()[0].readyState==="live");
@@ -31644,7 +31668,7 @@ function clCamPreview(){
 }
 function clStageRestore(){
   (CL.moved || []).forEach(m=>{ try{ m.ph.parentNode.insertBefore(m.el, m.ph); m.ph.remove(); if (m.drag!=null) m.el.setAttribute("draggable", m.drag); if (m.style!=null) m.el.setAttribute("style", m.style); m.el.hidden = m.hidden; }catch(e){} });
-  CL.moved = []; const s = document.getElementById("cl-stage"); if (s) s.remove();
+  CL.moved = []; const s = document.getElementById("cl-stage"); if (s) s.remove(); document.removeEventListener("keydown", clStageKey);
 }
 function clPx(sym, v){ const m = typeof market!=="undefined" ? market[sym] : null, dec = m && m.cfg && m.cfg.decimals!=null ? m.cfg.decimals : 2; return v==null || !isFinite(v) ? "—" : (+v).toLocaleString("en-US", {minimumFractionDigits:dec, maximumFractionDigits:dec}); }
 function clSidePaint(force){
@@ -31860,9 +31884,9 @@ async function clShare(){
   if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){ appToast("Ce navigateur ne permet pas de partager l’écran : utilise Chrome sur ordinateur."); return; }
   clLocalStop();
   const L = CL.local;
-  try{ L.scr = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:12, max:15}, width:{max:1920}, height:{max:1080}}, audio:false}); }
+  try{ L.scr = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:10, max:12}, width:{max:1920}, height:{max:1080}}, audio:false}); }
   catch(e){ appToast("Partage d’écran refusé. Sur Mac : Réglages › Confidentialité › Enregistrement de l’écran, autoriser le navigateur."); clTeamPaint(); return; }
-  try{ L.cam = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15}}, audio:false}); }
+  try{ L.cam = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:960}, height:{ideal:540}, frameRate:{ideal:30, max:30}}, audio:false}); }
   catch(e){ L.cam = null; appToast("Caméra refusée : seul l’écran est partagé."); }
   try{ L.mic = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}, video:false}); }
   catch(e){ L.mic = null; }
@@ -31883,6 +31907,20 @@ function clWatchRtc(){
     if (d.want && d.want>L.lastWant){ const first = !L.lastWant; L.lastWant = d.want; if (!first && L.scr) clOffer(); }
   });
 }
+// v3980 : réglages d'encodage pour limiter le lag. Caméras : priorité haute,
+// on garde la fluidité (images/s) plutôt que la définition. Écran : on garde la
+// netteté du graphique, débit plafonné pour laisser de la place aux caméras.
+function clTune(pc, track, o){
+  try{ if (!track) return; if (o.hint && "contentHint" in track) track.contentHint = o.hint;
+    const snd = pc.getSenders().find(x=>x.track===track); if (!snd) return;
+    const prm = snd.getParameters(); prm.encodings = prm.encodings && prm.encodings.length ? prm.encodings : [{}];
+    const en = prm.encodings[0]; en.maxBitrate = o.br; if (o.fps) en.maxFramerate = o.fps; en.priority = o.prio || "medium"; en.networkPriority = o.prio || "medium";
+    if (o.deg) prm.degradationPreference = o.deg;
+    snd.setParameters(prm).catch(()=>{ try{ const p2 = snd.getParameters(); p2.encodings = p2.encodings && p2.encodings.length ? p2.encodings : [{}]; p2.encodings[0].maxBitrate = o.br; snd.setParameters(p2).catch(()=>{}); }catch(e){} });
+  }catch(e){}
+}
+// Côté régie : lecture au plus tôt (pas de tampon de gigue en plus).
+function clLowDelay(rcv){ try{ if (!rcv) return; if ("jitterBufferTarget" in rcv) rcv.jitterBufferTarget = 0; if ("playoutDelayHint" in rcv) rcv.playoutDelayHint = 0; }catch(e){} }
 async function clOffer(){
   const L = CL.local; if (!L.scr || !CL.tid) return;
   clLocalStop(true);
@@ -31892,7 +31930,9 @@ async function clOffer(){
   L.scr.getTracks().forEach(t=>pc.addTrack(t, L.scr));
   if (L.cam) L.cam.getTracks().forEach(t=>pc.addTrack(t, L.cam));
   if (L.mic) L.mic.getTracks().forEach(t=>pc.addTrack(t, L.mic));
-  try{ const snd = pc.getSenders().find(s=>s.track && L.scr.getVideoTracks()[0]===s.track); if (snd){ const prm = snd.getParameters(); prm.encodings = prm.encodings && prm.encodings.length ? prm.encodings : [{}]; prm.encodings[0].maxBitrate = 2500000; snd.setParameters(prm).catch(()=>{}); } }catch(e){}
+  clTune(pc, L.scr.getVideoTracks()[0], {br:1500000, fps:12, hint:"detail", deg:"maintain-resolution", prio:"medium"});
+  if (L.cam) clTune(pc, L.cam.getVideoTracks()[0], {br:900000, fps:30, hint:"motion", deg:"maintain-framerate", prio:"high"});
+  if (L.mic) clTune(pc, L.mic.getAudioTracks()[0], {br:64000, prio:"high"});
   const pend = [];
   pc.onicecandidate = ev=>{ if (ev.candidate) clRtc(tid).collection("cand").add({from:"team", sess, c:ev.candidate.toJSON(), at:Date.now()}).catch(()=>{}); };
   // « connecté » = connexion WebRTC établie OU canal de données ouvert (plus fiable selon les navigateurs).
