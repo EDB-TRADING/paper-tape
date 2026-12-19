@@ -145,7 +145,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
     <p class="lead">Du vendredi 22 au dimanche 24 janvier, à une heure de Bordeaux : spa, billard, ateliers trading et la compète par équipes. Priorité aux membres EDB, puis premiers arrivés, premiers servis.</p>
     <div class="cta"><a class="btn btn-or" href="#reserver">Réserver ma place</a><a class="btn btn-ghost" href="#formules">Voir les prix</a></div>
     <div class="stats">
-      <div class="stat hot"><b id="left">11</b><small>places restantes</small></div>
+      <span id="left" hidden></span>
       <div class="stat"><b>dès 40 €</b><small>avec le parrainage</small></div>
       <div class="stat"><b class="cd" id="cd">—</b><small id="cdl">avant la clôture</small></div>
     </div>
@@ -184,7 +184,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
     <p class="sub">Logement, repas, boissons, spa et essence compris. Même week-end, même chambre : seul le paiement change.</p>
     <div class="forms">
       <div class="f star">
-        <span class="ribbon">Le bon plan · 10 places max</span>
+        <span class="ribbon">Le bon plan</span>
         <div class="cahead"><img src="logo-credit-agricole.png" alt="Crédit Agricole" class="calogo" onerror="this.remove()"><h3>Avec le parrainage Crédit Agricole</h3></div>
         <div class="price"><b>40 €</b><s>170 €</s><em>à payer maintenant</em></div>
         <div class="calc"><span>170 €</span>−<span class="g">80 € offerts au nouveau client</span>−<span class="g">50 € versés au parrain EDB</span>=<span>40 €</span></div>
@@ -230,7 +230,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
       </div>
       <div class="f-l">Ta formule
         <div class="opts">
-          <label class="opt" id="opt-ca"><input type="radio" name="formule" value="ca"><span><b>40 € + parrainage</b><span class="small">Crédit Agricole · <span id="caLeft">10</span> places</span></span></label>
+          <label class="opt" id="opt-ca"><input type="radio" name="formule" value="ca"><span><b>40 € + parrainage</b><span class="small">Crédit Agricole<span id="caLeft" hidden></span></span></span></label>
           <label class="opt"><input type="radio" name="formule" value="classique"><span><b>170 €</b><span class="small">Formule classique</span></span></label>
         </div>
       </div>
@@ -272,7 +272,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
 </section>
 
 <footer>École de la Bourse · ISG Bordeaux · <a href="https://www.instagram.com/ecoledelabourse_isg/">@ecoledelabourse_isg</a> · <a href="#admin" style="color:var(--soft)">Admin</a></footer>
-<a class="btn btn-or sticky" id="sticky" href="#reserver">Réserver · <span id="sLeft">11</span> places</a>
+<a class="btn btn-or sticky" id="sticky" href="#reserver">Réserver ma place<span id="sLeft" hidden></span></a>
 </div>
 
 <section id="admin" hidden>
@@ -321,13 +321,13 @@ const db = firebase.firestore(), auth = firebase.auth();
 const $ = id=>document.getElementById(id);
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CONF = db.collection("weekendConfig").doc("main");
-let conf = {total:11, count:0, caCount:0, caMax:10, deadline:"2026-12-23T12:00", holder:"", iban:"", link:""};
+let conf = {total:11, count:0, caCount:0, caMax:999, deadline:"2026-12-23T12:00", holder:"", iban:"", link:""};
 
 // ---------- Site public ----------
 const fmtDl = d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 const dlDate = ()=>{ const d = new Date(conf.deadline); return isNaN(d) ? new Date("2026-12-23T12:00") : d; };
 function paintConf(){
-  const left = Math.max(0, (conf.total||11) - (conf.count||0)), caLeft = Math.max(0, (conf.caMax||10) - (conf.caCount||0));
+  const left = Math.max(0, (conf.total||11) - (conf.count||0)), caLeft = Math.max(0, (conf.caMax||999) - (conf.caCount||0));
   $("left").textContent = left; $("sLeft").textContent = left; $("caLeft").textContent = caLeft;
   $("dl").textContent = fmtDl(dlDate());
   const full = left===0; $("send").textContent = full ? "Rejoindre la liste d’attente" : "Réserver ma place";
@@ -400,7 +400,7 @@ const amount = r=>r.formule==="ca" ? 40 : 170;
 function paintAdmin(){
   const live = rows.filter(r=>r.status!=="annule"), paid = live.filter(r=>r.paid), ca = live.filter(r=>r.formule==="ca");
   const cash = paid.reduce((s,r)=>s+amount(r),0), bonus = ca.filter(r=>r.bonusIn).length*80;
-  $("kpis").innerHTML = [["Demandes", live.length],["Places restantes", Math.max(0,(conf.total||11)-live.length)],["Payés", paid.length+" / "+live.length],["Encaissé (virements)", cash+" €"],["Parrainages", ca.length+" / "+(conf.caMax||10)],["80 € reversés", bonus+" €"]]
+  $("kpis").innerHTML = [["Demandes", live.length],["Places restantes", Math.max(0,(conf.total||11)-live.length)],["Payés", paid.length+" / "+live.length],["Encaissé (virements)", cash+" €"],["Parrainages", ca.length],["80 € reversés", bonus+" €"]]
     .map(k=>`<div class="kpi"><b>${esc(k[1])}</b><small>${esc(k[0])}</small></div>`).join("");
   const head = ["#","Date","Nom","Contact","Promo","EDB","Formule","Dû","Statut","Payé","Lien envoyé","Compte ouvert","80 € reçus","Note",""];
   $("aTbl").innerHTML = "<tr>"+head.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+rows.map((r,i)=>{
@@ -432,7 +432,7 @@ function syncCount(){
 }
 $("cSave").onclick = ()=>{
   const total = Math.max(1, parseInt($("cTotal").value,10) || 11);
-  CONF.set({holder:$("cHolder").value.trim(), iban:$("cIban").value.trim(), link:$("cLink").value.trim(), total, deadline:$("cDl").value.trim() || "2026-12-23T12:00", caMax:10}, {merge:true})
+  CONF.set({holder:$("cHolder").value.trim(), iban:$("cIban").value.trim(), link:$("cLink").value.trim(), total, deadline:$("cDl").value.trim() || "2026-12-23T12:00", caMax:999}, {merge:true})
     .then(()=>{ $("cSave").textContent = "Enregistré ✓"; setTimeout(()=>$("cSave").textContent = "Enregistrer", 1500); }).catch(()=>alert("Enregistrement refusé."));
 };
 $("aCsv").onclick = ()=>{
