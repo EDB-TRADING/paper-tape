@@ -108,7 +108,7 @@ input[type=text],input[type=email],input[type=tel],select,textarea{font:16px Int
 /* FAQ */
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600;font-size:17px}
-details p{margin-top:10px;color:#ddd5cb}
+details ul{margin:8px 0 4px 18px;color:var(--soft);line-height:1.6}details li{margin:4px 0}details p{margin-top:10px;color:#ddd5cb}
 footer{padding:40px max(5vw,16px) calc(40px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:14px;text-align:center;border-top:1px solid var(--line)}
 .sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:none}
 .sticky.on{display:inline-flex}
@@ -240,6 +240,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
         <label class="chk"><input type="checkbox" id="c1"><span>J’ai 18 ans ou plus et je n’ai eu <b>aucun compte ni livret</b> au Crédit Agricole d’Aquitaine ces 13 derniers mois.</span></label>
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="c2"><span>Je m’engage à ouvrir mon compte avec le lien de parrainage EDB <b>dès qu’il m’est envoyé (le 23 décembre à 17 h), au plus tard le 30 décembre à 17 h</b>, avec l’offre Eko.</span></label>
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="c3"><span>Si le parrainage n’aboutit pas pour moi, parce que je n’ai pas ouvert mon compte à temps, je règle le <b>complément de 70 €</b>.</span></label>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="c5"><span>J’ai lu les <a href="#conditions">conditions du compte Eko et de la prime</a> (frais, 13 mois sans compte, Eko sous 30 jours, compte gardé 12 mois).</span></label>
       </div>
       <label class="chk"><input type="checkbox" id="c4"><span>Je m’engage à prendre ma place et à payer ma part (<b id="due">—</b>) si le week-end est confirmé le 23 décembre.</span></label>
       <p class="err" id="err" role="alert"></p>
@@ -266,7 +267,19 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
   <div class="wrap" style="max-width:820px">
     <h2>Questions</h2>
     <details><summary>Comment marche le parrainage ?</summary><p>Tu ouvres un compte au Crédit Agricole d’Aquitaine avec le lien de parrainage de l’EDB. La prime parrain finance une partie de ton week-end : tu paies 100 € au lieu de 170 €. Et la banque te verse 50 € de bienvenue sur ton nouveau compte (versés quelques semaines après l’ouverture). On t’envoie le lien le 23 décembre à 17 h, tu as jusqu’au 30 décembre à 17 h pour ouvrir ton compte (l’offre s’arrête le 31 décembre). Ouvrir un compte reste un choix : la formule classique à 170 € est là pour ceux qui ne veulent pas.</p></details>
-    <details><summary>Le compte, ça coûte combien ?</summary><p>Rien : le compte est à 0 € par mois si tu prends l’offre Eko, sans option en supplément (pas de carte physique, pas d’assurance). La carte virtuelle est incluse et marche avec Apple Pay et Samsung Pay. Deux règles à retenir : fais au moins un paiement par mois avec ta carte, sinon 5 € sont prélevés le mois suivant, et garde ton compte au moins 12 mois.</p></details>
+    <details id="conditions"><summary>Le compte, ça coûte combien ?</summary><p>Avec l’offre <b>Eko</b> du Crédit Agricole d’Aquitaine :</p><ul>
+<li><b>0 € par mois</b> : tenue de compte et carte bancaire virtuelle incluses.</li>
+<li>Carte physique <b>en option à 1 € par mois</b> : tu n’es pas obligé de la prendre.</li>
+<li>Si tu ne fais <b>aucun paiement avec ta carte virtuelle pendant 30 jours</b>, des frais de 5 € s’appliquent. Un petit paiement par mois suffit pour les éviter.</li>
+<li>D’autres frais peuvent exister (retraits, opérations à l’étranger, options) : vérifie la grille tarifaire avant d’ouvrir.</li></ul></details>
+    <details><summary>Les conditions de la prime de 50 €</summary><ul>
+<li>N’avoir détenu <b>aucun compte de dépôt ni produit d’épargne</b> (livrets, épargne logement, titres, assurance-vie) au Crédit Agricole d’Aquitaine dans les <b>13 derniers mois</b>.</li>
+<li>Ouvrir ton <b>premier compte de dépôt individuel</b> avec le code de parrainage, <b>au plus tard le 31 décembre 2026</b>.</li>
+<li>Souscrire l’offre <b>Eko</b> (ou Essentiel, Premium, Prestige) <b>dans les 30 jours</b> qui suivent l’ouverture.</li>
+<li>Prime versée <b>une seule fois</b>, non cumulable avec les autres offres promotionnelles de la caisse.</li>
+<li>L’ouverture du compte reste soumise à l’<b>acceptation de la banque</b>. La prime arrive quelques semaines après l’ouverture.</li>
+<li>Pour la prime de bienvenue, la banque demande de <b>garder ton compte au moins 12 mois</b> : si tu le fermes avant, elle peut te la reprendre.</li></ul>
+<p class="small">Source : conditions publiées par le Crédit Agricole d’Aquitaine (offre du 28/07 au 31/12/2026). Les conditions officielles qui font foi sont celles affichées par la banque à l’ouverture de ton compte.</p></details>
     <details><summary>Je suis déjà client du Crédit Agricole</summary><p>Le parrainage est réservé aux nouveaux clients du Crédit Agricole d’Aquitaine. Viens nous en parler en DM sur Instagram, <a href="https://www.instagram.com/ecoledelabourse_isg/">@ecoledelabourse_isg</a>, avant de réserver.</p></details>
     <details><summary>Et si le parrainage ne marche pas pour moi ?</summary><p>Si c’est la banque qui bloque, tu restes à 100 €. Si tu n’as pas ouvert ton compte à temps, tu règles le complément de 70 €, pour arriver aux 170 €.</p></details>
     <details><summary>Comment sont attribuées les places ?</summary><p>Priorité aux membres EDB qui viennent aux cours, puis premiers arrivés, premiers servis. Si le 23 décembre on n’est pas assez, le week-end est annulé et personne ne paie.</p></details>
@@ -358,13 +371,13 @@ $("form").addEventListener("submit", async e=>{
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) return err.textContent = "Ton e-mail n’a pas l’air valide.";
   if (v("tel").replace(/\D/g,"").length<9) return err.textContent = "Ton numéro de téléphone.";
   if (!f) return err.textContent = "Choisis ta formule.";
-  if (f==="ca" && !($("c1").checked && $("c2").checked && $("c3").checked)) return err.textContent = "Coche les trois engagements du parrainage.";
+  if (f==="ca" && !($("c1").checked && $("c2").checked && $("c3").checked && $("c5").checked)) return err.textContent = "Coche tous les engagements du parrainage, dont la lecture des conditions.";
   if (!$("c4").checked) return err.textContent = "Confirme ton engagement.";
   if (dlDate() - Date.now() <= 0) return err.textContent = "Les réservations sont clôturées. Écris-nous sur Instagram.";
   const btn = $("send"); btn.disabled = true; btn.textContent = "Envoi…";
   const full = (conf.count||0) >= (conf.total||11);
   const data = {prenom:v("prenom"), nom:v("nom"), email:v("email").toLowerCase(), tel:v("tel"), promo:$("promo").value, edb:$("edb").value, formule:f,
-    engagements:f==="ca" ? ["majeur-non-client","parrainage-eko","complement-70","engagement"] : ["engagement"], status:full ? "attente" : "nouveau", createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+    engagements:f==="ca" ? ["majeur-non-client","parrainage-eko","complement-70","conditions-lues","engagement"] : ["engagement"], status:full ? "attente" : "nouveau", createdAt:firebase.firestore.FieldValue.serverTimestamp()};
   if ($("edbplus").checked) data.engagements.push("edbplus");
   try{
     const b = db.batch(), ref = db.collection("weekend").doc();
