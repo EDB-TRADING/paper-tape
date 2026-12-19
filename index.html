@@ -67,6 +67,8 @@ h2{font-size:clamp(30px,4.5vw,48px);line-height:1.05;margin-bottom:12px}
 .f.star{border:2px solid var(--or);background:linear-gradient(160deg,rgba(240,100,41,.16),var(--card) 55%)}
 .f .ribbon{position:absolute;top:-13px;left:24px;background:linear-gradient(90deg,var(--or),var(--gold));color:#1a0f08;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
 .f h3{font-size:22px}
+.cahead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.calogo{height:40px;width:auto;background:#fff;border-radius:10px;padding:6px 10px}
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price b{font:700 64px/1 "Space Grotesk",Inter,system-ui,sans-serif}
 .price s{color:var(--soft);font-size:22px}
@@ -183,11 +185,12 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
     <div class="forms">
       <div class="f star">
         <span class="ribbon">Le bon plan · 10 places max</span>
-        <h3>Avec le parrainage Crédit Agricole</h3>
+        <div class="cahead"><img src="img/logo-credit-agricole.png" alt="Crédit Agricole" class="calogo" onerror="this.remove()"><h3>Avec le parrainage Crédit Agricole</h3></div>
         <div class="price"><b>40 €</b><s>170 €</s><em>à payer maintenant</em></div>
         <div class="calc"><span>170 €</span>−<span class="g">80 € offerts au nouveau client</span>−<span class="g">50 € versés au parrain EDB</span>=<span>40 €</span></div>
         <ul>
-          <li>Tu ouvres un compte Crédit Agricole avec le lien de parrainage EDB (envoyé dès qu’il est prêt)</li>
+          <li>Tu paies 40 € avant la clôture pour bloquer ta place</li>
+          <li>Le <b>23 décembre à 17 h</b>, on t’envoie le lien de parrainage : tu as <b>une semaine</b> (jusqu’au 30 décembre, 17 h) pour ouvrir ton compte Crédit Agricole avec</li>
           <li>Le Crédit Agricole t’offre 80 €, que tu reverses à l’asso quand tu les reçois</li>
           <li>Les 50 € du parrain vont aussi au week-end</li>
         </ul>
@@ -233,7 +236,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
       </div>
       <div class="ca-only" id="caBox" hidden>
         <label class="chk"><input type="checkbox" id="c1"><span>J’ai 18 ans ou plus et je ne suis <b>pas déjà client</b> du Crédit Agricole d’Aquitaine.</span></label>
-        <label class="chk" style="margin-top:10px"><input type="checkbox" id="c2"><span>Je m’engage à ouvrir mon compte avec le lien de parrainage EDB <b>dès qu’il m’est envoyé</b>, et à reverser à l’asso les <b>80 €</b> offerts quand je les reçois.</span></label>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="c2"><span>Je m’engage à ouvrir mon compte avec le lien de parrainage EDB <b>dès qu’il m’est envoyé (le 23 décembre à 17 h), au plus tard le 30 décembre à 17 h</b>, et à reverser à l’asso les <b>80 €</b> offerts quand je les reçois.</span></label>
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="c3"><span>Si le parrainage n’aboutit pas pour moi, je règle le <b>complément de 130 €</b>.</span></label>
       </div>
       <label class="chk"><input type="checkbox" id="c4"><span>Je paie ma part (<b id="due">—</b>) par virement avant la clôture. Sinon, ma place est proposée au suivant.</span></label>
@@ -251,7 +254,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
         <div><span>Libellé</span><b id="dRef"></b></div>
         <div><span>Avant le</span><b id="dDl"></b></div>
       </div>
-      <p id="dCa" hidden>On t’envoie le lien de parrainage Crédit Agricole dès qu’il est prêt : ouvre ton compte avec, c’est ce qui fait passer ton week-end à 40 €.</p>
+      <p id="dCa" hidden>Le <b>23 décembre à 17 h</b>, on t’envoie le lien de parrainage Crédit Agricole. Tu as ensuite <b>une semaine</b>, jusqu’au 30 décembre à 17 h, pour ouvrir ton compte avec : c’est ce qui fait passer ton week-end à 40 €.</p>
       <p class="small" style="margin-top:12px">Une question ? Écris à l’EDB sur Instagram : @ecoledelabourse_isg</p>
     </div>
   </div>
@@ -260,7 +263,7 @@ td select,td input[type=text]{font-family:Inter,system-ui,sans-serif;padding:6px
 <section class="band">
   <div class="wrap" style="max-width:820px">
     <h2>Questions</h2>
-    <details><summary>Comment marche le parrainage ?</summary><p>Tu ouvres un compte au Crédit Agricole d’Aquitaine avec le lien de parrainage de l’EDB. La banque offre 80 € au nouveau client et 50 € au parrain. Ces 130 € financent le reste de ton week-end : tu ne paies que 40 €. Ouvrir un compte reste un choix : la formule classique à 170 € est là pour ceux qui ne veulent pas.</p></details>
+    <details><summary>Comment marche le parrainage ?</summary><p>Tu ouvres un compte au Crédit Agricole d’Aquitaine avec le lien de parrainage de l’EDB. La banque offre 80 € au nouveau client et 50 € au parrain. Ces 130 € financent le reste de ton week-end : tu ne paies que 40 €. Tu règles les 40 € avant la clôture, on t’envoie le lien le 23 décembre à 17 h, et tu as une semaine pour ouvrir ton compte. Ouvrir un compte reste un choix : la formule classique à 170 € est là pour ceux qui ne veulent pas.</p></details>
     <details><summary>Je suis déjà client du Crédit Agricole</summary><p>Le parrainage est réservé aux nouveaux clients du Crédit Agricole d’Aquitaine. Prends la formule classique. Si tu es client d’une autre caisse régionale, demande-nous avant de choisir.</p></details>
     <details><summary>Et si le parrainage ne marche pas pour moi ?</summary><p>Tu gardes ta place et tu règles simplement le complément de 130 €, pour arriver aux 170 € comme tout le monde.</p></details>
     <details><summary>Comment sont attribuées les places ?</summary><p>Priorité aux membres EDB qui viennent aux cours, puis premiers arrivés, premiers servis. Ta place est confirmée à réception de ton virement.</p></details>
