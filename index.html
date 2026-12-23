@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4050">
+<meta name="pt-build" content="4070">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -7092,9 +7092,10 @@
     --long:#0a7a4d;--long-dim:#d3efe1;--short:#c62f40;--short-dim:#f8dde0;--warn:#8f5b00;--gold:#80610f;--shadow-card:0 4px 0 #c6cdce;--sans:'Instrument Sans','Geist',system-ui,sans-serif;}
   :root[data-theme="petrole"]{--bg:#0f2b2e;--bg-raised:#17393c;--panel:#143437;--panel-2:#1c4346;--border:#37646a;--border-soft:#24494d;--text:#ecf4f2;--text-dim:#b3cfcb;--text-faint:#8fb1ad;--accent:#e6f3ef;--accent-dark:#b9d4cd;--accent-light:#ffffff;--on-accent:#0f2b2e;
     --long:#7fdcb8;--long-dim:#1f5a4c;--short:#ff9f8a;--short-dim:#5f3b36;--warn:#f0c46a;--gold:#e6c877;}
-  :root[data-theme="braise"]{--bg:#1b0c06;--bg-raised:#2b160d;--panel:#23110a;--panel-2:#341a10;--border:#59311f;--border-soft:#3e2317;--text:#fff6f1;--text-dim:#e2cfc7;--text-faint:#b99c90;--accent:#f2612c;--accent-dark:#c54515;--accent-light:#ff8a5c;--on-accent:#1b0c06;}
-  html:is([data-theme="graphite"],[data-theme="bande"],[data-theme="petrole"],[data-theme="braise"]) body{background:var(--bg);}
-  html[data-theme="bande"] :is(.submit-btn,.qt-btn){color:#fff;}
+  :root[data-theme="cahier"]{--bg:#f3f5fa;--bg-raised:#ffffff;--panel:#fcfdff;--panel-2:#eef1f9;--border:#aeb9d9;--border-soft:#d6ddf0;--text:#222c63;--text-dim:#46508a;--text-faint:#626ca0;--accent:#2f47b8;--accent-dark:#22358f;--accent-light:#4a63d6;--on-accent:#ffffff;
+    --long:#1c7d42;--long-dim:#d5efdc;--short:#c9342b;--short-dim:#fbdfdc;--warn:#8a5a00;--gold:#8a6200;--shadow-card:0 2px 0 #cfd7ec;}
+  html:is([data-theme="graphite"],[data-theme="bande"],[data-theme="petrole"],[data-theme="cahier"]) body{background:var(--bg);}
+  html:is([data-theme="bande"],[data-theme="cahier"]) :is(.submit-btn,.qt-btn){color:#fff;}
   html[data-theme="petrole"] :is(.submit-btn.long,.submit-btn.short,.qt-btn){color:#0f2b2e;}
 
   /* ---- choix du style (bouton palette) ---- */
@@ -7232,20 +7233,30 @@
     html.tx-echelle .tx-strip > div{display:flex;height:100%;width:max-content;padding:0 8px;} html.tx-echelle .tx-strip > div > [data-copy]{display:none;}
     html.tx-echelle .tx-strip button{display:flex;align-items:center;gap:8px;padding:0 13px;border:0;background:none;color:var(--text);font:500 12.5px var(--mono);cursor:pointer;white-space:nowrap;} html.tx-echelle .tx-strip button b{font:600 13.5px var(--sans);} html.tx-echelle .tx-strip button span{display:none;} html.tx-echelle .tx-strip button.on{box-shadow:inset 0 -3px 0 var(--accent);}
 
-    /* ---- Scène : plein écran orange ---- */
-    html.tx-scene #view-terminal .terminal-grid{position:relative;gap:0;background:#f2612c;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) 104px;grid-template-areas:"chart" "bar";}
-    html.tx-scene #view-terminal .terminal-grid .card.widget[data-widget="chart"]:not(.chart-fs){--bg:#f2612c;--panel:#f2612c;--panel-2:#ff7a47;--bg-raised:#ff7a47;--border:#1b0c06;--border-soft:#de5422;--text:#1b0c06;--text-dim:#1b0c06;--text-faint:#4a1d0c;--accent:#1b0c06;--on-accent:#fff;--long:#ffffff;--short:#1b0c06;background:#f2612c;color:#1b0c06;padding:0;}
+    /* ---- Cahier : cahier d’écolier, écriture à la main, bougies au crayon ---- */
+    html.tx-scene{--sans:'Patrick Hand','Geist',cursive;--mono:'Patrick Hand','IBM Plex Mono',monospace;--k-r:255px 18px 225px 18px/18px 225px 18px 255px;}
+    html.tx-scene body{font-size:16px;}
+    html.tx-scene .app-shell :is(h1,h2,h3,.view-title){letter-spacing:0;}
+    html.tx-scene #view-terminal .terminal-grid{position:relative;gap:0;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) 108px;grid-template-areas:"chart" "bar";
+      background:linear-gradient(90deg,transparent 26px,#ee8c86 26px,#ee8c86 28px,transparent 28px),repeating-linear-gradient(0deg,#e1e7f6 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#e1e7f6 0 1px,transparent 1px 22px),#fcfdff;}
+    html.tx-scene #view-terminal .terminal-grid .card.widget[data-widget="chart"]:not(.chart-fs){background:none;border:0;box-shadow:none;padding:0;}
     html.tx-scene #view-terminal .widget[data-widget="chart"]:not(.chart-fs) :is(.chart-head,.chart-controls,.widget-head){display:none !important;}
     html.tx-scene #view-terminal .widget[data-widget="chart"]:not(.chart-fs) > .widget-body{padding-top:clamp(120px,19vh,180px);}
+    html.tx-scene #chart-svg > line[opacity="0.6"]{display:none;}
+    html.tx-scene #chart-svg text{font-family:'Patrick Hand',cursive;font-size:13px;}
     html.tx-scene .sc-root{display:contents;} html.tx-scene .tx-tabs{display:none;}
-    .sc-top{grid-area:chart;z-index:4;align-self:start;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding:22px 34px 0;pointer-events:none;color:#1b0c06;font-family:Archivo,var(--sans);}
-    .sc-top span{font-size:18px;font-weight:500;} .sc-top strong{display:block;font-size:clamp(64px,10.5vh,118px);line-height:1;font-weight:800;font-stretch:78%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;} .sc-top div:last-child{text-align:right;} .sc-top div:last-child strong{color:#fff;} .sc-top > div{min-width:0;} .sc-top div:last-child strong.neg{color:#1b0c06;}
-    .sc-bar{grid-area:bar;z-index:4;display:flex;align-items:center;gap:26px;padding:0 34px;background:#1b0c06;color:#fff;font-family:Archivo,var(--sans);}
-    .sc-bar button{border:0;background:none;color:#fff;font:inherit;cursor:pointer;} .sc-sym{display:flex;align-items:center;gap:10px;font-size:24px !important;font-weight:700 !important;height:56px;}
-    .sc-sym svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;} .sc-tf{display:flex;gap:4px;} .sc-tf button{height:44px;min-width:42px;padding:0 8px;font-size:16px;color:#e2cfc7;} .sc-tf button.on{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #f2612c;}
-    .sc-info{display:flex;gap:30px;margin-left:auto;} .sc-info button{white-space:nowrap;text-align:left;font-size:14px;color:#e2cfc7;padding:6px 0;line-height:1.3;} .sc-info b{display:block;font-size:20px;color:#fff;font-weight:700;}
-    .sc-bar .sc-go{height:64px;width:168px;font-size:22px;font-weight:800;} .sc-bar .sc-go.l{background:#fff;color:#1b0c06;} .sc-bar .sc-go.s{background:#f2612c;color:#1b0c06;} .sc-bar .sc-x{height:64px;padding:0 20px;border:2px solid #fff;font-weight:700;font-size:16px;} .sc-x[hidden]{display:none;}
-    html.tx-scene #view-terminal .card.widget.tx-pop{position:absolute !important;z-index:8;display:flex !important;grid-area:auto;top:20px !important;bottom:124px;width:360px !important;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:16px !important;}
+    .sc-top{grid-area:chart;z-index:4;align-self:start;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding:16px 38px 0 46px;pointer-events:none;color:#222c63;font-family:'Patrick Hand','Geist',cursive;}
+    .sc-top span{font-size:25px;line-height:1.1;color:#46508a;} .sc-top strong{display:block;font-size:clamp(64px,11vh,118px);line-height:.98;font-weight:400;white-space:nowrap;} .sc-top > div{min-width:0;} .sc-top > div:last-child{text-align:right;} .sc-top > div:last-child strong{color:#1c7d42;} .sc-top > div:last-child strong.neg{color:#c9342b;}
+    .sc-top > div:first-child strong{padding:0 .12em 0 .04em;margin-left:-.04em;background:linear-gradient(178.6deg,transparent 58%,#ffe867 58.5%,#ffe867 88%,transparent 88.5%);}
+    .sc-doo{align-self:center;flex:0 0 auto;width:clamp(96px,15vh,140px);height:clamp(80px,13vh,120px);} .sc-doo svg{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;} .sc-doo [data-d]{display:none;} .sc-doo[data-m="sun"] [data-d="sun"],.sc-doo[data-m="rain"] [data-d="rain"],.sc-doo[data-m="home"] [data-d="home"]{display:inline;}
+    .sc-bar{grid-area:bar;z-index:4;display:flex;align-items:center;gap:24px;padding:0 38px 0 46px;color:#222c63;font-family:'Patrick Hand','Geist',cursive;}
+    .sc-bar button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;} .sc-sym{display:flex;align-items:center;gap:10px;font-size:34px !important;height:56px;} .sc-sym b{font-weight:400;}
+    .sc-sym svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;} .sc-tf{display:flex;gap:2px;} .sc-tf button{height:46px;min-width:42px;padding:0 9px;font-size:22px;} .sc-tf button.on{background:linear-gradient(177deg,transparent 24%,#ffe867 25%,#ffe867 82%,transparent 83%);}
+    .sc-info{display:flex;gap:28px;margin-left:auto;} .sc-info button{white-space:nowrap;text-align:left;font-size:17px;padding:4px 0;line-height:1.15;color:#46508a;} .sc-info b{display:block;font-size:25px;font-weight:400;color:#222c63;}
+    .sc-bar .sc-go{height:66px;width:164px;font-size:33px;border:3px solid currentColor;border-radius:var(--k-r);background-color:#fcfdff;transition:transform .08s;} .sc-bar .sc-go.s{border-radius:18px 225px 18px 255px/255px 18px 225px 18px;} .sc-bar .sc-go:active,.sc-bar .sc-x:active{transform:rotate(-1.2deg) scale(.97);}
+    .sc-bar .sc-go.l{color:#14602f;background-image:repeating-linear-gradient(118deg,#8fdba6 0 5px,#c4efce 5px 7.5px);} .sc-bar .sc-go.s{color:#9d211a;background-image:repeating-linear-gradient(62deg,#ffaaa3 0 5px,#ffd9d5 5px 7.5px);} .sc-bar .sc-x{height:58px;padding:0 20px;border:2.5px solid #222c63;border-radius:var(--k-r);background:#fcfdff;font-size:23px;} .sc-x[hidden]{display:none;}
+    .sc-bar button:focus-visible{outline:3px solid #2f47b8;outline-offset:3px;}
+    html.tx-scene #view-terminal .card.widget.tx-pop{position:absolute !important;z-index:8;display:flex !important;grid-area:auto;top:20px !important;bottom:124px;width:360px !important;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:16px !important;}
     html.tx-scene #view-terminal .tx-pop[data-widget="watchlist"]{left:24px !important;} html.tx-scene #view-terminal .tx-pop:is([data-widget="ticket"],[data-widget="positions"]){left:auto !important;right:24px;}
   }
   @media (min-width:1081px) and (max-width:1320px){ html.tx-pupitre #view-terminal .terminal-grid{grid-template-columns:204px minmax(0,1fr) 292px !important;} html.tx-echelle #view-terminal .terminal-grid{grid-template-columns:minmax(0,1fr) 340px 272px !important;} html.tx-bande #view-terminal .terminal-grid{grid-template-columns:minmax(0,1fr) 220px 304px !important;} 
@@ -7254,6 +7265,18 @@
     html.tx-echelle .lad-grid{grid-template-columns:0 38px 30px minmax(34px,1fr) 0 66px 0 minmax(34px,1fr) 34px 34px;font-size:10px;} html.tx-echelle .lad-grid > span:is(:nth-child(1),:nth-child(5),:nth-child(7)){visibility:hidden;padding:0;} html.tx-echelle .lad-head{letter-spacing:0;font-size:8px;}
     .sc-info{gap:18px;} .sc-bar{gap:16px;} .sc-bar .sc-go{width:130px;} }
   @media (prefers-reduced-motion:reduce){ html.tx-bande .tx-strip > div{animation:none;} }
+  /* ============ Tableau des options (v4070) ============ */
+  .optp{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,8,12,.58);} .optp[hidden]{display:none;}
+  .optp-in{width:min(820px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:20px 24px 18px;}
+  .optp header{display:flex;align-items:center;gap:16px;margin-bottom:16px;} .optp header > div:first-child{margin-right:auto;} .optp h2{margin:0;font-size:22px;line-height:1.15;} .optp header span{font-size:14px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+  .optp-seg button{min-height:34px;padding:0 12px;} .optp-x{width:38px;height:38px;border:0;border-radius:9px;background:var(--panel-2);color:var(--text);font-size:15px;cursor:pointer;} .optp :is(button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .optp-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:2px 0 18px;border-bottom:1px solid var(--border-soft);} .optp-tiles span,.optp-tiles small{display:block;font-size:12.5px;line-height:1.35;color:var(--text-dim);} .optp-tiles b{display:block;margin:2px 0;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .optp h3{margin:18px 0 4px;font-size:14.5px;} .optp-leg{display:flex;gap:16px;font-size:12.5px;color:var(--text-dim);} .optp-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;}
+  .optp-svg{display:block;width:100%;height:auto;margin-top:6px;} .optp-svg text{font-size:11.5px;fill:var(--text-dim);} .optp-svg text.s{fill:var(--text);font-weight:600;stroke:var(--panel);stroke-width:3;paint-order:stroke;} .optp-svg .ax{stroke:var(--border);} .optp-svg .sp{stroke:var(--text);stroke-dasharray:3 3;} .optp-svg g:hover path{opacity:.72;}
+  .optp-tb{max-height:190px;overflow:auto;margin-top:14px;border-top:1px solid var(--border-soft);} .optp table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;} .optp th{position:sticky;top:0;background:var(--panel);font-weight:500;font-size:12.5px;color:var(--text-dim);} .optp :is(th,td){padding:7px 4px;text-align:right;border-bottom:1px solid var(--border-soft);} .optp :is(th,td):first-child{text-align:left;} .optp tr.m td{font-weight:700;}
+  .optp-help{margin-top:14px;font-size:13.5px;line-height:1.5;} .optp-help summary{cursor:pointer;font-weight:600;padding:4px 0;} .optp-help ul{margin:6px 0 0;padding-left:18px;color:var(--text-dim);} .optp-help li{margin-bottom:6px;} .optp-help b{color:var(--text);} .optp-src{margin:12px 0 0;font-size:12.5px;color:var(--text-dim);} .optp-wait{padding:36px 0;text-align:center;color:var(--text-dim);}
+  .ci-openopt{align-self:flex-start;margin:4px 7px 6px;min-height:34px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;}
+  @media (max-width:640px){ .optp{padding:0;align-items:flex-end;} .optp-in{max-height:92dvh;border-radius:16px 16px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));} .optp header{flex-wrap:wrap;gap:10px;} .optp-seg{order:3;width:100%;} .optp-seg button{flex:1;min-height:42px;} .optp-tiles{grid-template-columns:1fr 1fr;gap:14px;} .optp-x{width:44px;height:44px;} .optp-svg text{font-size:19px;} .optp-svg text:not(.s):nth-of-type(even){display:none;} }
 </style>
 </head>
 <body data-view="terminal">
@@ -7545,6 +7568,7 @@
                 <button type="button" class="candle-dot"        data-candle-theme="pastel"   title="Pastel"       style="--dot:conic-gradient(#8fd6b4 0 50%, #f4a3ab 50% 100%)"></button>
                 <button type="button" class="candle-dot"        data-candle-theme="neon"     title="Néon"         style="--dot:conic-gradient(#00e5ff 0 50%, #ff4081 50% 100%)"></button>
                 <button type="button" class="candle-dot"        data-candle-theme="terre"    title="Terre"        style="--dot:conic-gradient(#9ccc65 0 50%, #d0573a 50% 100%)"></button>
+                <button type="button" class="candle-dot"        data-candle-theme="crayon"   title="Crayon (dessin d'enfant)" style="--dot:repeating-linear-gradient(120deg,#38a862 0 3px,#fff 3px 5px,#e8544a 5px 8px,#fff 8px 10px)"></button>
               </div>
               <div class="draw-seg" id="chart-draw-seg" role="toolbar" aria-label="Outils de dessin">
                 <button type="button" data-draw-tool="arrow" class="active" title="Flèche — sélectionner / déplacer les dessins. Le pinceau reste actif jusqu'au clic sur la flèche (ou Échap)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L16.5 20l-2.6 1.3-3.7-7.4L5 18z"/></svg></button>
@@ -7567,10 +7591,10 @@
                   <div class="ci-pane" data-pane="ind">
                   <div class="ci-active" id="ci-active"></div>
                   <section class="ci-grp" data-grp="base"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Les bases</b><small>Tendance et activité : de quoi lire un graphique</small></span><span class="ci-lvl ci-lvl-b">Débutant</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><div class="ci-starter" id="ci-starter"><span>Tu débutes ? Volume + MME 20 et 50 suffisent pour lire la tendance.</span><button type="button" id="ci-starter-go">Activer</button></div><label class="ci-it"><i style="background:linear-gradient(90deg,#31c882 50%,#f0546a 50%)"></i><span class="ci-tx"><b>Volume</b><small>Quantité échangée à chaque bougie : confirme la force d'un mouvement</small></span><input type="checkbox" class="ci-tg" data-chart-ind="vol"></label><label class="ci-it"><i style="background:#f2b33d"></i><span class="ci-tx"><b>Moyenne mobile 20</b><small>Tendance courte : prix au-dessus = plutôt haussier</small></span><input type="checkbox" class="ci-tg" data-chart-ind="ema20"></label><label class="ci-it"><i style="background:#5aa9e6"></i><span class="ci-tx"><b>Moyenne mobile 50</b><small>Tendance de fond sur la période</small></span><input type="checkbox" class="ci-tg" data-chart-ind="ema50"></label><label class="ci-it"><i style="background:#c77dff"></i><span class="ci-tx"><b>Moyenne mobile 200</b><small>La grande tendance, très suivie par les traders</small></span><input type="checkbox" class="ci-tg" data-chart-ind="ema200"></label></div></section>
-                  <section class="ci-grp" data-grp="lvl"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Niveaux clés</b><small>Prix où le marché réagit souvent</small></span><span class="ci-lvl ci-lvl-i">Intermédiaire</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><label class="ci-it"><i style="background:#ff8a3d"></i><span class="ci-tx"><b>VWAP de la séance</b><small>Prix moyen payé depuis l'ouverture, pondéré par le volume</small></span><input type="checkbox" class="ci-tg" data-chart-ind="vwap"></label><label class="ci-it"><i style="background:#e879f9"></i><span class="ci-tx"><b>VWAP de la semaine</b><small>Même calcul, depuis lundi</small></span><input type="checkbox" class="ci-tg" data-chart-ind="vwapw"></label><div class="chart-ind-sub ci-opt" id="chart-vwap-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages du VWAP</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><label><input type="checkbox" data-chart-ind="vwapGap">Masquer la jonction entre deux séances</label><label><input type="checkbox" data-chart-ind="vwapBands">Bandes d'écart-type (±1σ, ±2σ)</label></div></div><label class="ci-it"><i style="background:#c9b37e"></i><span class="ci-tx"><b>Hier : plus haut / plus bas</b><small>+ ouverture du jour : niveaux souvent testés</small></span><input type="checkbox" class="ci-tg" data-chart-ind="pdl"></label><label class="ci-it"><i style="background:#8fa3b8"></i><span class="ci-tx"><b>Bandes de Bollinger</b><small>Enveloppe de volatilité autour d'une moyenne (20, 2)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="bb"></label><label class="ci-it"><i style="background:linear-gradient(90deg,#31c882 50%,#f0546a 50%)"></i><span class="ci-tx"><b>Supertrend</b><small>Vert = tendance haussière, rouge = baissière (10, 3)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="st"></label></div></section>
+                  <section class="ci-grp" data-grp="lvl"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Niveaux clés</b><small>Prix où le marché réagit souvent</small></span><span class="ci-lvl ci-lvl-i">Intermédiaire</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><label class="ci-it"><i style="background:#ff8a3d"></i><span class="ci-tx"><b>VWAP de la séance</b><small>Prix moyen payé depuis l'ouverture, pondéré par le volume</small></span><input type="checkbox" class="ci-tg" data-chart-ind="vwap"></label><label class="ci-it"><i style="background:#e879f9"></i><span class="ci-tx"><b>VWAP de la semaine</b><small>Même calcul, depuis lundi</small></span><input type="checkbox" class="ci-tg" data-chart-ind="vwapw"></label><div class="chart-ind-sub ci-opt" id="chart-vwap-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages du VWAP</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><label><input type="checkbox" data-chart-ind="vwapGap">Masquer la jonction entre deux séances</label><label><input type="checkbox" data-chart-ind="vwapBands">Bandes d'écart-type (±1σ, ±2σ)</label></div></div><label class="ci-it"><i style="background:#c9b37e"></i><span class="ci-tx"><b>Hier : plus haut / plus bas</b><small>+ ouverture du jour : niveaux souvent testés</small></span><input type="checkbox" class="ci-tg" data-chart-ind="pdl"></label><label class="ci-it"><i style="background:linear-gradient(0deg,#e4566a 50%,#2fae72 50%)"></i><span class="ci-tx"><b>Niveaux d'options <span class="chart-ind-plus">EDB+</span></b><small>BTC et ETH : murs de calls et de puts, max pain, gamma</small></span><input type="checkbox" class="ci-tg" data-chart-ind="optl"></label><div class="chart-ind-lock" id="chart-optl-lock" hidden>Réservé aux membres EDB+. <button type="button" class="ci-lock-go">Découvrir EDB+</button></div><div class="chart-ind-sub ci-opt" id="chart-optl-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages des options</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><div class="ci-row"><span>Échéances</span><div class="tpo-seg ci-seg" data-ci-key="optExp"><button type="button" data-v="next">Prochaine</button><button type="button" data-v="week">7 jours</button><button type="button" data-v="all">Toutes</button></div></div><label><input type="checkbox" data-chart-ind="optWalls">Murs de calls et de puts</label><label><input type="checkbox" data-chart-ind="optPain">Max pain</label><label><input type="checkbox" data-chart-ind="optGam">Gamma zéro (estimé)</label></div><button type="button" class="ci-openopt" id="chart-optl-open">Voir le tableau des options</button></div><label class="ci-it"><i style="background:#8fa3b8"></i><span class="ci-tx"><b>Bandes de Bollinger</b><small>Enveloppe de volatilité autour d'une moyenne (20, 2)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="bb"></label><label class="ci-it"><i style="background:linear-gradient(90deg,#31c882 50%,#f0546a 50%)"></i><span class="ci-tx"><b>Supertrend</b><small>Vert = tendance haussière, rouge = baissière (10, 3)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="st"></label></div></section>
                   <section class="ci-grp" data-grp="vp"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Volume par prix</b><small>Où se sont faits les échanges</small></span><span class="ci-lvl ci-lvl-i">Intermédiaire</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><label class="ci-it"><i style="background:#8fa3b8"></i><span class="ci-tx"><b>Profil de volume (écran)</b><small>Volume échangé à chaque prix, sur la zone affichée</small></span><input type="checkbox" class="ci-tg" data-chart-ind="vp"></label><label class="ci-it"><i style="background:#8fa3b8"></i><span class="ci-tx"><b>Profil de volume par jour</b><small>Un profil par séance, avec son POC</small></span><input type="checkbox" class="ci-tg" data-chart-ind="vpd"></label><div class="chart-ind-sub ci-opt" id="chart-vp-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages des profils</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><label title="Ajoute aux bougies le volume des exchanges choisis, bougie par bougie"><input type="checkbox" data-chart-ind="vpAgg">Agréger le volume d'autres exchanges</label><div class="ci-row"><span>Exchanges</span><div class="tpo-seg agg-ex" title="Exchanges ajoutés à la source du graphique (choix commun au footprint, au carnet et aux profils)"><button type="button" data-agg-ex="binf" title="Ignoré si c'est déjà la source du graphique">Binance perps</button><button type="button" data-agg-ex="bins" title="Ignoré si c'est déjà la source du graphique">Binance spot</button><button type="button" data-agg-ex="okx">OKX</button><button type="button" data-agg-ex="coinbase">Coinbase</button><button type="button" data-agg-ex="bitget">Bitget</button><button type="button" data-agg-ex="hyperliquid">Hyperliquid</button></div></div><div class="ci-h">Lignes</div><div class="chart-fp-tick"><span>Ticks par ligne <em id="chart-vp-tick-eq" class="ci-eq"></em></span><button type="button" class="tk-step" data-vp-step="-1" title="Lignes plus fines" aria-label="Moins de ticks par ligne">−</button><input type="number" id="chart-vp-tick" min="1" step="1" inputmode="numeric" placeholder="Auto" aria-label="Nombre de ticks par ligne du profil de volume"><button type="button" class="tk-step" data-vp-step="1" title="Lignes plus grosses" aria-label="Plus de ticks par ligne">+</button><button type="button" id="chart-vp-tick-auto" title="Revenir au réglage automatique">Auto</button></div><div class="ci-h">Apparence</div><label><input type="checkbox" data-chart-ind="vpFill">Histogramme plein (sinon contour seul)</label><label><input type="checkbox" data-chart-ind="vpBox">Encadré (box) autour de chaque profil</label><div class="ci-row"><span>Disposition</span><div class="tpo-seg ci-seg" data-ci-key="vpSide"><button type="button" data-v="left">Gauche</button><button type="button" data-v="right">Droite</button></div></div><div class="ci-row"><span>Couleur des barres</span><div class="tpo-seg ci-seg" data-ci-key="vpStyle"><button type="button" data-v="split">Achat / vente</button><button type="button" data-v="solid">Couleur unie</button></div></div><label><input type="checkbox" data-chart-ind="vpGrade">Dégradé : barres plus vives là où il y a plus de volume</label><label><input type="checkbox" data-chart-ind="vpVa">Lignes VAH / VAL (value area 70 %)</label><div class="ci-row"><span>Trait du POC</span><div class="tpo-seg ci-seg" data-ci-key="vpPocStyle"><button type="button" data-v="dash">Pointillés</button><button type="button" data-v="dot">Points</button><button type="button" data-v="solid">Plein</button></div></div><div class="ci-colors"><label data-vp-show="split"><input type="color" data-ci-color="vpBuyCol">Achats</label><label data-vp-show="split"><input type="color" data-ci-color="vpSellCol">Ventes</label><label data-vp-show="solid"><input type="color" data-ci-color="vpCol">Profil</label><label><input type="color" data-ci-color="vpPocCol">POC</label><label><input type="color" data-ci-color="vpVaCol">VAH / VAL</label><button type="button" id="chart-vp-col-reset" title="Couleurs par défaut">Défaut</button></div></div></div></div></section>
-                  <section class="ci-grp" data-grp="of"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Order flow</b><small>Acheteurs contre vendeurs, prix par prix</small></span><span class="ci-lvl ci-lvl-a">Avancé</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><label class="ci-it"><i style="background:linear-gradient(90deg,#f0546a 50%,#31c882 50%)"></i><span class="ci-tx"><b>Footprint <span class="chart-ind-plus">EDB+</span></b><small>Achats et ventes agressifs à chaque prix, dans chaque bougie</small></span><input type="checkbox" class="ci-tg" data-chart-ind="fp"></label><div class="chart-ind-lock" id="chart-fp-lock" hidden>Réservé aux membres EDB+. <button type="button" id="chart-fp-lock-go">Découvrir EDB+</button></div><div class="chart-ind-sub ci-opt" id="chart-fp-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages du footprint</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><div class="chart-fp-tick"><span>Taille de ligne (prix)</span><button type="button" class="tk-step" data-tick-step="fp:-1" title="Plus fin" aria-label="Taille de ligne plus fine">−</button><input type="number" id="chart-fp-tick" min="0" step="any" inputmode="decimal" placeholder="Auto" aria-label="Taille de ligne du footprint (en prix)"><button type="button" class="tk-step" data-tick-step="fp:1" title="Plus gros" aria-label="Taille de ligne plus grosse">+</button><button type="button" id="chart-fp-tick-auto" title="Revenir au réglage automatique">Auto</button></div><div class="ci-h">Affichage</div><div class="ci-row"><span>Forme</span><div class="tpo-seg ci-seg" data-ci-key="fpDisplay"><button type="button" data-v="cluster" title="Une case par niveau de prix">Cases</button><button type="button" data-v="profile" title="Une barre par niveau de prix, plus longue là où il y a plus de quantité">Profil</button></div></div><div class="ci-row"><span>Couleurs selon</span><div class="tpo-seg ci-seg" data-ci-key="fpMode"><button type="button" data-v="standard" title="Ventes en rouge, achats en vert">Achats / ventes</button><button type="button" data-v="delta" title="Vert si plus d'achats, rouge si plus de ventes">Delta</button><button type="button" data-v="volume" title="Une seule couleur, plus vive là où il y a plus de volume">Volume</button></div></div><div class="ci-row"><span>Chiffres</span><div class="tpo-seg ci-seg" data-ci-key="fpText"><button type="button" data-v="auto" title="Selon les couleurs choisies">Auto</button><button type="button" data-v="delta">Delta</button><button type="button" data-v="volume">Volume</button><button type="button" data-v="split">Ventes | achats</button></div></div><label><input type="checkbox" data-chart-ind="fpHideText">Masquer les chiffres</label><div class="ci-row"><span>Arrondir les valeurs</span><div class="tpo-seg ci-seg" data-ci-key="fpDigits"><button type="button" data-v="auto" title="0.02, 3.65, 12.9, 1.2k">Auto</button><button type="button" data-v="int" title="Entiers : 0, 4, 13, 1234">Entiers</button><button type="button" data-v="2" title="Toujours 2 décimales : 0.02, 3.65, 12.90">2 décimales</button></div></div><label><input type="checkbox" data-chart-ind="fpGrad">Dégradé : plus vif là où il y a plus de quantité</label><div class="ci-h">Signaux</div><label><input type="checkbox" data-chart-ind="fpImb">Déséquilibres (+ zones empilées)</label><div class="ci-row"><span>Ratio d'un déséquilibre</span><div class="tpo-seg ci-seg" data-ci-key="fpImbR" title="Un côté doit être au moins ce multiple de l'autre (en diagonale)"><button type="button" data-v="2">×2</button><button type="button" data-v="3">×3</button><button type="button" data-v="5">×5</button><button type="button" data-v="10">×10</button></div></div><div class="ci-row"><span>Empilés pour une zone</span><div class="tpo-seg ci-seg" data-ci-key="fpStack" title="Nombre de déséquilibres consécutifs pour tracer une zone de support / résistance"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div><label><input type="checkbox" data-chart-ind="fpSig">Absorption (A) et épuisement (É)</label><label><input type="checkbox" data-chart-ind="fpSum">Récap delta / volume de chaque bougie</label><label title="Cryptos : ajoute en direct les transactions d'OKX, Coinbase, Bitget et Hyperliquid à celles de la source du graphique"><input type="checkbox" data-chart-ind="fpAgg">Agréger d'autres exchanges</label><div class="ci-row"><span>Exchanges</span><div class="tpo-seg agg-ex" title="Exchanges ajoutés à la source du graphique (choix commun au footprint, au carnet et aux profils)"><button type="button" data-agg-ex="binf" title="Ignoré si c'est déjà la source du graphique">Binance perps</button><button type="button" data-agg-ex="bins" title="Ignoré si c'est déjà la source du graphique">Binance spot</button><button type="button" data-agg-ex="okx">OKX</button><button type="button" data-agg-ex="coinbase">Coinbase</button><button type="button" data-agg-ex="bitget">Bitget</button><button type="button" data-agg-ex="hyperliquid">Hyperliquid</button></div></div><div class="chart-ind-tip">Binance : historique rechargé à l'ouverture (précis sur ~2 h, approximé au-delà), puis en direct. Hyperliquid : en direct depuis l'ouverture du graphique.</div></div></div><label class="ci-it"><i style="background:linear-gradient(90deg,#14378c,#00a5c8,#f5cd2d)"></i><span class="ci-tx"><b>Heatmap de liquidité <span class="chart-ind-plus">EDB+</span></b><small>Ordres en attente dans le carnet, prix par prix et dans le temps (enregistrés depuis l'ouverture du graphique)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="lhm"></label><div class="chart-ind-lock" id="chart-lhm-lock" hidden>Réservé aux membres EDB+. <button type="button" class="ci-lock-go">Découvrir EDB+</button></div><div class="chart-ind-sub ci-opt" id="chart-lhm-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages de la heatmap</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><label title="Ajoute au carnet de la source ceux des exchanges choisis (prix recalés). Vaut aussi pour le widget Carnet d'ordres (DOM)."><input type="checkbox" data-chart-ind="bookAgg">Agréger le carnet (heatmap + DOM)</label><div class="ci-row"><span>Exchanges</span><div class="tpo-seg agg-ex" title="Exchanges ajoutés à la source du graphique (choix commun au footprint, au carnet et aux profils)"><button type="button" data-agg-ex="binf" title="Ignoré si c'est déjà la source du graphique">Binance perps</button><button type="button" data-agg-ex="bins" title="Ignoré si c'est déjà la source du graphique">Binance spot</button><button type="button" data-agg-ex="okx">OKX</button><button type="button" data-agg-ex="coinbase">Coinbase</button><button type="button" data-agg-ex="bitget">Bitget</button><button type="button" data-agg-ex="hyperliquid">Hyperliquid</button></div></div><div class="ci-row"><span>Rendu</span><div class="tpo-seg ci-seg" data-ci-key="lhmStyle"><button type="button" data-v="heat" title="Dégradé de couleurs, sans chiffres">Heatmap</button><button type="button" data-v="grid" title="Une case par bougie et par prix, avec la quantité écrite dedans">Cases + valeurs</button></div></div><div class="ci-row"><span>Résolution</span><div class="tpo-seg ci-seg" data-ci-key="lhmRes"><button type="button" data-v="sd" title="Lignes plus grosses (auto ~0,01 % du prix)">SD</button><button type="button" data-v="hd" title="Lignes plus fines (auto ~0,004 % du prix)">HD</button></div></div><div class="ci-row"><span>Portée du carnet</span><div class="tpo-seg ci-seg" data-ci-key="lhmSpan" title="Jusqu'où, de part et d'autre du prix, les ordres sont enregistrés. Changer la portée redémarre la heatmap."><button type="button" data-v="1">±1 %</button><button type="button" data-v="2">±2 %</button><button type="button" data-v="5">±5 %</button><button type="button" data-v="10">±10 %</button></div></div><div class="chart-fp-tick"><span>Taille de ligne (prix) <em id="chart-lhm-tick-eq" class="ci-eq"></em></span><button type="button" class="tk-step" data-lhm-step="-1" title="Lignes plus fines" aria-label="Lignes plus fines">−</button><input type="number" id="chart-lhm-tick" min="0" step="any" inputmode="decimal" placeholder="Auto" aria-label="Taille de ligne de la heatmap (en prix)"><button type="button" class="tk-step" data-lhm-step="1" title="Lignes plus grosses" aria-label="Lignes plus grosses">+</button><button type="button" id="chart-lhm-tick-auto" title="Revenir au réglage automatique">Auto</button></div><div class="ci-row"><span>Valeur de chaque bougie</span><div class="tpo-seg ci-seg" data-ci-key="lhmCalc"><button type="button" data-v="close" title="Carnet tel qu'il était à la clôture de la bougie">À la clôture</button><button type="button" data-v="avg" title="Moyenne des relevés pendant la bougie">Moyenne</button></div></div><div class="ci-h">Couleurs</div><div class="ci-row"><span>Palette</span><div class="tpo-seg ci-seg ci-themes" data-ci-key="lhmTheme"><button type="button" data-v="classic"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#14378c,#00a5c8,#f5cd2d,#fffaeb)"></i>Classique</button><button type="button" data-v="fire"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#6e0a0a,#dc3214,#ffa01e,#fff5c8)"></i>Feu</button><button type="button" data-v="ice"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#0f2878,#2878e6,#78dcff,#f5fcff)"></i>Glace</button><button type="button" data-v="green"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#0a5028,#1eaa50,#96eb5a,#f0ffdc)"></i>Vert</button><button type="button" data-v="purple"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#461482,#aa32c8,#ff6ebe,#ffe6f5)"></i>Violet</button><button type="button" data-v="mono"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#464646,#8c8c8c,#d2d2d2,#ffffff)"></i>Gris</button></div></div><div class="ci-sl ci-dual-row"><span>Plage d'intensité</span><div class="ci-dual"><i class="ci-dual-fill"></i><input type="range" data-ci-range="lhmLo" min="0" max="1" step="0.01" aria-label="Début de la plage"><input type="range" data-ci-range="lhmHi" min="0" max="1" step="0.01" aria-label="Fin de la plage"></div><em data-ci-range-v="lhmLo"></em></div><div class="ci-sl"><span>Opacité</span><input type="range" data-ci-range="lhmOpacity" min="0.05" max="1" step="0.05" data-fmt="2"><em data-ci-range-v="lhmOpacity"></em></div><div class="ci-sl"><span>Gamma</span><input type="range" data-ci-range="lhmGamma" min="0.1" max="10" step="0.1" data-fmt="2"><em data-ci-range-v="lhmGamma"></em></div><div class="ci-num"><span>Minimum</span><div><button type="button" class="tk-step" data-ci-num-step="lhmMin:-1" aria-label="Moins">−</button><input type="number" data-ci-num="lhmMin" min="0" step="any" inputmode="decimal" placeholder="Auto"><button type="button" class="tk-step" data-ci-num-step="lhmMin:1" aria-label="Plus">+</button></div></div><div class="ci-num"><span>Maximum</span><div><button type="button" class="tk-step" data-ci-num-step="lhmMax:-1" aria-label="Moins">−</button><input type="number" data-ci-num="lhmMax" min="0" step="any" inputmode="decimal" placeholder="Auto"><button type="button" class="tk-step" data-ci-num-step="lhmMax:1" aria-label="Plus">+</button></div></div><div class="ci-h">Profil du carnet</div><label><input type="checkbox" data-chart-ind="lhmProfile">Afficher le profil (carnet actuel, contre l'axe des prix)</label><label><input type="checkbox" data-chart-ind="lhmProfOutline">Contour du profil</label><div class="ci-sl"><span>Largeur</span><input type="range" data-ci-range="lhmProfW" min="0.05" max="0.5" step="0.01" data-fmt="2"><em data-ci-range-v="lhmProfW"></em></div><div class="ci-sl"><span>Échelle</span><input type="range" data-ci-range="lhmProfScale" min="0.25" max="4" step="0.05" data-fmt="x"><em data-ci-range-v="lhmProfScale"></em></div><div class="ci-h">Chiffres</div><label><input type="checkbox" data-chart-ind="lhmCursor">Infobulle 3 × 3 au curseur (3 bougies × 3 lignes de prix)</label><label><input type="checkbox" data-chart-ind="lhmVals">Heatmap : écrire les plus grosses quantités</label><div class="chart-ind-tip">Couleur sombre = peu d'ordres, couleur claire = gros murs. Plage d'intensité / gamma : quelles quantités ressortent ; Minimum : en dessous, rien n'est dessiné ; Maximum : à partir de là, couleur la plus claire (vide = auto). Quantités dans l'unité de l'actif (ex. BTC). Binance : le carnet s'étoffe au fil des premières minutes. Les carnets passés ne sont publiés nulle part : la heatmap repart à zéro au rechargement de la page.</div></div></div></div></section>
-                  <section class="ci-grp" data-grp="osc"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Sous le graphique</b><small>Oscillateurs dans un panneau à part</small></span><span class="ci-lvl ci-lvl-i">Intermédiaire</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><label class="ci-it"><i style="background:#b388ff"></i><span class="ci-tx"><b>RSI 14</b><small>Force du mouvement de 0 à 100 : &gt; 70 suracheté, &lt; 30 survendu</small></span><input type="checkbox" class="ci-tg" data-chart-ind="rsi"></label><label class="ci-it"><i style="background:linear-gradient(90deg,#5aa9e6 50%,#f2b33d 50%)"></i><span class="ci-tx"><b>MACD</b><small>Croisements de moyennes : la dynamique change (12, 26, 9)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="macd"></label><label class="ci-it"><i style="background:linear-gradient(90deg,#5aa9e6 50%,#f2b33d 50%)"></i><span class="ci-tx"><b>Stochastique</b><small>Où est le prix dans sa fourchette récente (14, 3, 3)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="stoch"></label><label class="ci-it"><i style="background:#4fd1c5"></i><span class="ci-tx"><b>ATR 14</b><small>Taille moyenne d'une bougie : utile pour placer son stop</small></span><input type="checkbox" class="ci-tg" data-chart-ind="atr"></label><label class="ci-it"><i style="background:#f78fb3"></i><span class="ci-tx"><b>OBV</b><small>Volume cumulé, ajouté si la bougie monte, retiré si elle baisse</small></span><input type="checkbox" class="ci-tg" data-chart-ind="obv"></label><label class="ci-it"><i style="background:#5aa9e6"></i><span class="ci-tx"><b>CVD</b><small>Acheteurs agressifs − vendeurs agressifs, cumulé</small></span><input type="checkbox" class="ci-tg" data-chart-ind="cvd"></label></div></section>
+                  <section class="ci-grp" data-grp="of"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Order flow</b><small>Acheteurs contre vendeurs, prix par prix</small></span><span class="ci-lvl ci-lvl-a">Avancé</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><label class="ci-it"><i style="background:radial-gradient(circle,#31c882 45%,transparent 48%)"></i><span class="ci-tx"><b>Gros trades <span class="chart-ind-plus">EDB+</span></b><small>Une bulle par gros ordre exécuté, sur 6 exchanges</small></span><input type="checkbox" class="ci-tg" data-chart-ind="bub"></label><div class="chart-ind-lock" id="chart-bub-lock" hidden>Réservé aux membres EDB+. <button type="button" class="ci-lock-go">Découvrir EDB+</button></div><div class="chart-ind-sub ci-opt" id="chart-bub-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages des gros trades</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><div class="ci-row"><span>Taille minimum</span><div class="tpo-seg ci-seg" data-ci-key="bubMin"><button type="button" data-v="auto">Auto</button><button type="button" data-v="100k">100k$</button><button type="button" data-v="250k">250k$</button><button type="button" data-v="500k">500k$</button><button type="button" data-v="1m">1M$</button><button type="button" data-v="2m">2M$</button></div></div></div></div><label class="ci-it"><i style="background:linear-gradient(90deg,#f0546a 50%,#31c882 50%)"></i><span class="ci-tx"><b>Footprint <span class="chart-ind-plus">EDB+</span></b><small>Achats et ventes agressifs à chaque prix, dans chaque bougie</small></span><input type="checkbox" class="ci-tg" data-chart-ind="fp"></label><div class="chart-ind-lock" id="chart-fp-lock" hidden>Réservé aux membres EDB+. <button type="button" id="chart-fp-lock-go">Découvrir EDB+</button></div><div class="chart-ind-sub ci-opt" id="chart-fp-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages du footprint</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><div class="chart-fp-tick"><span>Taille de ligne (prix)</span><button type="button" class="tk-step" data-tick-step="fp:-1" title="Plus fin" aria-label="Taille de ligne plus fine">−</button><input type="number" id="chart-fp-tick" min="0" step="any" inputmode="decimal" placeholder="Auto" aria-label="Taille de ligne du footprint (en prix)"><button type="button" class="tk-step" data-tick-step="fp:1" title="Plus gros" aria-label="Taille de ligne plus grosse">+</button><button type="button" id="chart-fp-tick-auto" title="Revenir au réglage automatique">Auto</button></div><div class="ci-h">Affichage</div><div class="ci-row"><span>Forme</span><div class="tpo-seg ci-seg" data-ci-key="fpDisplay"><button type="button" data-v="cluster" title="Une case par niveau de prix">Cases</button><button type="button" data-v="profile" title="Une barre par niveau de prix, plus longue là où il y a plus de quantité">Profil</button></div></div><div class="ci-row"><span>Couleurs selon</span><div class="tpo-seg ci-seg" data-ci-key="fpMode"><button type="button" data-v="standard" title="Ventes en rouge, achats en vert">Achats / ventes</button><button type="button" data-v="delta" title="Vert si plus d'achats, rouge si plus de ventes">Delta</button><button type="button" data-v="volume" title="Une seule couleur, plus vive là où il y a plus de volume">Volume</button></div></div><div class="ci-row"><span>Chiffres</span><div class="tpo-seg ci-seg" data-ci-key="fpText"><button type="button" data-v="auto" title="Selon les couleurs choisies">Auto</button><button type="button" data-v="delta">Delta</button><button type="button" data-v="volume">Volume</button><button type="button" data-v="split">Ventes | achats</button></div></div><label><input type="checkbox" data-chart-ind="fpHideText">Masquer les chiffres</label><div class="ci-row"><span>Arrondir les valeurs</span><div class="tpo-seg ci-seg" data-ci-key="fpDigits"><button type="button" data-v="auto" title="0.02, 3.65, 12.9, 1.2k">Auto</button><button type="button" data-v="int" title="Entiers : 0, 4, 13, 1234">Entiers</button><button type="button" data-v="2" title="Toujours 2 décimales : 0.02, 3.65, 12.90">2 décimales</button></div></div><label><input type="checkbox" data-chart-ind="fpGrad">Dégradé : plus vif là où il y a plus de quantité</label><div class="ci-h">Signaux</div><label><input type="checkbox" data-chart-ind="fpImb">Déséquilibres (+ zones empilées)</label><div class="ci-row"><span>Ratio d'un déséquilibre</span><div class="tpo-seg ci-seg" data-ci-key="fpImbR" title="Un côté doit être au moins ce multiple de l'autre (en diagonale)"><button type="button" data-v="2">×2</button><button type="button" data-v="3">×3</button><button type="button" data-v="5">×5</button><button type="button" data-v="10">×10</button></div></div><div class="ci-row"><span>Empilés pour une zone</span><div class="tpo-seg ci-seg" data-ci-key="fpStack" title="Nombre de déséquilibres consécutifs pour tracer une zone de support / résistance"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div><label><input type="checkbox" data-chart-ind="fpSig">Absorption (A) et épuisement (É)</label><label><input type="checkbox" data-chart-ind="fpSum">Récap delta / volume de chaque bougie</label><label title="Cryptos : ajoute en direct les transactions d'OKX, Coinbase, Bitget et Hyperliquid à celles de la source du graphique"><input type="checkbox" data-chart-ind="fpAgg">Agréger d'autres exchanges</label><div class="ci-row"><span>Exchanges</span><div class="tpo-seg agg-ex" title="Exchanges ajoutés à la source du graphique (choix commun au footprint, au carnet et aux profils)"><button type="button" data-agg-ex="binf" title="Ignoré si c'est déjà la source du graphique">Binance perps</button><button type="button" data-agg-ex="bins" title="Ignoré si c'est déjà la source du graphique">Binance spot</button><button type="button" data-agg-ex="okx">OKX</button><button type="button" data-agg-ex="coinbase">Coinbase</button><button type="button" data-agg-ex="bitget">Bitget</button><button type="button" data-agg-ex="hyperliquid">Hyperliquid</button></div></div><div class="chart-ind-tip">Binance : historique rechargé à l'ouverture (précis sur ~2 h, approximé au-delà), puis en direct. Hyperliquid : en direct depuis l'ouverture du graphique.</div></div></div><label class="ci-it"><i style="background:linear-gradient(90deg,#14378c,#00a5c8,#f5cd2d)"></i><span class="ci-tx"><b>Heatmap de liquidité <span class="chart-ind-plus">EDB+</span></b><small>Ordres en attente dans le carnet, prix par prix et dans le temps (enregistrés depuis l'ouverture du graphique)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="lhm"></label><div class="chart-ind-lock" id="chart-lhm-lock" hidden>Réservé aux membres EDB+. <button type="button" class="ci-lock-go">Découvrir EDB+</button></div><div class="chart-ind-sub ci-opt" id="chart-lhm-opts"><button type="button" class="ci-opt-h" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages de la heatmap</span><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-opt-b"><label title="Ajoute au carnet de la source ceux des exchanges choisis (prix recalés). Vaut aussi pour le widget Carnet d'ordres (DOM)."><input type="checkbox" data-chart-ind="bookAgg">Agréger le carnet (heatmap + DOM)</label><div class="ci-row"><span>Exchanges</span><div class="tpo-seg agg-ex" title="Exchanges ajoutés à la source du graphique (choix commun au footprint, au carnet et aux profils)"><button type="button" data-agg-ex="binf" title="Ignoré si c'est déjà la source du graphique">Binance perps</button><button type="button" data-agg-ex="bins" title="Ignoré si c'est déjà la source du graphique">Binance spot</button><button type="button" data-agg-ex="okx">OKX</button><button type="button" data-agg-ex="coinbase">Coinbase</button><button type="button" data-agg-ex="bitget">Bitget</button><button type="button" data-agg-ex="hyperliquid">Hyperliquid</button></div></div><div class="ci-row"><span>Rendu</span><div class="tpo-seg ci-seg" data-ci-key="lhmStyle"><button type="button" data-v="heat" title="Dégradé de couleurs, sans chiffres">Heatmap</button><button type="button" data-v="grid" title="Une case par bougie et par prix, avec la quantité écrite dedans">Cases + valeurs</button></div></div><div class="ci-row"><span>Résolution</span><div class="tpo-seg ci-seg" data-ci-key="lhmRes"><button type="button" data-v="sd" title="Lignes plus grosses (auto ~0,01 % du prix)">SD</button><button type="button" data-v="hd" title="Lignes plus fines (auto ~0,004 % du prix)">HD</button></div></div><div class="ci-row"><span>Portée du carnet</span><div class="tpo-seg ci-seg" data-ci-key="lhmSpan" title="Jusqu'où, de part et d'autre du prix, les ordres sont enregistrés. Changer la portée redémarre la heatmap."><button type="button" data-v="1">±1 %</button><button type="button" data-v="2">±2 %</button><button type="button" data-v="5">±5 %</button><button type="button" data-v="10">±10 %</button></div></div><div class="chart-fp-tick"><span>Taille de ligne (prix) <em id="chart-lhm-tick-eq" class="ci-eq"></em></span><button type="button" class="tk-step" data-lhm-step="-1" title="Lignes plus fines" aria-label="Lignes plus fines">−</button><input type="number" id="chart-lhm-tick" min="0" step="any" inputmode="decimal" placeholder="Auto" aria-label="Taille de ligne de la heatmap (en prix)"><button type="button" class="tk-step" data-lhm-step="1" title="Lignes plus grosses" aria-label="Lignes plus grosses">+</button><button type="button" id="chart-lhm-tick-auto" title="Revenir au réglage automatique">Auto</button></div><div class="ci-row"><span>Valeur de chaque bougie</span><div class="tpo-seg ci-seg" data-ci-key="lhmCalc"><button type="button" data-v="close" title="Carnet tel qu'il était à la clôture de la bougie">À la clôture</button><button type="button" data-v="avg" title="Moyenne des relevés pendant la bougie">Moyenne</button></div></div><div class="ci-h">Couleurs</div><div class="ci-row"><span>Palette</span><div class="tpo-seg ci-seg ci-themes" data-ci-key="lhmTheme"><button type="button" data-v="classic"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#14378c,#00a5c8,#f5cd2d,#fffaeb)"></i>Classique</button><button type="button" data-v="fire"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#6e0a0a,#dc3214,#ffa01e,#fff5c8)"></i>Feu</button><button type="button" data-v="ice"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#0f2878,#2878e6,#78dcff,#f5fcff)"></i>Glace</button><button type="button" data-v="green"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#0a5028,#1eaa50,#96eb5a,#f0ffdc)"></i>Vert</button><button type="button" data-v="purple"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#461482,#aa32c8,#ff6ebe,#ffe6f5)"></i>Violet</button><button type="button" data-v="mono"><i class="ci-sw-grad" style="background:linear-gradient(90deg,#464646,#8c8c8c,#d2d2d2,#ffffff)"></i>Gris</button></div></div><div class="ci-sl ci-dual-row"><span>Plage d'intensité</span><div class="ci-dual"><i class="ci-dual-fill"></i><input type="range" data-ci-range="lhmLo" min="0" max="1" step="0.01" aria-label="Début de la plage"><input type="range" data-ci-range="lhmHi" min="0" max="1" step="0.01" aria-label="Fin de la plage"></div><em data-ci-range-v="lhmLo"></em></div><div class="ci-sl"><span>Opacité</span><input type="range" data-ci-range="lhmOpacity" min="0.05" max="1" step="0.05" data-fmt="2"><em data-ci-range-v="lhmOpacity"></em></div><div class="ci-sl"><span>Gamma</span><input type="range" data-ci-range="lhmGamma" min="0.1" max="10" step="0.1" data-fmt="2"><em data-ci-range-v="lhmGamma"></em></div><div class="ci-num"><span>Minimum</span><div><button type="button" class="tk-step" data-ci-num-step="lhmMin:-1" aria-label="Moins">−</button><input type="number" data-ci-num="lhmMin" min="0" step="any" inputmode="decimal" placeholder="Auto"><button type="button" class="tk-step" data-ci-num-step="lhmMin:1" aria-label="Plus">+</button></div></div><div class="ci-num"><span>Maximum</span><div><button type="button" class="tk-step" data-ci-num-step="lhmMax:-1" aria-label="Moins">−</button><input type="number" data-ci-num="lhmMax" min="0" step="any" inputmode="decimal" placeholder="Auto"><button type="button" class="tk-step" data-ci-num-step="lhmMax:1" aria-label="Plus">+</button></div></div><div class="ci-h">Profil du carnet</div><label><input type="checkbox" data-chart-ind="lhmProfile">Afficher le profil (carnet actuel, contre l'axe des prix)</label><label><input type="checkbox" data-chart-ind="lhmProfOutline">Contour du profil</label><div class="ci-sl"><span>Largeur</span><input type="range" data-ci-range="lhmProfW" min="0.05" max="0.5" step="0.01" data-fmt="2"><em data-ci-range-v="lhmProfW"></em></div><div class="ci-sl"><span>Échelle</span><input type="range" data-ci-range="lhmProfScale" min="0.25" max="4" step="0.05" data-fmt="x"><em data-ci-range-v="lhmProfScale"></em></div><div class="ci-h">Chiffres</div><label><input type="checkbox" data-chart-ind="lhmCursor">Infobulle 3 × 3 au curseur (3 bougies × 3 lignes de prix)</label><label><input type="checkbox" data-chart-ind="lhmVals">Heatmap : écrire les plus grosses quantités</label><div class="chart-ind-tip">Couleur sombre = peu d'ordres, couleur claire = gros murs. Plage d'intensité / gamma : quelles quantités ressortent ; Minimum : en dessous, rien n'est dessiné ; Maximum : à partir de là, couleur la plus claire (vide = auto). Quantités dans l'unité de l'actif (ex. BTC). Binance : le carnet s'étoffe au fil des premières minutes. Les carnets passés ne sont publiés nulle part : la heatmap repart à zéro au rechargement de la page.</div></div></div></div></section>
+                  <section class="ci-grp" data-grp="osc"><button type="button" class="ci-grp-h" aria-expanded="false"><span class="ci-grp-t"><b>Sous le graphique</b><small>Oscillateurs dans un panneau à part</small></span><span class="ci-lvl ci-lvl-i">Intermédiaire</span><em class="ci-grp-n" hidden></em><span class="ci-chev" aria-hidden="true">›</span></button><div class="ci-grp-b"><label class="ci-it"><i style="background:#b388ff"></i><span class="ci-tx"><b>RSI 14</b><small>Force du mouvement de 0 à 100 : &gt; 70 suracheté, &lt; 30 survendu</small></span><input type="checkbox" class="ci-tg" data-chart-ind="rsi"></label><label class="ci-it"><i style="background:linear-gradient(90deg,#5aa9e6 50%,#f2b33d 50%)"></i><span class="ci-tx"><b>MACD</b><small>Croisements de moyennes : la dynamique change (12, 26, 9)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="macd"></label><label class="ci-it"><i style="background:linear-gradient(90deg,#5aa9e6 50%,#f2b33d 50%)"></i><span class="ci-tx"><b>Stochastique</b><small>Où est le prix dans sa fourchette récente (14, 3, 3)</small></span><input type="checkbox" class="ci-tg" data-chart-ind="stoch"></label><label class="ci-it"><i style="background:#4fd1c5"></i><span class="ci-tx"><b>ATR 14</b><small>Taille moyenne d'une bougie : utile pour placer son stop</small></span><input type="checkbox" class="ci-tg" data-chart-ind="atr"></label><label class="ci-it"><i style="background:#f78fb3"></i><span class="ci-tx"><b>OBV</b><small>Volume cumulé, ajouté si la bougie monte, retiré si elle baisse</small></span><input type="checkbox" class="ci-tg" data-chart-ind="obv"></label><label class="ci-it"><i style="background:#5aa9e6"></i><span class="ci-tx"><b>CVD</b><small>Acheteurs agressifs − vendeurs agressifs, cumulé</small></span><input type="checkbox" class="ci-tg" data-chart-ind="cvd"></label><label class="ci-it"><i style="background:linear-gradient(90deg,#e0a21b 50%,#5aa9e6 50%)"></i><span class="ci-tx"><b>CVD spot contre perps <span class="chart-ind-plus">EDB+</span></b><small>Qui pousse le prix : le comptant ou le levier ?</small></span><input type="checkbox" class="ci-tg" data-chart-ind="cvdsp"></label><div class="chart-ind-lock" id="chart-cvdsp-lock" hidden>Réservé aux membres EDB+. <button type="button" class="ci-lock-go">Découvrir EDB+</button></div></div></section>
                   <div class="ci-foot"><button type="button" id="ci-clear">Tout retirer</button><span>Tes choix sont gardés sur cet appareil.</span></div>
                   </div>
                   <div class="ci-pane" data-pane="set" hidden>
@@ -8460,7 +8484,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4050 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4070 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -8987,9 +9011,9 @@ function scheduleEdbPlusTrialExpiry(){
 // masqués — et ne reviennent pas tout seuls si l'accès revient.
 function chartEnforcePlus(){
   if (typeof isEdbPlus!=="function" || isEdbPlus() || typeof chartInd==="undefined") return;
-  if (!chartInd.fp && !chartInd.tpo && !chartInd.liq) return;
+  if (!chartInd.fp && !chartInd.tpo && !chartInd.liq && !PLUS_IND.some(k=>chartInd[k])) return;
   const wasTpo = chartInd.tpo;
-  chartInd.fp = false; chartInd.tpo = false; chartInd.liq = false;
+  chartInd.fp = false; chartInd.tpo = false; chartInd.liq = false; PLUS_IND.forEach(k=>{ chartInd[k] = false; document.querySelectorAll('#chart-ind-pop [data-chart-ind="'+k+'"]').forEach(cb=>{ cb.checked = false; }); }); bigStop();
   saveChartInd();
   if (typeof fpStop==="function" && FP.sym) fpStop();
   if (wasTpo){
@@ -9207,6 +9231,7 @@ const EDB_PLUS_COMPARE = [
   ["Ressources trading + layout MMT", true],
   ["Connaissances & Quiz : tous les cours et quiz", false],
   ["Footprint, TPO / Market Profile, heatmaps de liquidité et des liquidations", false],
+  ["Niveaux d'options (BTC, ETH), gros trades et CVD spot contre perps", false],
   ["Challenge prop firm en 2 étapes", false],
   ["Concours EDB+ : une vraie prop firm à gagner", false],
   ["Backtest : tester une stratégie sur des années de bougies réelles", false],
@@ -14020,12 +14045,13 @@ const CANDLE_THEMES = {
   pastel:   {up:"#8fd6b4", down:"#f4a3ab"},
   neon:     {up:"#00e5ff", down:"#ff4081"},
   terre:    {up:"#9ccc65", down:"#d0573a"},
+  crayon:   {up:"#38a862", down:"#e8544a"}, // dessin d'enfant, voir kidCandles()
 };
 let candleTheme = "classic";
 function candleColors(){
   const th = document.documentElement.dataset.theme;
   if (candleTheme==="classic"){
-    if (document.documentElement.classList.contains("tx-scene")) return {up:"#ffffff", down:"#1b0c06", upFill:"#ffffff", downFill:"#1b0c06"};
+    if (document.documentElement.classList.contains("tx-scene")) return {up:"#2f9e57", down:"#e2483d", upFill:"#2f9e57", downFill:"#e2483d"}; // crayons de couleur
     if (th==="petrole") return {up:"#7fdcb8", down:"#ff9f8a", upFill:"#7fdcb8", downFill:"#ff9f8a"};
     if (th==="bande"){ const w = document.documentElement.classList.contains("tx-bande") ? "#ffffff" : "#dfe4e4"; return {up:"#15171a", down:"#15171a", upFill:w, downFill:"#15171a"}; }
   }
@@ -14227,6 +14253,7 @@ function chartKeepActive(){
 function setChartSource(src){
   chartSource = src;
   try{ localStorage.setItem(CHART_SRC_KEY, src); }catch(e){}
+  if (src!=="internal" && BIG.sym) bigStop();
   if (src!=="internal" && typeof fpStop==="function" && FP.sym) fpStop(); // footprint : flux coupé hors graphique interne
   // Actually draw whichever source is now active. Without this, switching
   // to "Interne" just unhid an empty/stale <svg> — updateChart() is what
@@ -14689,7 +14716,7 @@ const TA_COLORS = {ema20:"#f2b33d", ema50:"#5aa9e6", ema200:"#c77dff", bb:"#8fa3
 const CHART_IND_KEY = "paperTapeChartInd";
 const CHART_EMA = {ema20:{p:20, color:"#f2b33d", label:"MME 20"}, ema50:{p:50, color:"#5aa9e6", label:"MME 50"}, ema200:{p:200, color:"#c77dff", label:"MME 200"}};
 let chartInd = (function(){
-  const d = {tpo:false, tpoPrevTf:"", tpoPrevZoom:0, tpoTicks:{}, tpoEdits:{}, tpoTags:true, tpoVp:false, tpoMode:"left", tpoDraw:"letters", tpoTheme:"pt", tpoCols:{}, tpoPoor:true, tpoLabels:true, tpoNaked:true, fp:false, fpAgg:false, bookAgg:false, vpAgg:false, aggEx:{}, fpImb:true, fpSig:true, fpSum:true, fpTicks:{}, fpDisplay:"cluster", fpDigits:"auto", fpMode:"standard", fpText:"auto", fpHideText:false, fpRound:true, fpGrad:true, lhm:false, lhmSens:"2", lhmTicks:{}, lhmVals:false, lhmTheme:"classic", lhmStyle:"heat", lhmCalc:"close", lhmRes:"sd", lhmSpan:"2", lhmProfile:true, lhmProfOutline:true, lhmProfW:"0.15", lhmProfScale:"1", lhmLo:"0", lhmHi:"1", lhmGamma:"1.6", lhmOpacity:"0.9", lhmMin:"0", lhmMax:"0", lhmCursor:true, liqTheme:"classic", legend:true, posLines:true, drawLink:false, fpImbR:"3", fpStack:"3", cvd:false, vpd:false, vol:true, ema20:true, ema50:false, ema200:false, bb:false, vwap:false, vwapw:false, vwapGap:true, vwapBands:false, st:false, vp:false, pdl:false, rsi:false, macd:false, stoch:false, atr:false, obv:false, trades:true, qt:true, zoomSpeed:"1", dataSrc:"auto", vpTicks:{}, vpFill:true, vpBox:false, vpSide:"left", vpStyle:"split", vpCol:"#8fa3b8", vpBuyCol:"", vpSellCol:"", vpPocCol:"#8fa3b8", vpPocStyle:"dash", vpVa:true, vpVaCol:"#8fa3b8", vpGrade:false, liq:false, liqSens:"2"};
+  const d = {tpo:false, tpoPrevTf:"", tpoPrevZoom:0, tpoTicks:{}, tpoEdits:{}, tpoTags:true, tpoVp:false, tpoMode:"left", tpoDraw:"letters", tpoTheme:"pt", tpoCols:{}, tpoPoor:true, tpoLabels:true, tpoNaked:true, fp:false, fpAgg:false, bookAgg:false, vpAgg:false, aggEx:{}, fpImb:true, fpSig:true, fpSum:true, fpTicks:{}, fpDisplay:"cluster", fpDigits:"auto", fpMode:"standard", fpText:"auto", fpHideText:false, fpRound:true, fpGrad:true, lhm:false, lhmSens:"2", lhmTicks:{}, lhmVals:false, lhmTheme:"classic", lhmStyle:"heat", lhmCalc:"close", lhmRes:"sd", lhmSpan:"2", lhmProfile:true, lhmProfOutline:true, lhmProfW:"0.15", lhmProfScale:"1", lhmLo:"0", lhmHi:"1", lhmGamma:"1.6", lhmOpacity:"0.9", lhmMin:"0", lhmMax:"0", lhmCursor:true, liqTheme:"classic", legend:true, posLines:true, drawLink:false, fpImbR:"3", fpStack:"3", cvd:false, vpd:false, vol:true, ema20:true, ema50:false, ema200:false, bb:false, vwap:false, vwapw:false, vwapGap:true, vwapBands:false, st:false, vp:false, pdl:false, rsi:false, macd:false, stoch:false, atr:false, obv:false, optl:false, optExp:"all", optWalls:true, optPain:true, optGam:true, cvdsp:false, bub:false, bubMin:"auto", trades:true, qt:true, zoomSpeed:"1", dataSrc:"auto", vpTicks:{}, vpFill:true, vpBox:false, vpSide:"left", vpStyle:"split", vpCol:"#8fa3b8", vpBuyCol:"", vpSellCol:"", vpPocCol:"#8fa3b8", vpPocStyle:"dash", vpVa:true, vpVaCol:"#8fa3b8", vpGrade:false, liq:false, liqSens:"2"};
   try{
     const s = JSON.parse(localStorage.getItem(CHART_IND_KEY)||"null");
     // Chaque réglage est repris s'il a le même type que sa valeur par défaut :
@@ -14733,7 +14760,7 @@ function chartPalette(){
   chartPalCache = {grid:g("--border-soft","#2d2820"), axis:g("--text-faint","#8a8072"), text:g("--text-dim","#c9bfa9"),
     strong:g("--text","#fbf7f0"), bg:g("--panel","#211d18"), warn:g("--warn","#e3ac4b"), accent:g("--accent","#e8552b"),
     page:g("--bg","#0a0d12")};
-  if (document.documentElement.classList.contains("tx-scene")) chartPalCache = {grid:"#e25624", axis:"#1b0c06", text:"#1b0c06", strong:"#1b0c06", bg:"#f2612c", warn:"#1b0c06", accent:"#1b0c06", page:"#f2612c"};
+  if (document.documentElement.classList.contains("tx-scene")){ chartPalCache.grid = "#c6d0ea"; chartPalCache.axis = "#46508a"; }
   if (!chartPalette.__obs){
     chartPalette.__obs = true;
     const reset = ()=>{ chartPalCache = null; };
@@ -16449,7 +16476,7 @@ function initTpoMenu(){
   const eligible = (e)=>{
     if (chartSource!=="internal" || !tpoOn() || drawTool || !chartView || !chartView.tpoVis) return false;
     const t = e.target;
-    if (t.closest && t.closest("#chart-levels, [data-draw-id], [data-draw-h], [data-chart-live], .draft-btn, .pend-x, [data-pos-close]")) return false;
+    if (t.closest && t.closest("#chart-levels, [data-draw-id], [data-draw-h], [data-chart-live], [data-opt-open], .draft-btn, .pend-x, [data-pos-close]")) return false;
     const r = svg.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top, v = chartView;
     if (x < v.padL || x > v.W-v.padR || y < v.padT || y > v.H-v.padB) return false;
     return {x, y};
@@ -17151,7 +17178,7 @@ function chartRenderCandles(svg, a, m, W, H, all){
   chartYDisp = {key:yKey, min, max};
   const range = max-min;
 
-  const panes = tpoOn() ? [] : ["rsi","macd","stoch","atr","obv","cvd"].filter(k=>chartInd[k]); // TPO : sans indicateurs
+  const panes = tpoOn() ? [] : ["rsi","macd","stoch","atr","obv","cvd","cvdsp"].filter(k=>k==="cvdsp" ? spcOn() : chartInd[k]); // TPO : sans indicateurs
   // Les panneaux du bas ne prennent jamais plus de la moitié de la hauteur.
   const paneH = panes.length ? Math.max(34, Math.min(90, Math.round(H*0.17), Math.floor(H*0.5/panes.length))) : 0;
   const padL = 0, padT = 6, padB = 22 + panes.length*paneH;
@@ -17220,7 +17247,8 @@ function chartRenderCandles(svg, a, m, W, H, all){
       const d = "M"+(xAt(i)-bodyW/2).toFixed(1)+" "+(base-h).toFixed(1)+"h"+bodyW.toFixed(1)+"v"+h.toFixed(1)+"h"+(-bodyW).toFixed(1)+"Z";
       if (c.c>=c.o) vu += d; else vd += d;
     });
-    vol = (vu?'<path d="'+vu+'" fill="'+cc.up+'" opacity="0.26"/>':'')+(vd?'<path d="'+vd+'" fill="'+cc.down+'" opacity="0.26"/>':'');
+    if (kidOn()) vol = kidVolume(vis, xAt, bodyW, base, c=>(c.v||0)/volMax*vH, cc);
+    else vol = (vu?'<path d="'+vu+'" fill="'+cc.up+'" opacity="0.26"/>':'')+(vd?'<path d="'+vd+'" fill="'+cc.down+'" opacity="0.26"/>':'');
   }
   // Footprint (si activé) : calculé avant les bougies, qu'il remplace.
   fpEnsure(a);
@@ -17244,7 +17272,7 @@ function chartRenderCandles(svg, a, m, W, H, all){
       if (up) lu += l; else ld += l;
     }
   });
-  const bars =
+  const bars = kidOn() && !tpoMode ? kidCandles(vis, xAt, y, bodyW, cc, pal, fpL && fpL.skip) :
     (wu?'<path d="'+wu+'" stroke="'+cc.up+'" stroke-width="1" fill="none"/>':'')+
     (wd?'<path d="'+wd+'" stroke="'+cc.down+'" stroke-width="1" fill="none"/>':'')+
     (bu?'<path d="'+bu+'" fill="'+cc.upFill+'" stroke="'+cc.up+'" stroke-width="1"/>':'')+
@@ -17428,12 +17456,17 @@ function chartRenderCandles(svg, a, m, W, H, all){
         '<text x="'+(W-padR+6)+'" y="'+(yr(lv)+3.5).toFixed(1)+'" fill="'+pal.axis+'" font-size="9.5" '+CHART_FONT+'>'+lv+'</text>'; });
       paneSvg += '<path d="'+pathOf(r, yr)+'" fill="none" stroke="'+TA_COLORS.rsi+'" stroke-width="1.3" clip-path="url(#chart-pane-clip)"/>';
       g.panes.push({k, top, bot, label:"RSI 14", series:[[r, TA_COLORS.rsi]]});
-    } else if (k==="stoch" || k==="atr" || k==="obv" || k==="cvd"){
+    } else if (k==="stoch" || k==="atr" || k==="obv" || k==="cvd" || k==="cvdsp"){
       const hiA = all.map(c=>c.h), loA = all.map(c=>c.l);
       let series, label, lv = [];
       if (k==="stoch"){ const st2 = TA.stoch(hiA, loA, cl, 14, 3, 3); series = [[st2.k, TA_COLORS.stoch], [st2.d, TA_COLORS.stochD]]; label = "Stoch 14 3 3"; lv = [80, 20]; }
       else if (k==="atr"){ series = [[TA.atr(hiA, loA, cl, 14), TA_COLORS.atr]]; label = "ATR 14"; }
       else if (k==="cvd"){ const cv = chartCvd(all, tfMs, start, n); series = [[cv.arr, TA_COLORS.cvd]]; label = cv.est ? "CVD (estimé)" : "CVD"; lv = [0]; }
+      else if (k==="cvdsp"){
+        spcEnsure(a, tf); const sp = spcSeries(all, start, n); series = [[sp.s.arr, SPC_COL.spot, "Spot"], [sp.p.arr, SPC_COL.perp, "Perps"]]; lv = [0];
+        label = SPC.err || (SPC.spot.size ? "CVD en % du volume" : "CVD spot / perps : chargement…");
+        if (SPC.spot.size && plotW > 640) paneSvg += '<text x="'+(W-padR-8)+'" y="'+(top+9)+'" text-anchor="end" font-size="10" fill="'+pal.text+'" '+CHART_FONT+' stroke="'+pal.bg+'" stroke-width="3" paint-order="stroke">'+spcRead(sp.s.last, sp.p.last)+'</text>';
+      }
       else { series = [[TA.obv(cl, all.map(c=>c.v||0)), TA_COLORS.obv]]; label = "OBV"; }
       let lo3 = Infinity, hi3 = -Infinity;
       if (k==="stoch"){ lo3 = 0; hi3 = 100; }
@@ -17461,6 +17494,18 @@ function chartRenderCandles(svg, a, m, W, H, all){
       g.panes.push({k, top, bot, label:"MACD", series:[[m2.line, TA_COLORS.macd],[m2.signal, TA_COLORS.signal],[m2.hist, pal.axis]]});
     }
   });
+  // Niveaux d'options et gros trades (EDB+).
+  let optChips = "", xNote = "", bubSvg = "";
+  if (!tpoMode && optOn()){
+    if (!OPT_SYMS.includes(a.symbol)) xNote = "Niveaux d'options : seulement sur BTC et ETH";
+    else { optEnsure(a.symbol); const md = optModel(m.last!=null ? m.last : (n ? vis[n-1].c : 0)); if (md){ const ol = optLayer(g, md, addTag); over += '<g pointer-events="none">'+ol.svg+'</g>'; optChips = ol.chips; } else xNote = OPT.err || "Niveaux d'options : lecture de Deribit…"; }
+  }
+  bigEnsure(a);
+  if (bigOn()){
+    if (a.cat!=="crypto") xNote = "Gros trades : seulement sur les cryptos";
+    else { const bl = bigLayer(g, vis, tfMs, cc); bubSvg = bl.svg; g.bubStats = bl.st; if (!xNote) xNote = "Gros trades"+(plotW < 520 ? "" : " · "+Object.keys(BIG.ex).length+" exchange"+(Object.keys(BIG.ex).length>1 ? "s" : ""))+" · depuis "+new Date(BIG.from).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}); }
+  }
+  if (!xNote && plusInd("cvdsp") && !spcOn()) xNote = "CVD spot / perps : pas disponible sur ce marché";
   // Mes trades : ▲ achat / ▼ vente, pointe exactement au prix d'exécution
   let marks = "";
   if (chartInd.trades && n && !tpoMode){ // TPO : pas de points d'entrée
@@ -17514,9 +17559,9 @@ function chartRenderCandles(svg, a, m, W, H, all){
   svg.style.touchAction = (positions.length || pending.length || drawTool || (chartLimitDraft && chartLimitDraft.sym===selectedSymbol)) ? "none" : "pan-y";
   const clip = '<defs><clipPath id="chart-plot-clip"><rect x="'+padL+'" y="0" width="'+plotW+'" height="'+(H-padB)+'"/></clipPath>'+
     '<clipPath id="chart-pane-clip"><rect x="'+padL+'" y="'+(H-padB)+'" width="'+plotW+'" height="'+Math.max(0, padB-22)+'"/></clipPath></defs>';
-  const noteTxt = tpoNote || liqNote || (fpL && fpL.note) || hmNote || "";
+  const noteTxt = tpoNote || liqNote || (fpL && fpL.note) || xNote || hmNote || "";
   const fpNote = noteTxt ? '<text x="'+(W-padR-8)+'" y="'+(H-padB-7)+'" text-anchor="end" font-size="10" fill="'+pal.axis+'" '+CHART_FONT+' stroke="'+pal.bg+'" stroke-width="3" paint-order="stroke">'+escapeHtml(noteTxt)+'</text>' : "";
-  svg.innerHTML = clip+grid+'<g clip-path="url(#chart-plot-clip)">'+heat+vol+(fpL ? '<g pointer-events="none">'+fpL.zones+'</g>' : '')+over+bars+(fpL ? '<g pointer-events="none">'+fpL.svg+fpL.marks+'</g>' : '')+emas+marks+'</g>'+fpNote+paneSvg+axis+
+  svg.innerHTML = clip+grid+'<g clip-path="url(#chart-plot-clip)">'+heat+vol+(fpL ? '<g pointer-events="none">'+fpL.zones+'</g>' : '')+over+bars+(fpL ? '<g pointer-events="none">'+fpL.svg+fpL.marks+'</g>' : '')+emas+bubSvg+marks+'</g>'+fpNote+paneSvg+axis+optChips+
     '<g id="chart-draw">'+chartDrawingsHtml(g)+'</g>'+
     '<g id="chart-levels">'+positionLinesHtml(g, positions, pending)+chartDraftHtml(g)+'</g>'+
     '<g pointer-events="none">'+chartPlaceTags(g, indTagQ, priceBox)+'</g>'+lastTag+liveBtn+yAuto+'<g id="chart-legend" pointer-events="none"></g><g id="chart-xh" pointer-events="none"></g>';
@@ -17593,7 +17638,7 @@ function chartDrawOverlay(){
     }
   }
   (v.panes||[]).forEach(pn=>{
-    const vals = pn.series.map(([arr, col])=>{ const val = arr[v.start+i]; return '<tspan fill="'+col+'" dx="6">'+(val==null ? "—" : (pn.k==="rsi" || pn.k==="stoch" ? val.toFixed(1) : pn.k==="obv" ? chartCompact(val) : pn.k==="cvd" ? (val<0 ? "−" : "+")+fpFmt(val) : chartNum(val, Math.max(2, v.dec))))+'</tspan>'; }).join("");
+    const vals = pn.series.map(([arr, col, nm])=>{ const val = arr[v.start+i]; return '<tspan fill="'+col+'" dx="6">'+(nm ? nm+" " : "")+(val==null ? "—" : (pn.k==="rsi" || pn.k==="stoch" ? val.toFixed(1) : pn.k==="obv" ? chartCompact(val) : pn.k==="cvdsp" ? (val<=-0.05 ? "−" : "+")+Math.abs(val).toFixed(1)+" %" : pn.k==="cvd" ? (val<0 ? "−" : "+")+fpFmt(val) : chartNum(val, Math.max(2, v.dec))))+'</tspan>'; }).join("");
     xs += '<text x="'+(v.padL+6)+'" y="'+(pn.top+9)+'" font-size="10" '+CHART_FONT+' stroke="'+v.pal.bg+'" stroke-width="3" paint-order="stroke"><tspan fill="'+v.pal.axis+'">'+pn.label+'</tspan>'+vals+'</text>';
   });
   xh.innerHTML = xs;
@@ -17623,6 +17668,7 @@ function chartDrawOverlay(){
   if (v.vwap && v.vwap[v.start+i]!=null) items.push([TA_COLORS.vwap, 'VWAP '+f(v.vwap[v.start+i])]);
   if (v.vwapw && v.vwapw[v.start+i]!=null) items.push([TA_COLORS.vwapw, 'VWAP W '+f(v.vwapw[v.start+i])]);
   if (v.fpStats && v.fpStats[i]){ const fs2 = v.fpStats[i], dl = fs2.buy-fs2.sell; items.push([dl>=0 ? v.cc.up : v.cc.down, 'Δ '+(dl>=0 ? "+" : "−")+fpFmt(dl)+' · Vol '+fpFmt(fs2.buy+fs2.sell)+(fs2.approx ? ' (approx.)' : '')]); }
+  if (v.bubStats && v.bubStats[i]){ const q = v.bubStats[i]; items.push([q.b>=q.s ? v.cc.up : v.cc.down, 'Gros trades '+q.n+(q.b ? ' · achats '+bigFmt(q.b)+'$' : '')+(q.s ? ' · ventes '+bigFmt(q.s)+'$' : '')]); }
   if (v.st && v.st.line[v.start+i]!=null) items.push([v.st.dir[v.start+i]===1 ? v.cc.up : v.cc.down, 'Supertrend '+f(v.st.line[v.start+i])]);
   // Plusieurs lignes si besoin, pour ne rien couper sur les petits écrans.
   let cur = "", curW = 0;
@@ -18120,6 +18166,7 @@ function initChartInteractions(){
     if (chartDrawDown(e, svg, toView)){ stopGlide(); return; } // outils de dessin
     const t = e.target;
     if (t.closest && t.closest("[data-tpsl-pos]")) return;
+    if (t.closest && t.closest("[data-opt-open]")){ chartHover = null; optPanelOpen(); e.preventDefault(); return; }
     if (t.closest && t.closest("[data-chart-live]")){ chartHover = null; backToLive(); e.preventDefault(); return; }
     if (t.closest && t.closest("[data-chart-yauto]")){ chartYReset(); e.preventDefault(); return; }
     const pcx = t.closest && t.closest("[data-pos-close]");
@@ -19903,7 +19950,7 @@ function initChartIndicators(){
     b.addEventListener("click", ()=>{
       const o = Object.assign({}, chartInd.aggEx||{}); o[k] = !aggExOn(k); chartInd.aggEx = o; saveChartInd();
       pop.querySelectorAll('[data-agg-ex="'+k+'"]').forEach(x=>x.classList.toggle("on", o[k]));
-      if (chartInd.fpAgg) aggSync(); if (chartInd.bookAgg) bagSync(); if (chartInd.vpAgg){ VPA.key = ""; updateChart(); }
+      if (chartInd.fpAgg) aggSync(); if (chartInd.bookAgg) bagSync(); if (chartInd.vpAgg){ VPA.key = ""; updateChart(); } if (BIG.sym){ bigStop(); updateChart(); }
     });
   });
   pop.querySelectorAll("[data-chart-ind]").forEach(cb=>{
@@ -19911,7 +19958,7 @@ function initChartIndicators(){
     cb.checked = key==="fp" ? fpOn() : key==="tpo" ? tpoOn() : !!chartInd[key];
     cb.addEventListener("change", ()=>{
       // Footprint et TPO : réservés EDB+.
-      const lock = key==="fp" ? fpLock : key==="tpo" ? document.getElementById("chart-tpo-lock") : key==="lhm" ? document.getElementById("chart-lhm-lock") : null;
+      const lock = key==="fp" ? fpLock : key==="tpo" ? document.getElementById("chart-tpo-lock") : key==="lhm" ? document.getElementById("chart-lhm-lock") : PLUS_IND.includes(key) ? document.getElementById("chart-"+key+"-lock") : null;
       if (lock && cb.checked && !(typeof isEdbPlus==="function" && isEdbPlus())){
         cb.checked = false; chartInd[key] = false; saveChartInd();
         lock.hidden = false;
@@ -19941,6 +19988,7 @@ function initChartIndicators(){
       if (key==="lhm" && typeof refreshDom==="function") refreshDom(); // le carnet démarre tout de suite
     });
   });
+  { const oo = document.getElementById("chart-optl-open"); if (oo) oo.addEventListener("click", ()=>{ close(); optPanelOpen(); }); }
   const lockGo = document.getElementById("chart-fp-lock-go");
   if (lockGo) lockGo.addEventListener("click", ()=>{ close(); if (typeof goToEdbPlus==="function") goToEdbPlus(); });
   pop.querySelectorAll(".ci-lock-go").forEach(b=>b.addEventListener("click", ()=>{ close(); if (typeof goToEdbPlus==="function") goToEdbPlus(); }));
@@ -19982,6 +20030,7 @@ function initChartIndicators(){
   const syncVwapOpts = ()=>{
     const o = document.getElementById("chart-vwap-opts"); if (o) o.hidden = !(chartInd.vwap || chartInd.vwapw);
     const fo = document.getElementById("chart-fp-opts"); if (fo) fo.hidden = !fpOn();
+    ["optl","bub"].forEach(k=>{ const x = document.getElementById("chart-"+k+"-opts"); if (x) x.hidden = !(chartInd[k] && typeof isEdbPlus==="function" && isEdbPlus()); });
     const ho = document.getElementById("chart-lhm-opts"); if (ho) ho.hidden = !(typeof hmOn==="function" && hmOn());
   };
   syncVwapOpts();
@@ -20171,7 +20220,7 @@ function updateChart(forceDuringDrag){
   const svg = document.getElementById("chart-svg");
   // Plusieurs indicateurs sous le graphique : la zone grandit (si la carte
   // n'a pas une hauteur fixe) pour que les bougies gardent leur place.
-  { const nP = tpoOn() ? 0 : ["rsi","macd","stoch","atr","obv","cvd"].filter(k=>chartInd[k]).length;
+  { const nP = tpoOn() ? 0 : ["rsi","macd","stoch","atr","obv","cvd","cvdsp"].filter(k=>k==="cvdsp" ? spcOn() : chartInd[k]).length;
     const fixedBox = svg.closest(".chart-fs") || (svg.closest(".has-h") && window.innerWidth>720) || document.documentElement.classList.contains("tx");
     const mh = (!fixedBox && nP>1) ? (230 + (nP-1)*64)+"px" : "";
     if (svg.style.minHeight !== mh) svg.style.minHeight = mh; }
@@ -36015,7 +36064,7 @@ function ivcMount(){
   const rate = INVEST_TV_RATE_LABEL[tv];
   note.innerHTML = a.src.bond ? 'Une obligation seule n\'a pas de graphique de prix public : le graphique montre le <b>'+escapeHtml(rate || "taux de référence")+'</b>'+(a.src.bond.spread ? ' (l\'obligation '+escapeHtml(a.name.split(" ")[0])+' rapporte environ '+a.src.bond.spread.toLocaleString("fr-FR")+' point de plus)' : '')+'. Quand ce taux monte, le prix de l\'obligation baisse, et inversement. Son prix calculé est dans sa fiche.'
     : 'Graphique TradingView ('+escapeHtml(tv||"")+'), en différé de 15 min pour certaines Bourses. Le prix des ordres reste celui affiché à droite de la liste.';
-  const theme = /^(ink|bande)$/.test(document.documentElement.dataset.theme) ? "light" : "dark";
+  const theme = /^(ink|bande|cahier)$/.test(document.documentElement.dataset.theme) ? "light" : "dark";
   const key = tv+"|"+theme;
   if (ivcLoaded===key && wrap.querySelector(".tradingview-widget-container")) return;
   ivcLoaded = key;
@@ -36868,12 +36917,16 @@ function initPhoneTerminal(){
    seulement sur ordinateur, sur la page Terminal, hors mode débutant, compète
    et graphiques intégrés. Rien de la disposition classique n'est réécrit. */
 const TERM_KEY = "paperTapeTermStyle", TERM_OWN = "paperTapeTermOwnTheme", TERM_SEEN = "paperTapeTermSeen", TERM_DOCK = "paperTapeTermDock";
+// Petits dessins du style Cahier, au milieu de l'en-tête.
+const SC_DOO = '<svg viewBox="0 0 140 120"><g data-d="sun"><path d="M71 34c15-2 27 9 27 24 1 15-11 27-26 27-16 0-28-11-28-26 0-14 11-25 27-25" stroke="#f0a400" stroke-width="3.5"/><path d="M52 48l28-10-30 20 40-14-43 24 48-15-42 24 40-11-28 14" stroke="#ffd23c" stroke-width="5"/><path d="M71 22l1-17M95 32l13-13M107 58l20-2M98 82l14 14M72 97l-1 18M47 84l-14 12M34 58l-19 1M45 33L33 19" stroke="#f0a400" stroke-width="4"/><path d="M62 53v5M81 53v5M58 67c7 9 19 9 26 0" stroke="#222c63" stroke-width="3"/></g>'+
+  '<g data-d="rain"><path d="M36 66c-16 0-20-22-4-26 0-19 26-24 33-9 13-9 30 0 28 14 18 0 18 21 2 21z" stroke="#46508a" stroke-width="3.5"/><path d="M34 58l18-22-8 26 24-32-8 32 24-28-6 28 18-18" stroke="#b9c4e6" stroke-width="4.5"/><path d="M40 78l-5 13M58 80l-5 16M76 78l-5 13M94 79l-5 15M49 102l-4 10M68 103l-4 10M85 101l-4 10" stroke="#3d6fe0" stroke-width="3.5"/><path d="M52 47v4M72 47v4M55 61c4-5 11-5 15 0" stroke="#222c63" stroke-width="3"/></g>'+
+  '<g data-d="home"><path d="M34 56l1 50 70-1-1-50M24 60l45-41 47 40" stroke="#222c63" stroke-width="3.5"/><path d="M40 53l28-25-18 25 30-16-14 17 34-5" stroke="#e2483d" stroke-width="4.5"/><path d="M61 105V78l18-1 1 27" stroke="#222c63" stroke-width="3"/><path d="M43 66h11v12H43zM87 66h11v12H87zM48 66v12M92 66v12" stroke="#3d6fe0" stroke-width="2.5"/><path d="M94 40V25l8 0v22" stroke="#222c63" stroke-width="3"/><path d="M98 19c-4-6 6-7 3-14" stroke="#8b95bd" stroke-width="3"/></g></svg>';
 const TERM_STYLES = {
   pupitre:  {t:"Pupitre",   d:"Tout à l'écran, sans défiler", theme:"graphite", c:["#111214","#2b2e33","#f2672f","#35c08e"]},
   classique:{t:"Classique", d:"L'ancien terminal, blocs à déplacer", theme:null, c:["#12110f","#26231e","#e8552b","#31c882"]},
   bande:    {t:"Bande",     d:"Papier clair, téléscripteur", theme:"bande", plus:true, c:["#dfe4e4","#ffffff","#c23f12","#15171a"]},
   echelle:  {t:"Échelle",   d:"Order flow, carnet au centre", theme:"petrole", plus:true, c:["#0f2b2e","#1c4346","#ecf4f2","#7fdcb8"]},
-  scene:    {t:"Scène",     d:"Plein écran, pour les lives", theme:"braise", plus:true, c:["#f2612c","#1b0c06","#ffffff","#1b0c06"]},
+  scene:    {t:"Cahier",    d:"Dessiné au crayon, pour projeter", theme:"cahier", plus:true, c:["#fcfdff","#ffe867","#222c63","#2f9e57"]},
 };
 const TERM_DOCKS = [["positions","Positions"],["pending","Ordres"],["history","Historique"],["performance","Performance"],["account","Compte"],["dom","Carnet",1],["poscalc","Calculateur",1],["econcal","Calendrier",1],["sessions","Sessions"]];
 let termTimer = 0, termPop = null;
@@ -36905,7 +36958,7 @@ function termDom(){
   const strip = document.createElement("div"); strip.className = "tx-strip"; strip.setAttribute("aria-label", "Cours des marchés"); strip.innerHTML = "<div></div>";
   strip.addEventListener("click", e=>{ const b = e.target.closest("[data-tx-sym]"); if (b){ selectSymbol(b.dataset.txSym); termTick(); } });
   const sc = document.createElement("div"); sc.className = "sc-root";
-  sc.innerHTML = '<div class="sc-top"><div><span id="sc-name"></span><strong id="sc-px"></strong></div><div><span id="sc-pos"></span><strong id="sc-pnl"></strong></div></div>'+
+  sc.innerHTML = '<div class="sc-top"><div><span id="sc-name"></span><strong id="sc-px"></strong></div><div class="sc-doo" id="sc-doo" aria-hidden="true">'+SC_DOO+'</div><div><span id="sc-pos"></span><strong id="sc-pnl"></strong></div></div>'+
     '<div class="sc-bar"><button type="button" class="sc-sym" data-sc="watchlist"><b id="sc-sym"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>'+
     '<div class="sc-tf">'+["1m","5m","15m","1h","4h"].map(t=>'<button type="button" data-sc-tf="'+t+'">'+t+'</button>').join("")+'</div>'+
     '<div class="sc-info"><button type="button" data-sc="ticket">Marge et levier<b id="sc-lev"></b></button><button type="button" data-sc="positions">Positions<b id="sc-npos"></b></button><button type="button" data-sc="positions">Équité<b id="sc-eq"></b></button></div>'+
@@ -36953,7 +37006,7 @@ function termTick(){
     const a = ASSETS.find(x=>x.symbol===selectedSymbol) || {}, P = state.positions.filter(x=>x.symbol===selectedSymbol), pnl = P.reduce((t, x)=>t+posUnrealized(x), 0);
     set("sc-name", (a.name||selectedSymbol)+" · "+currentTimeframe); set("sc-sym", selectedSymbol); { const m = market[selectedSymbol], x = m && m.last; set("sc-px", x>0 ? (x>=1000 ? fmtMoney(Math.round(x)).replace(/\.00$/, "") : fmtPrice(x, a.decimals)) : "—"); }
     set("sc-pos", P.length ? P.map(x=>(x.side==="long" ? "Long" : "Short")+" x"+fmtLev(x.leverage)+" depuis "+fmtPrice(x.entryPrice, a.decimals)).slice(0, 2).join(" · ") : "Aucune position");
-    set("sc-pnl", P.length ? (Math.abs(pnl)>=100 ? fmtMoneySigned(Math.round(pnl)).replace(/\.00$/, "") : fmtMoneySigned(pnl)) : ""); document.getElementById("sc-pnl").classList.toggle("neg", pnl<0);
+    set("sc-pnl", P.length ? (Math.abs(pnl)>=100 ? fmtMoneySigned(Math.round(pnl)).replace(/\.00$/, "") : fmtMoneySigned(pnl)) : ""); document.getElementById("sc-pnl").classList.toggle("neg", pnl<0); document.getElementById("sc-doo").dataset.m = !P.length ? "home" : pnl>=0 ? "sun" : "rain"; // soleil si on gagne, pluie si on perd
     set("sc-lev", chartTicketSummary() ? (document.getElementById("size-input").value||"0")+({margin:" $",units:" "+selectedSymbol}[sizeUnitName()]||" $")+" · x"+fmtLev(leverage) : "x"+fmtLev(leverage));
     set("sc-npos", String(state.positions.length)); set("sc-eq", (document.getElementById("strip-equity")||{}).textContent||"");
     document.getElementById("sc-close").hidden = !P.length;
@@ -37001,7 +37054,7 @@ function termApply(){
 function termFonts(){
   if (document.getElementById("tx-fonts")) return;
   const l = document.createElement("link"); l.id = "tx-fonts"; l.rel = "stylesheet";
-  l.href = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@500;700&display=swap";
+  l.href = "https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@500;700&display=swap";
   document.head.appendChild(l);
 }
 function termSet(s){
@@ -37023,7 +37076,7 @@ function termThumb(k){
     pupitre:r(12,0,1,30,c[1])+r(50,0,1,42,c[1])+r(0,30,50,1,c[1])+ln("M15 21l8-8 7 6 8-11 9 6",c[3])+r(53,34,11,5,c[2]),
     bande:r(0,2,66,7,c[1])+r(3,12,41,18,c[1])+r(47,12,16,26,c[1])+ln("M6 25l8-7 8 5 9-8 10 4",c[3])+r(50,31,10,4,c[2]),
     echelle:r(28,0,20,42,c[1])+[5,10,15,20,25,30,35].map((y,i)=>r(38-(i%3)*3-2,y,(i%3)*3+3,3,i<3 ? "#ff9f8a" : c[3])).join("")+[0,1,2,3].map(i=>r(3+i*6,8+i*5,5,14,i%2 ? c[3] : "#ff9f8a")).join("")+r(51,33,12,5,c[2]),
-    scene:ln("M0 26l12-9 11 6 13-14 12 8 18-6",c[2])+r(0,33,66,9,c[1])+r(3,3,17,7,c[1])+r(46,3,17,7,c[2])}[k];
+    scene:ln("M0 27l12-8 11 5 13-12 12 7 18-6",c[3])+r(3,8,19,4,c[1])+r(3,4,19,6,c[2])+r(48,4,15,6,c[3])+r(38,36,11,4,"#8fdba6")+r(52,36,11,4,"#ffaaa3")}[k];
   return '<svg viewBox="0 0 66 42" aria-hidden="true"><rect width="66" height="42" fill="'+c[0]+'"/>'+g+'</svg>';
 }
 function termPaintList(){
@@ -37053,6 +37106,314 @@ function initTerm(){
   termApply(); setInterval(termNote, 4000);
 }
 
+/* ============================= BOUGIES AU CRAYON (v4070) =============================
+   Bougies « dessin d'enfant » : contour qui tremble, remplissage gribouillé et
+   un visage sur les grandes bougies. Le tremblement est tiré de l'heure de la
+   bougie : le dessin ne bouge pas d'un rafraîchissement à l'autre. */
+function kidOn(){ return candleTheme==="crayon" || (candleTheme==="classic" && document.documentElement.classList.contains("tx-scene")); }
+function kidRnd(seed){ let s = (seed ^ 0x9e3779b9)>>>0; return ()=>{ s = (s+0x6d2b79f5)>>>0; let t = Math.imul(s^(s>>>15), 1|s); t = (t+Math.imul(t^(t>>>7), 61|t))^t; return (((t^(t>>>14))>>>0)/4294967296)*2-1; }; }
+const kidSeed = ms=>(Math.floor((ms||0)/60000)*2654435761)>>>0;
+// Gribouillage qui remplit un rectangle, du haut vers le bas.
+function kidScribble(x0, x1, y0, y1, r){
+  const w = x1-x0, h = y1-y0, st = Math.max(3.4, Math.min(7, w*0.24), h/46), j = Math.min(2, w*0.1);
+  let d = "M"+(x0+w*0.3).toFixed(1)+" "+(y0+1).toFixed(1), left = false;
+  for (let yy = y0+st*0.6; yy < y1-1; yy += st*0.5){
+    d += "L"+((left ? x0+1.4 : x1-1.4)+r()*j).toFixed(1)+" "+Math.max(y0+0.6, Math.min(y1-0.6, yy+(left ? st*0.45 : -st*0.45)+r()*0.8)).toFixed(1);
+    left = !left;
+  }
+  return d;
+}
+function kidCandles(vis, xAt, y, bodyW, cc, ink, skip){
+  let wick = ["",""], box = ["",""], fill = ["",""], face = "";
+  const w = Math.max(1, bodyW), jt = Math.min(2.2, w*0.11);
+  vis.forEach((c, i)=>{
+    if (skip && skip.has(i)) return;
+    const k = c.c>=c.o ? 0 : 1, r = kidRnd(kidSeed(c.ms)), cx = xAt(i), yh = y(c.h), yl = y(c.l);
+    const t = Math.min(y(c.o), y(c.c)), b = Math.max(y(c.o), y(c.c)), f = v=>v.toFixed(1);
+    wick[k] += "M"+f(cx+r()*jt*0.7)+" "+f(yh)+"Q"+f(cx+r()*jt*1.6)+" "+f((yh+yl)/2)+" "+f(cx+r()*jt*0.7)+" "+f(yl);
+    if (w < 4){ box[k] += "M"+f(cx)+" "+f(t)+"L"+f(cx+r()*0.6)+" "+f(Math.max(b, t+1)); return; }
+    const x0 = cx-w/2, x1 = cx+w/2;
+    if (b-t < 3){ box[k] += "M"+f(x0-1)+" "+f(t+r())+"Q"+f(cx)+" "+f(t+r()*2)+" "+f(x1+1)+" "+f(b+r()); return; }
+    const p = [[x0+r()*jt, t+r()*jt], [x1+r()*jt, t+r()*jt], [x1+r()*jt, b+r()*jt], [x0+r()*jt, b+r()*jt]];
+    let d = "M"+f(p[0][0])+" "+f(p[0][1]);
+    for (let q=1; q<=4; q++){ const a = p[q-1], z = q===4 ? [p[0][0]+r()*jt*1.4, p[0][1]-1.5-Math.abs(r())*jt] : p[q]; d += "Q"+f((a[0]+z[0])/2+r()*jt)+" "+f((a[1]+z[1])/2+r()*jt)+" "+f(z[0])+" "+f(z[1]); }
+    box[k] += d; fill[k] += kidScribble(x0, x1, t, b, r);
+    if (w >= 13 && b-t >= 44){
+      const e = w*0.2, ey = t+(b-t)*0.32, my = ey+Math.max(9, w*0.5), s = k ? -1 : 1;
+      face += '<rect x="'+f(cx-w*0.42)+'" y="'+f(ey-6)+'" width="'+f(w*0.84)+'" height="'+f(my-ey+13)+'" rx="'+f(w*0.36)+'" fill="'+ink.bg+'" opacity="0.92"/>'+
+        '<path d="M'+f(cx-e)+" "+f(ey-1)+"v2.6M"+f(cx+e)+" "+f(ey-1)+"v2.6M"+f(cx-e*1.15)+" "+f(my-s*2)+"Q"+f(cx)+" "+f(my+s*5)+" "+f(cx+e*1.15)+" "+f(my-s*2)+'" stroke="'+ink.strong+'" stroke-width="1.8" stroke-linecap="round" fill="none"/>';
+    }
+  });
+  const sw = w < 4 ? Math.max(1.6, w) : Math.min(2.6, 1.3+w*0.05), col = [cc.up, cc.down];
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+[0,1].map(k=>
+    (wick[k] ? '<path d="'+wick[k]+'" stroke="'+col[k]+'" stroke-width="'+(w < 4 ? 1 : 1.7)+'"/>' : "")+
+    (fill[k] ? '<path d="'+fill[k]+'" stroke="'+col[k]+'" stroke-width="'+Math.min(3, 1.5+w*0.05).toFixed(1)+'" opacity="0.62"/>' : "")+
+    (box[k] ? '<path d="'+box[k]+'" stroke="'+col[k]+'" stroke-width="'+sw.toFixed(1)+'"/>' : "")).join("")+face+'</g>';
+}
+function kidVolume(vis, xAt, bodyW, base, hOf, cc){
+  const p = ["",""];
+  vis.forEach((c, i)=>{ const h = hOf(c); if (h < 1) return; const k = c.c>=c.o ? 0 : 1, r = kidRnd(kidSeed(c.ms)^77), x0 = xAt(i)-bodyW/2, x1 = xAt(i)+bodyW/2;
+    p[k] += bodyW < 5 ? "M"+xAt(i).toFixed(1)+" "+base+"V"+(base-h).toFixed(1) : kidScribble(x0, x1, base-h, base, r); });
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.42">'+[0,1].map(k=>p[k] ? '<path d="'+p[k]+'" stroke="'+(k ? cc.down : cc.up)+'" stroke-width="'+(bodyW < 5 ? Math.max(1, bodyW*0.7).toFixed(1) : 1.6)+'"/>' : "").join("")+'</g>';
+}
+
+/* ============================= OPTIONS · CVD SPOT / PERPS · GROS TRADES (v4070) =============================
+   Trois indicateurs EDB+ du graphique :
+   - niveaux d'options (BTC, ETH) : API publique de Deribit, relue toutes les
+     5 minutes ; murs de calls / puts, max pain, gamma et volatilité ;
+   - CVD spot contre perps : bougies Binance spot et perps (part des achats
+     agressifs), en % du volume affiché, pour que les deux se comparent ;
+   - gros trades : transactions de 6 exchanges, celles du même sens passées en
+     moins de 0,1 s sont regroupées. */
+const PLUS_IND = ["optl","cvdsp","bub"];
+function plusInd(k){ return !!chartInd[k] && typeof isEdbPlus==="function" && isEdbPlus() && chartSource==="internal" && !RPV; }
+
+/* ---- Niveaux d'options ---- */
+const OPT_SYMS = ["BTC","ETH"], OPT_COL = {call:"#2fae72", put:"#e4566a", pain:"#d99a1c", gam:"#8f7cf0"};
+const OPT = {cur:"", rows:null, at:0, tryAt:0, busy:false, err:"", dvol:0, model:null, mKey:""};
+const OPT_MON = {JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
+function optOn(){ return plusInd("optl"); }
+async function optEnsure(sym){
+  if (!OPT_SYMS.includes(sym)) return;
+  if (OPT.cur!==sym) Object.assign(OPT, {cur:sym, rows:null, at:0, tryAt:0, busy:false, err:"", dvol:0, model:null, mKey:""});
+  const now = Date.now();
+  if (OPT.busy || now-OPT.at < 300000 || now-OPT.tryAt < 45000) return;
+  OPT.busy = true; OPT.tryAt = now;
+  const B = "https://www.deribit.com/api/v2/public/";
+  const get = async u=>{ const r = await fetch(B+u, {signal:AbortSignal.timeout(15000)}); if (!r.ok) throw new Error("http_"+r.status); return (await r.json()).result; };
+  try{
+    const [book, vol] = await Promise.all([get("get_book_summary_by_currency?currency="+sym+"&kind=option"),
+      get("get_volatility_index_data?currency="+sym+"&start_timestamp="+(now-7200000)+"&end_timestamp="+now+"&resolution=3600").catch(()=>null)]);
+    if (OPT.cur!==sym) return;
+    const rows = [];
+    (Array.isArray(book) ? book : []).forEach(o=>{
+      const m = /^[A-Z]+-(\d{1,2})([A-Z]{3})(\d{2})-(\d+)-([CP])$/.exec(o.instrument_name||""); if (!m || !(m[2] in OPT_MON)) return;
+      const exp = Date.UTC(2000+ +m[3], OPT_MON[m[2]], +m[1], 8);
+      if (exp > now && o.open_interest > 0) rows.push({exp, k:+m[4], call:m[5]==="C", oi:+o.open_interest, iv:(+o.mark_iv||0)/100, vol:+o.volume||0});
+    });
+    if (!rows.length) throw new Error("vide");
+    const dv = vol && Array.isArray(vol.data) && vol.data.length ? +vol.data[vol.data.length-1][4] : 0;
+    Object.assign(OPT, {rows, at:Date.now(), err:"", dvol:dv||OPT.dvol, mKey:""});
+  }catch(e){ if (OPT.cur===sym) OPT.err = "Options : Deribit ne répond pas, nouvel essai dans une minute."; }
+  finally{ if (OPT.cur===sym){ OPT.busy = false; scheduleChartFrame(); optPanelRender(); } }
+}
+// Prix d'expiration qui coûte le moins aux vendeurs d'options (max pain).
+function optMaxPain(rows){
+  const ks = [...new Set(rows.map(r=>r.k))].sort((a,b)=>a-b); let best = null, bv = Infinity;
+  ks.forEach(p=>{ let s = 0; rows.forEach(r=>{ const d = r.call ? p-r.k : r.k-p; if (d>0) s += d*r.oi; }); if (s < bv){ bv = s; best = p; } });
+  return best;
+}
+function optModel(spot){
+  if (!OPT.rows || !(spot>0)) return null;
+  const mode = chartInd.optExp||"all", key = OPT.cur+"|"+OPT.at+"|"+mode+"|"+Math.round(Math.log(spot)*400);
+  if (OPT.mKey===key) return OPT.model;
+  const now = Date.now(), live = OPT.rows.filter(r=>r.exp > now); if (!live.length) return null;
+  const exps = [...new Set(live.map(r=>r.exp))].sort((a,b)=>a-b);
+  const rows = mode==="next" ? live.filter(r=>r.exp===exps[0]) : mode==="week" ? live.filter(r=>r.exp <= Math.max(exps[0], now+7*86400000)) : live;
+  const by = new Map(); let oc = 0, op = 0;
+  rows.forEach(r=>{ const o = by.get(r.k) || {k:r.k, c:0, p:0}; if (r.call){ o.c += r.oi; oc += r.oi; } else { o.p += r.oi; op += r.oi; } by.set(r.k, o); });
+  const st = [...by.values()].sort((a,b)=>a.k-b.k);
+  const calls = st.filter(o=>o.c>0 && o.k>=spot).sort((a,b)=>b.c-a.c).slice(0, 3), puts = st.filter(o=>o.p>0 && o.k<=spot).sort((a,b)=>b.p-a.p).slice(0, 3);
+  const exp = exps.filter(e=>rows.some(r=>r.exp===e)).map(e=>{ const rr = rows.filter(r=>r.exp===e); let c = 0, p = 0; rr.forEach(r=>{ if (r.call) c += r.oi; else p += r.oi; }); return {e, oi:c+p, pc:c ? p/c : 0, pain:optMaxPain(rr)}; });
+  const main = exp.reduce((a, b)=>b.oi > a.oi ? b : a); // échéance la plus chargée de la sélection
+  // Gamma net en $ pour 1 % de mouvement (convention : calls +, puts −).
+  const Y = 365*86400000, gex = S=>{ let s = 0; rows.forEach(r=>{ const T = Math.max(1/365/24, (r.exp-now)/Y), v = r.iv; if (!(v>0)) return; const q = v*Math.sqrt(T), d1 = (Math.log(S/r.k)+0.5*v*v*T)/q; s += (r.call ? 1 : -1)*r.oi*Math.exp(-d1*d1/2)/2.5066283/(S*q)*S*S*0.01; }); return s; };
+  let flip = null; { let pS = spot*0.7, pv = gex(pS); for (let i=1; i<=60; i++){ const S = spot*(0.7+i*0.01), v = gex(S); if ((v>0)!==(pv>0)){ const z = pS+(S-pS)*Math.abs(pv)/(Math.abs(pv)+Math.abs(v)); if (flip==null || Math.abs(z-spot) < Math.abs(flip-spot)) flip = z; } pS = S; pv = v; } }
+  OPT.mKey = key;
+  return OPT.model = {spot, st, calls, puts, oc, op, pc:oc ? op/oc : 0, exp, main, gex:gex(spot), flip, mode};
+}
+const optK = v=>Math.round(v).toLocaleString("fr-FR").replace(/\u202f/g, " "), optDay = t=>{ const d = new Date(t); return d.getDate()+" "+CHART_MONTHS[d.getMonth()]; };
+const optN = v=>v>=1000 ? (v/1000).toFixed(v>=10000 ? 0 : 1).replace(".", ",")+"k" : String(Math.round(v));
+const optUsd = v=>{ const a = Math.abs(v), s = v<0 ? "−" : "+"; return s+(a>=1e9 ? (a/1e9).toFixed(1).replace(".", ",")+" Md$" : a>=1e6 ? (a/1e6).toFixed(1).replace(".", ",")+" M$" : Math.round(a/1e3)+" k$"); };
+function optLevels(md){
+  const L = [];
+  if (chartInd.optWalls){ md.calls.forEach((o, i)=>L.push({p:o.k, n:"Mur calls"+(i ? " "+(i+1) : ""), col:OPT_COL.call, w:i ? 1 : 2, oi:o.c})); md.puts.forEach((o, i)=>L.push({p:o.k, n:"Mur puts"+(i ? " "+(i+1) : ""), col:OPT_COL.put, w:i ? 1 : 2, oi:o.p})); }
+  if (chartInd.optPain && md.main.pain) L.push({p:md.main.pain, n:"Max pain "+optDay(md.main.e), col:OPT_COL.pain, w:1.6, dash:"2,4"});
+  if (chartInd.optGam && md.flip) L.push({p:md.flip, n:"Gamma zéro", col:OPT_COL.gam, w:1.6, dash:"8,4"});
+  return L;
+}
+// Traits sur le graphique ; un niveau hors de l'écran devient une pastille en
+// haut ou en bas (cliquable : ouvre le tableau des options).
+function optLayer(g, md, addTag){
+  let s = "", chips = "";
+  const out = {up:[], dn:[]}, R = g.W-g.padR, used = [];
+  optLevels(md).forEach(l=>{
+    if (l.p > g.max) return void out.up.push(l); if (l.p < g.min) return void out.dn.push(l);
+    const yy = g.y(l.p), t = l.oi ? optN(l.oi)+" "+OPT.cur : "";
+    s += '<line x1="'+g.padL+'" y1="'+yy.toFixed(1)+'" x2="'+R+'" y2="'+yy.toFixed(1)+'" stroke="'+l.col+'" stroke-width="'+l.w+'"'+(l.dash ? ' stroke-dasharray="'+l.dash+'"' : "")+' opacity="0.9"/>';
+    if (t && !used.some(u=>Math.abs(u-yy) < 14)){ used.push(yy); s += '<text x="'+(g.padL+g.plotW*0.5).toFixed(1)+'" y="'+(yy-4).toFixed(1)+'" text-anchor="middle" font-size="10" fill="'+l.col+'" '+CHART_FONT+' stroke="'+g.pal.bg+'" stroke-width="3" paint-order="stroke">'+t+'</text>'; }
+    addTag(yy, l.n, chartNum(l.p, l.p>=100 ? 0 : g.dec), l.col);
+  });
+  const row = (arr, top)=>{
+    const max = g.plotW < 620 ? 1 : g.plotW < 900 ? 2 : 3;
+    const seen = new Set(), pick = arr.sort((a, b)=>b.w-a.w || Math.abs(a.p-md.spot)-Math.abs(b.p-md.spot)).filter(l=>!seen.has(l.n.replace(/ \d$/, "")) && seen.add(l.n.replace(/ \d$/, ""))).slice(0, max);
+    const it = pick.map(l=>{ const t = (top ? "↑ " : "↓ ")+l.n+" "+optK(l.p)+" ("+(l.p>md.spot ? "+" : "−")+Math.abs((l.p/md.spot-1)*100).toFixed(0)+" %)"; return {t, col:l.col, w:Math.round(chartTextW(t, 9.5)+14)}; });
+    let x = g.padL+g.plotW/2-(it.reduce((a, b)=>a+b.w+6, -6))/2; const yy = top ? g.padT+(g.W<480 ? 50 : 36) : g.H-g.padB-40; // sous la légende, au-dessus de la note
+    it.forEach(c=>{ chips += '<g data-opt-open="1" style="cursor:pointer"><title>Ouvrir le tableau des options</title><rect x="'+x.toFixed(1)+'" y="'+yy+'" width="'+c.w+'" height="17" rx="8.5" fill="'+g.pal.bg+'" stroke="'+c.col+'"/><text x="'+(x+c.w/2).toFixed(1)+'" y="'+(yy+12)+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="'+g.pal.text+'" '+CHART_FONT+'>'+escapeHtml(c.t)+'</text></g>'; x += c.w+6; });
+  };
+  row(out.up, true); row(out.dn, false);
+  return {svg:s, chips};
+}
+// Tableau des options : chiffres clés, open interest par strike, échéances.
+function optPanelOpen(){
+  if (!OPT_SYMS.includes(selectedSymbol)) return;
+  let p = document.getElementById("opt-panel");
+  if (!p){
+    p = document.createElement("div"); p.id = "opt-panel"; p.className = "optp"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-label", "Tableau des options");
+    document.body.appendChild(p);
+    p.addEventListener("click", e=>{
+      if (e.target===p || e.target.closest("[data-opt-close]")) return optPanelClose();
+      const b = e.target.closest("[data-opt-exp]"); if (!b) return;
+      chartInd.optExp = b.dataset.optExp; saveChartInd(); optPanelRender(); updateChart(); const f = p.querySelector('[data-opt-exp="'+chartInd.optExp+'"]'); if (f) f.focus();
+    });
+    p.addEventListener("keydown", e=>{ if (e.key==="Escape"){ e.stopPropagation(); optPanelClose(); } });
+  }
+  p.hidden = false; optEnsure(selectedSymbol); optPanelRender(); const x = p.querySelector("[data-opt-close]"); if (x) x.focus();
+}
+function optPanelClose(){ const p = document.getElementById("opt-panel"); if (p) p.hidden = true; }
+function optPanelRender(){
+  const p = document.getElementById("opt-panel"); if (!p || p.hidden) return;
+  if (!OPT_SYMS.includes(selectedSymbol)) return optPanelClose();
+  const m = market[selectedSymbol], spot = m && m.last, md = OPT.cur===selectedSymbol ? optModel(spot) : null, sym = selectedSymbol;
+  const seg = '<div class="tpo-seg optp-seg" role="group" aria-label="Échéances">'+[["next","Prochaine"],["week","7 jours"],["all","Toutes"]].map(([k, t])=>'<button type="button" data-opt-exp="'+k+'" class="'+((chartInd.optExp||"all")===k ? "on" : "")+'">'+t+'</button>').join("")+'</div>';
+  let body = '<p class="optp-wait">'+escapeHtml(OPT.err || "Lecture des options sur Deribit…")+'</p>';
+  if (md){
+    const day = OPT.dvol ? OPT.dvol/Math.sqrt(365) : 0, dir = md.gex>=0;
+    const tile = (t, v, d)=>'<div><span>'+t+'</span><b>'+v+'</b><small>'+d+'</small></div>';
+    const tiles = '<div class="optp-tiles">'+
+      tile("Volatilité attendue", OPT.dvol ? OPT.dvol.toFixed(0)+" %" : "—", day ? "soit environ ±"+day.toFixed(1).replace(".", ",")+" % par jour" : "indice DVOL indisponible")+
+      tile("Puts pour 1 call", md.pc.toFixed(2).replace(".", ","), md.pc<0.9 ? "plus de calls que de puts" : md.pc>1.1 ? "plus de puts que de calls" : "calls et puts à égalité")+
+      tile("Max pain", optK(md.main.pain)+" $", "échéance du "+optDay(md.main.e))+
+      tile("Gamma net (estimé)", optUsd(md.gex), "pour 1 % · "+(dir ? "mouvements plutôt freinés" : "mouvements plutôt amplifiés"))+'</div>';
+    // Open interest par strike : calls vers le haut, puts vers le bas.
+    const lo = spot*(md.mode==="all" ? 0.55 : 0.8), hi = spot*(md.mode==="all" ? 1.75 : 1.25); let st = md.st.filter(o=>o.k>=lo && o.k<=hi && o.c+o.p>0);
+    if (st.length > 44){ const keep = new Set([...st].sort((a, b)=>(b.c+b.p)-(a.c+a.p)).slice(0, 44).map(o=>o.k)); st = st.filter(o=>keep.has(o.k)); }
+    const W = 760, H = 250, B = 26, mx = Math.max(1, ...st.map(o=>Math.max(o.c, o.p))), sw = W/Math.max(1, st.length), mid = (H-B)/2, sc = (mid-16)/mx, bw = Math.max(2, Math.min(24, sw-3));
+    const mc = md.calls[0], mp = md.puts[0]; let bars = "", labs = "", lastX = -99;
+    st.forEach((o, i)=>{
+      const x = i*sw+(sw-bw)/2, hc = o.c*sc, hp = o.p*sc;
+      bars += '<g><title>'+optK(o.k)+' $ : '+optN(o.c)+' '+sym+' de calls, '+optN(o.p)+' '+sym+' de puts</title><rect x="'+(i*sw).toFixed(1)+'" y="0" width="'+sw.toFixed(1)+'" height="'+(H-B)+'" fill="transparent"/>'+
+        (hc>0.4 ? '<path d="M'+x.toFixed(1)+" "+(mid-1)+"v"+(-hc).toFixed(1)+"h"+bw.toFixed(1)+"v"+hc.toFixed(1)+'z" fill="'+OPT_COL.call+'"/>' : "")+(hp>0.4 ? '<path d="M'+x.toFixed(1)+" "+(mid+1)+"v"+hp.toFixed(1)+"h"+bw.toFixed(1)+"v"+(-hp).toFixed(1)+'z" fill="'+OPT_COL.put+'"/>' : "")+'</g>';
+      if (mc && o.k===mc.k) labs += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(mid-hc-5).toFixed(1)+'" text-anchor="middle" class="s">'+optN(o.c)+'</text>';
+      if (mp && o.k===mp.k) labs += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(mid+hp+13).toFixed(1)+'" text-anchor="middle" class="s">'+optN(o.p)+'</text>';
+      const cx = x+bw/2; if (cx-lastX > 54 && cx > 22 && cx < W-22){ labs += '<text x="'+cx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+(o.k>=10000 ? (o.k/1000).toLocaleString("fr-FR")+"k" : optK(o.k))+'</text>'; lastX = cx; }
+    });
+    let ix = st.findIndex(o=>o.k>=spot); if (ix<0) ix = st.length; const f = ix>0 && ix<st.length ? (spot-st[ix-1].k)/(st[ix].k-st[ix-1].k) : 0.5, sx = Math.max(2, Math.min(W-2, (ix-0.5+f)*sw)), rt = sx > W-120;
+    const chart = '<h3>Positions ouvertes par prix d\'exercice, en '+sym+'</h3><div class="optp-leg"><span><i style="background:'+OPT_COL.call+'"></i>Calls (vers le haut)</span><span><i style="background:'+OPT_COL.put+'"></i>Puts (vers le bas)</span></div>'+
+      '<svg class="optp-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Positions ouvertes en calls et en puts par prix d\'exercice">'+bars+'<line x1="0" x2="'+W+'" y1="'+mid+'" y2="'+mid+'" class="ax"/><line x1="'+sx.toFixed(1)+'" x2="'+sx.toFixed(1)+'" y1="4" y2="'+(H-B)+'" class="sp"/><text x="'+(sx+(rt ? -6 : 6)).toFixed(1)+'" y="14" text-anchor="'+(rt ? "end" : "start")+'" class="s">Prix '+optK(spot)+'</text>'+labs+'</svg>';
+    const tb = '<div class="optp-tb"><table><thead><tr><th>Échéance</th><th>Positions</th><th>Max pain</th><th>Puts / calls</th></tr></thead><tbody>'+md.exp.map(x=>'<tr'+(x===md.main ? ' class="m"' : "")+'><td>'+optDay(x.e)+(new Date(x.e).getFullYear()!==new Date().getFullYear() ? " "+new Date(x.e).getFullYear() : "")+'</td><td>'+optK(x.oi)+' '+sym+'</td><td>'+optK(x.pain)+' $</td><td>'+x.pc.toFixed(2).replace(".", ",")+'</td></tr>').join("")+'</tbody></table></div>';
+    const help = '<details class="optp-help"><summary>Comment lire ces chiffres</summary><ul><li><b>Mur de calls ou de puts</b> : le prix où il y a le plus de contrats ouverts, au-dessus du prix pour les calls, en dessous pour les puts. Le marché y ralentit parfois, surtout près de l\'échéance.</li><li><b>Max pain</b> : le prix qui ferait perdre le plus d\'argent aux acheteurs d\'options le jour de l\'échéance. C\'est un repère, pas une cible garantie.</li><li><b>Gamma</b> : s\'il est positif, les teneurs de marché vendent les hausses et achètent les baisses, ce qui calme le prix. S\'il est négatif, c\'est l\'inverse. Le calcul suppose qu\'ils sont acheteurs de calls et vendeurs de puts : personne ne peut le vérifier.</li></ul></details>';
+    body = tiles+chart+tb+help+'<p class="optp-src">Source : Deribit, lu à '+new Date(OPT.at).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"})+', relu toutes les 5 minutes. Outil pédagogique, pas un conseil d\'investissement.</p>';
+  }
+  const box = p.querySelector(".optp-in"), sy = box ? box.scrollTop : 0, op = !!p.querySelector("details[open]");
+  p.innerHTML = '<div class="optp-in"><header><div><h2>Options '+sym+'</h2><span>'+(spot ? optK(spot)+" $" : "")+'</span></div>'+seg+'<button type="button" class="optp-x" data-opt-close aria-label="Fermer">✕</button></header>'+body+'</div>';
+  if (op){ const d = p.querySelector("details"); if (d) d.open = true; } p.querySelector(".optp-in").scrollTop = sy;
+}
+
+/* ---- CVD spot contre perps ---- */
+const SPC = {key:"", spot:new Map(), perp:new Map(), at:0, busy:false, err:"", gen:0};
+const SPC_COL = {spot:"#e0a21b", perp:"#5aa9e6"};
+function spcAsset(a){ return !!(a && a.cat==="crypto" && a.binanceSymbol && a.binanceFutures); }
+function spcOn(){ return plusInd("cvdsp") && spcAsset(ASSETS.find(x=>x.symbol===selectedSymbol)); }
+async function spcEnsure(a, tf){
+  const key = a.symbol+"|"+tf, now = Date.now();
+  if (SPC.key!==key) Object.assign(SPC, {key, spot:new Map(), perp:new Map(), at:0, busy:false, err:"", gen:SPC.gen+1});
+  if (SPC.busy || now-SPC.at < (SPC.err ? 60000 : 8000)) return;
+  SPC.busy = true; SPC.at = now; const gen = SPC.gen, full = !SPC.spot.size || !SPC.perp.size, lim = full ? 1000 : 4;
+  const put = (map, rows)=>rows.forEach(r=>{ const v = +r.volume, b = +r.takerBuy, t = Date.parse(r.timestamp); if (v>=0 && b>=0 && isFinite(t)) map.set(t, [2*b-v, v]); });
+  try{
+    const [s, p] = await Promise.all([fetchCandlesRest({symbol:a.symbol, binanceSymbol:a.binanceSymbol}, tf, {limit:lim}), fetchCandlesRest({symbol:a.symbol, binanceFutures:a.binanceFutures}, tf, {limit:lim})]);
+    if (gen!==SPC.gen) return;
+    put(SPC.spot, s); put(SPC.perp, p); SPC.err = SPC.spot.size && SPC.perp.size ? "" : "vide";
+  }catch(e){ if (gen===SPC.gen && full) SPC.err = "CVD spot / perps : Binance ne répond pas sur ce marché."; }
+  finally{ if (gen===SPC.gen){ SPC.busy = false; scheduleChartFrame(); } }
+}
+function spcSeries(all, start, n){
+  const one = map=>{ const arr = new Array(all.length).fill(null), e = Math.min(all.length, start+n); let tot = 0, acc = 0, last = 0;
+    for (let i=start; i<e; i++){ const x = map.get(all[i].ms); if (x) tot += x[1]; }
+    if (tot>0) for (let i=start; i<e; i++){ const x = map.get(all[i].ms); if (!x) continue; acc += x[0]; last = arr[i] = acc/tot*100; }
+    return {arr, last}; };
+  return {s:one(SPC.spot), p:one(SPC.perp)};
+}
+// Lecture en une phrase (écart d'au moins 0,5 % du volume échangé).
+function spcRead(s, p){
+  const k = v=>v>0.5 ? 1 : v<-0.5 ? -1 : 0, a = k(s), b = k(p);
+  return a>0 && b>0 ? "Spot et perps achètent" : a<0 && b<0 ? "Spot et perps vendent" : b>0 && a<0 ? "Perps achètent, spot vend : poussé par le levier" : b<0 && a>0 ? "Spot achète, perps vendent" : b>0 ? "Achats surtout sur les perps (levier)" : b<0 ? "Ventes surtout sur les perps (levier)" : a>0 ? "Achats surtout au comptant" : a<0 ? "Ventes surtout au comptant" : "Équilibré";
+}
+
+/* ---- Gros trades ---- */
+const BIG = {sym:"", gen:0, list:[], cur:{}, socks:[], timers:[], floor:0, from:0, ex:{}, hist:false, dirty:false};
+const BIG_MIN = {"100k":1e5, "250k":2.5e5, "500k":5e5, "1m":1e6, "2m":2e6};
+function bigOn(){ return plusInd("bub") && !tpoOn(); }
+function bigStop(){ BIG.gen++; BIG.socks.forEach(w=>{ try{ w.onclose = null; w.close(); }catch(e){} }); BIG.timers.forEach(clearInterval); Object.assign(BIG, {sym:"", list:[], cur:{}, socks:[], timers:[], ex:{}, hist:false, dirty:false}); }
+function bigPush(o){ if (o.u >= BIG.floor){ BIG.list.push(o); BIG.dirty = true; if (BIG.list.length > 5000){ BIG.list.sort((x, y)=>y.u-x.u); BIG.list.length = 3000; BIG.floor = BIG.list[2999].u; } } }
+function bigTrade(ex, t, p, q, buy, sink){
+  if (!(p>0) || !(q>0) || !isFinite(t)) return;
+  const cur = sink || BIG.cur, c = cur[ex];
+  if (c && c.b===buy && Math.abs(t-c.t0) <= 100){ c.u += p*q; c.p = buy ? Math.max(c.p, p) : Math.min(c.p, p); return; }
+  if (c) bigPush(c);
+  cur[ex] = {t, t0:t, p, u:p*q, b:buy, ex};
+}
+function bigEnsure(a){
+  if (!bigOn() || !a || a.cat!=="crypto"){ if (BIG.sym) bigStop(); return; }
+  if (BIG.sym===a.symbol) return;
+  bigStop(); const gen = BIG.gen, base = String(a.symbol).toUpperCase(); if (!/^[A-Z0-9]{2,10}$/.test(base) || typeof WebSocket==="undefined") return;
+  BIG.sym = a.symbol; BIG.from = Date.now(); BIG.floor = /^(BTC|ETH)$/.test(base) ? 20000 : 4000;
+  const open = (ex, url, sub, on, ping)=>{
+    if (BIG.gen!==gen || !aggExOn(ex)) return; let ws, tm = 0; try{ ws = new WebSocket(url); }catch(e){ return; } BIG.socks.push(ws);
+    ws.onopen = ()=>{ try{ if (sub) ws.send(JSON.stringify(sub)); }catch(e){} if (ping) BIG.timers.push(tm = setInterval(()=>{ try{ if (ws.readyState===1) ws.send(ping); }catch(e){} }, 25000)); };
+    ws.onmessage = ev=>{ if (BIG.gen!==gen || typeof ev.data!=="string" || ev.data[0]!=="{") return; try{ on(JSON.parse(ev.data), (t, p, q, b)=>{ if (t > Date.now()-15000){ BIG.ex[ex] = 1; bigTrade(ex, t, p, q, b); } }); }catch(e){} };
+    ws.onclose = ()=>{ clearInterval(tm); BIG.socks = BIG.socks.filter(x=>x!==ws); if (BIG.gen===gen) setTimeout(()=>open(ex, url, sub, on, ping), 5000+Math.random()*5000); };
+    ws.onerror = ()=>{ try{ ws.close(); }catch(e){} };
+  };
+  const bin = (m, f)=>{ if (m.e==="aggTrade") f(+m.T, +m.p, +m.q, !m.m); }, ct = OKX_CTVAL[base];
+  if (a.binanceFutures) open("binf", "wss://fstream.binance.com/ws/"+a.binanceFutures.toLowerCase()+"@aggTrade", null, bin);
+  if (a.binanceSymbol) open("bins", FP_SPOT_WS[0]+a.binanceSymbol.toLowerCase()+"@aggTrade", null, bin);
+  open("okx", "wss://ws.okx.com:8443/ws/v5/public", {op:"subscribe", args:[{channel:"trades", instId:ct ? base+"-USDT-SWAP" : base+"-USDT"}]}, (m, f)=>{ (Array.isArray(m.data) ? m.data : []).forEach(d=>f(+d.ts, +d.px, d.sz*(ct||1), d.side==="buy")); }, "ping");
+  open("coinbase", "wss://ws-feed.exchange.coinbase.com", {type:"subscribe", product_ids:[base+"-USD"], channels:["matches"]}, (m, f)=>{ if (m.type==="match") f(Date.parse(m.time), +m.price, +m.size, m.side==="sell"); });
+  open("bitget", "wss://ws.bitget.com/v2/ws/public", {op:"subscribe", args:[{instType:"USDT-FUTURES", channel:"trade", instId:base+"USDT"}]}, (m, f)=>{ if (m.action==="update") (m.data||[]).forEach(d=>f(+d.ts, +d.price, +d.size, d.side==="buy")); }, "ping");
+  open("hyperliquid", "wss://api.hyperliquid.xyz/ws", {method:"subscribe", subscription:{type:"trades", coin:base}}, (m, f)=>{ if (m.channel==="trades") (m.data||[]).forEach(d=>f(+d.time, +d.px, +d.sz, d.side==="B")); });
+  BIG.timers.push(setInterval(()=>{ // rafales terminées → liste, puis redessin
+    const now = Date.now(); Object.keys(BIG.cur).forEach(ex=>{ const c = BIG.cur[ex]; if (c && now-c.t > 1200){ bigPush(c); delete BIG.cur[ex]; } });
+    if (BIG.dirty && !document.hidden){ BIG.dirty = false; scheduleChartFrame(); }
+  }, 700));
+  bigHistory(a, gen);
+}
+// Dernières transactions Binance (le reste démarre à l'activation).
+async function bigHistory(a, gen){
+  const run = async (ex, src, pages, w)=>{
+    let cur = null, old = Infinity; const got = [];
+    for (let i=0; i<pages; i++){
+      const j = await binJ(src, "/aggTrades?symbol="+src.ref+"&limit=1000"+(cur!=null ? "&fromId="+Math.max(0, cur-1000) : ""), w);
+      if (BIG.gen!==gen || !Array.isArray(j) || !j.length) break;
+      j.forEach(d=>{ if (+d.T < BIG.t0) got.push(d); }); cur = +j[0].a; old = +j[0].T; await aggSleep(140);
+    }
+    if (BIG.gen!==gen) return Infinity;
+    const c = {}; got.sort((x, y)=>x.a-y.a).forEach(d=>bigTrade(ex, +d.T, +d.p, +d.q, !d.m, c)); if (c[ex]) bigPush(c[ex]); if (got.length) BIG.ex[ex] = 1;
+    return old;
+  };
+  BIG.t0 = Date.now();
+  const r = await Promise.all([a.binanceFutures && aggExOn("binf") ? run("binf", {kind:"bf", ref:a.binanceFutures}, 8, 20) : Infinity, a.binanceSymbol && aggExOn("bins") ? run("bins", {kind:"bn", ref:a.binanceSymbol}, 20, 4) : Infinity]);
+  if (BIG.gen===gen){ BIG.from = Math.min(BIG.from, ...r); BIG.dirty = true; }
+}
+function bigFmt(u){ return u>=1e6 ? (u/1e6).toFixed(u>=1e7 ? 0 : 1).replace(".", ",")+"M" : Math.round(u/1e3)+"k"; }
+function bigLayer(g, vis, tfMs, cc){
+  const st = {}; if (!vis.length || BIG.sym!==selectedSymbol) return {svg:"", st};
+  const t0 = vis[0].ms, min = BIG_MIN[chartInd.bubMin]||0;
+  const at = t=>{ let lo = 0, hi = vis.length-1; while (lo<hi){ const m = (lo+hi+1)>>1; if (vis[m].ms<=t) lo = m; else hi = m-1; } return t < vis[lo].ms+tfMs ? lo : -1; };
+  let L = BIG.list.filter(o=>o.t>=t0 && o.u>=min).map(o=>({o, i:at(o.t)})).filter(x=>x.i>=0).sort((x, y)=>y.o.u-x.o.u);
+  L = L.slice(0, min ? 250 : Math.max(18, Math.min(60, Math.round(g.plotW/20))));
+  if (!L.length) return {svg:"", st};
+  const top = Math.max(L[0].o.u, 2e5), rMax = Math.max(10, Math.min(20, g.plotH*0.045)), lab = []; let s = "";
+  L.forEach(({o, i}, n)=>{
+    const c = vis[i], a = st[i] = st[i]||{n:0, b:0, s:0}; a.n++; if (o.b) a.b += o.u; else a.s += o.u;
+    const p = Math.max(c.l, Math.min(c.h, o.p)); if (p>g.max || p<g.min) return; // prix d'un autre exchange : ramené dans la bougie
+    const r = Math.max(2.5, rMax*Math.sqrt(o.u/top)), x = g.xAt(i)+Math.max(-0.45, Math.min(0.45, (o.t-c.ms)/tfMs-0.5))*g.slotW, yy = g.y(p), col = o.b ? cc.up : cc.down;
+    s += '<circle cx="'+x.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+col+'" fill-opacity="0.28" stroke="'+col+'" stroke-width="1.4"/>';
+    if (n<10 && r>=10.5 && !lab.some(q=>Math.abs(q[0]-x)<30 && Math.abs(q[1]-yy)<12) && lab.push([x, yy])) s += '<text x="'+x.toFixed(1)+'" y="'+(yy+3.4).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+g.pal.strong+'" stroke="'+g.pal.bg+'" stroke-width="2.6" paint-order="stroke" '+CHART_FONT+'>'+bigFmt(o.u)+'</text>';
+  });
+  return {svg:'<g pointer-events="none">'+s+'</g>', st};
+}
 /* ============================= EVENTS ============================= */
 function initEvents(){
   initShell();
@@ -37278,7 +37639,7 @@ function initEvents(){
 // "ember" regardless of what's saved in localStorage, but that saved choice
 // is never overwritten while locked — see paintTheme() vs applyTheme().
 const THEME_KEY = "paperTapeTheme";
-const THEMES = ["ember","sage","ink","noir","gold","azure","graphite","bande","petrole","braise"]; // les 4 derniers : couleurs des styles du terminal (v4050)
+const THEMES = ["ember","sage","ink","noir","gold","azure","graphite","bande","petrole","cahier"]; // les 4 derniers : couleurs des styles du terminal (v4050)
 // Paints a theme WITHOUT persisting it — used to enforce the EDB+ lock
 // (snap to "ember" for a non-member) without clobbering the trader's real
 // saved preference, so it comes right back the moment they're upgraded.
