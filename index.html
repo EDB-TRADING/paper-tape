@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4040">
+<meta name="pt-build" content="4050">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -7082,6 +7082,178 @@
     @keyframes mtUp{from{transform:translateY(24px);opacity:.4;}to{transform:none;opacity:1;}}
   }
   @media (max-width:720px) and (prefers-reduced-motion:reduce){ #view-terminal .terminal-grid .card.widget.mt-open{animation:none;} }
+
+  /* ============ Styles du terminal (v4050) ============
+     Classique = l'ancien terminal, inchangé. Pupitre, Bande, Échelle et Scène
+     rangent les MÊMES widgets autrement, sur ordinateur (plus de 1080 px).
+     html.tx est posé par termApply() ; sans lui, rien ici ne s'applique. */
+  :root[data-theme="graphite"]{--bg:#111214;--bg-raised:#1a1c1f;--panel:#16181b;--panel-2:#202327;--border:#34373c;--border-soft:#26282c;--text:#eceef1;--text-dim:#adb1b8;--text-faint:#8b9098;--accent:#f2672f;--accent-dark:#c94c1a;--accent-light:#ff8a58;--on-accent:#17100c;}
+  :root[data-theme="bande"]{--bg:#dfe4e4;--bg-raised:#eef1f1;--panel:#ffffff;--panel-2:#eef1f1;--border:#b7bfc1;--border-soft:#d5dbdc;--text:#15171a;--text-dim:#454a50;--text-faint:#5f656b;--accent:#c23f12;--accent-dark:#9d300b;--accent-light:#e4501f;--on-accent:#ffffff;
+    --long:#0a7a4d;--long-dim:#d3efe1;--short:#c62f40;--short-dim:#f8dde0;--warn:#8f5b00;--gold:#80610f;--shadow-card:0 4px 0 #c6cdce;--sans:'Instrument Sans','Geist',system-ui,sans-serif;}
+  :root[data-theme="petrole"]{--bg:#0f2b2e;--bg-raised:#17393c;--panel:#143437;--panel-2:#1c4346;--border:#37646a;--border-soft:#24494d;--text:#ecf4f2;--text-dim:#b3cfcb;--text-faint:#8fb1ad;--accent:#e6f3ef;--accent-dark:#b9d4cd;--accent-light:#ffffff;--on-accent:#0f2b2e;
+    --long:#7fdcb8;--long-dim:#1f5a4c;--short:#ff9f8a;--short-dim:#5f3b36;--warn:#f0c46a;--gold:#e6c877;}
+  :root[data-theme="braise"]{--bg:#1b0c06;--bg-raised:#2b160d;--panel:#23110a;--panel-2:#341a10;--border:#59311f;--border-soft:#3e2317;--text:#fff6f1;--text-dim:#e2cfc7;--text-faint:#b99c90;--accent:#f2612c;--accent-dark:#c54515;--accent-light:#ff8a5c;--on-accent:#1b0c06;}
+  html:is([data-theme="graphite"],[data-theme="bande"],[data-theme="petrole"],[data-theme="braise"]) body{background:var(--bg);}
+  html[data-theme="bande"] :is(.submit-btn,.qt-btn){color:#fff;}
+  html[data-theme="petrole"] :is(.submit-btn.long,.submit-btn.short,.qt-btn){color:#0f2b2e;}
+
+  /* ---- choix du style (bouton palette) ---- */
+  .theme-popover.has-terms{width:404px;max-width:calc(100vw - 24px);}
+  .ts-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px;}
+  .ts-opt{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border:1px solid var(--border-soft);border-radius:10px;background:var(--bg-raised);color:var(--text);text-align:left;cursor:pointer;font:inherit;}
+  .ts-opt:hover{border-color:var(--border);} .ts-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+  .ts-opt svg{display:block;width:66px;height:42px;border-radius:4px;}
+  .ts-opt b{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;} .ts-opt span{display:block;font-size:11.5px;line-height:1.3;color:var(--text-dim);margin-top:2px;}
+  .ts-opt em{font:600 9.5px var(--sans);padding:1px 5px;border-radius:4px;background:var(--gold);color:#1a1405;}
+  html[data-theme="bande"] .ts-opt em{color:#fff;}
+  .ts-note{position:fixed;left:calc(var(--sb-w) + 18px);bottom:18px;z-index:46;width:372px;padding:16px 18px;border-radius:12px;background:var(--panel-2);border:1px solid var(--border);box-shadow:0 20px 50px -12px rgba(0,0,0,.6);color:var(--text);}
+  .ts-note b{font-size:15.5px;} .ts-note p{margin:5px 0 13px;font-size:13.5px;line-height:1.45;color:var(--text-dim);}
+  .ts-note div{display:flex;gap:8px;flex-wrap:wrap;} .ts-note button{height:36px;padding:0 13px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text);font:600 13px var(--sans);cursor:pointer;}
+  .ts-note button:first-child{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .tx-tabs,.tx-strip,.sc-root{display:none;}
+
+  @media (min-width:1081px){
+    /* ---- socle commun : une page sans défilement, sans cartes ---- */
+    html.tx header.topbar{min-height:52px;padding:6px 18px;background:var(--bg);backdrop-filter:none;}
+    html.tx main{max-width:none;padding:0;}
+    html.tx :is(.app-version-tag,.feedback-fab){display:none;}
+    html.tx nav.tabs.sb-nav button.sb-feedback{display:flex;}
+    html.tx #view-terminal{height:calc(100vh - var(--tx-top,52px));min-height:560px;}
+    html.tx #view-terminal .terminal-grid{height:100%;display:grid;gap:1px;background:var(--border-soft);align-items:stretch;}
+    html.tx #view-terminal :is(.widget-col,#widget-free-layer){display:contents;}
+    html.tx #view-terminal .col-resizer, html.tx #view-terminal .wz-grip, html.tx #view-terminal .wz-size-badge{display:none !important;}
+    html.tx #view-terminal .card.widget:not(.chart-fs){
+      position:relative !important;left:auto !important;top:auto !important;width:auto !important;height:auto !important;min-height:0;min-width:0;margin:0 !important;
+      border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:12px 16px;overflow:hidden;display:none !important;}
+    html.tx #view-terminal .card.widget.tx-on:not(.chart-fs){display:flex !important;}
+    html.tx #view-terminal .card.widget:not(.chart-fs) > .widget-body{overflow-y:auto !important;overflow-x:hidden;height:auto !important;max-height:none !important;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+    html.tx #view-terminal .card.widget:not(.chart-fs):not([data-widget="ticket"]) > .widget-head{display:none;}
+    html.tx #view-terminal .widget[data-widget="ticket"] > .widget-head{cursor:default;margin-bottom:10px;}
+    html.tx #view-terminal .widget[data-widget="ticket"] > .widget-head :is(.widget-grip,.widget-free-toggle,.widget-hide){display:none;}
+
+    /* graphique */
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs){grid-area:chart;padding:10px 0 0 16px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) > .widget-body{display:flex;flex-direction:column;overflow:hidden !important;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) > .widget-head{display:block !important;position:absolute;right:14px;top:12px;margin:0;z-index:3;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) > .widget-head > :not(#chart-fs-btn){display:none !important;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) :is(#chart-svg,#tv-chart-wrap){flex:1 1 auto;height:auto !important;min-height:0 !important;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-head{flex-wrap:nowrap;justify-content:flex-start;gap:18px;padding-right:58px;margin-bottom:8px;min-height:36px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .price-big{order:2;font-size:22px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-qt{order:3;margin-left:auto;flex:none;display:flex;flex-direction:row;align-items:center;gap:10px;flex-basis:auto;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .qt-meta{display:none;}
+    html:is(.tx-echelle,.tx-bande) #view-terminal .widget[data-widget="chart"]:not(.chart-fs) :is(.name-big,.qt-sub){display:none;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-controls{justify-content:flex-start;gap:8px 12px;padding-right:14px;margin-bottom:6px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .tf-seg{order:1;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) #chart-source-seg{order:2;margin-left:auto !important;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) #chart-source-seg button{padding:6px;font-size:12px;min-height:0;height:32px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) #chart-source-seg{gap:3px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .tf-seg{gap:1px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .tf-seg button{padding:5px 6px;} html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-ind-btn em{display:none;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-ind-btn{height:32px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-controls{gap:8px;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-ind{order:3;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .mt-tools-btn{order:4;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--border);background:var(--bg-raised);color:var(--text-dim);font:600 12px var(--sans);cursor:pointer;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .mt-tools-btn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) :is(.chart-zoom-seg,.candle-theme-switch,.draw-seg){order:5;}
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs):not(.mt-tools) :is(.chart-zoom-seg,.candle-theme-switch,.draw-seg){display:none;}
+
+    html.tx-echelle #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .src-chip{display:none;} /* déjà affichée au-dessus du carnet */
+    /* marchés */
+    html.tx #view-terminal .widget[data-widget="watchlist"]{grid-area:wl;padding:12px 0 0 !important;}
+    html.tx #view-terminal .widget[data-widget="watchlist"] > .widget-body{display:flex;flex-direction:column;overflow:hidden !important;}
+    html.tx #view-terminal .wl-tools{padding:0 12px;} html.tx #view-terminal #market-status{padding:0 12px;margin:0 !important;} html.tx #view-terminal #market-status:empty{display:none;}
+    html.tx #view-terminal .watchlist{flex:1 1 0;min-height:0;max-height:none;gap:0;}
+    html.tx #view-terminal .wl-row{grid-template-columns:18px minmax(0,1fr) auto;gap:9px;padding:7px 14px;min-height:46px;border:0;border-radius:0;background:none;box-shadow:none;}
+    html.tx #view-terminal .wl-row :is(.wl-grip,canvas){display:none;}
+    html.tx #view-terminal .wl-row:hover{background:var(--bg-raised);}
+    html.tx #view-terminal .wl-row.selected{background:var(--panel-2);box-shadow:inset 3px 0 0 var(--accent);}
+    html.tx #view-terminal .wl-row .sym{font-size:13px;} html.tx #view-terminal .wl-row .name{font-size:11.5px;} html.tx #view-terminal .wl-row .price{font-size:12.5px;} html.tx #view-terminal .wl-row .chg{font-size:11.5px;}
+
+    /* ticket : le bouton reste toujours visible en bas */
+    html.tx #view-terminal .widget[data-widget="ticket"]{grid-area:tk;}
+    html.tx #view-terminal .widget[data-widget="ticket"] > .widget-body{display:flex;flex-direction:column;}
+    html.tx #view-terminal .widget[data-widget="ticket"] > .widget-body > *{flex:none;}
+    html.tx #view-terminal #ticket-msg{order:1;margin:8px 0;} html.tx #view-terminal #submit-order{order:2;position:sticky;bottom:0;margin-top:auto;z-index:2;box-shadow:0 22px 0 12px var(--tx-tk,var(--bg));}
+    html.tx #view-terminal .ticket .tk-block{border:0;background:none;padding:10px 0 12px;border-radius:0;border-top:1px solid var(--border-soft);margin:0;box-shadow:none;}
+    html.tx #view-terminal .ticket .tk-sum{border:0;border-top:1px solid var(--border-soft);background:none;border-radius:0;padding:12px 0;box-shadow:none;}
+    html.tx #view-terminal .ticket .tk-hint{display:none;}
+    html.tx #view-terminal .ticket .tk-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 10px;} html.tx #view-terminal .ticket .tk-duo .field-row{margin:0;} html.tx #view-terminal .ticket .tk-duo .seg button{padding-left:4px;padding-right:4px;font-size:12px;}
+    html.tx #view-terminal .ticket .tk-side{margin-bottom:10px;} html.tx #view-terminal .ticket .tk-side button{min-height:0;height:40px;padding:0;}
+    html.tx #view-terminal .ticket .field-row{margin-bottom:0;} html.tx #view-terminal .ticket .tk-prev:not(:has(:not(:empty))){display:none;}
+    html.tx #view-terminal .ticket .tk-stats{display:grid !important;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr)) !important;} html.tx #view-terminal .ticket .tk-stat .v{font-size:12px;} html.tx #view-terminal .ticket .tk-stat-liq{grid-column:auto;} html.tx #view-terminal .ticket .tk-stat .k{font-size:11px;white-space:nowrap;}
+
+    /* bas d'écran : onglets puis un seul widget, sur toute la largeur */
+    html.tx .tx-tabs{grid-area:tabs;display:flex;align-items:stretch;gap:4px;padding:0 10px;background:var(--bg);overflow-x:auto;scrollbar-width:none;}
+    .tx-tabs button{flex:none;padding:0 10px;border:0;background:none;color:var(--text-dim);font:500 13.5px var(--sans);cursor:pointer;box-shadow:none;}
+    .tx-tabs button:hover{color:var(--text);} .tx-tabs button.on{color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent);} .tx-tabs button i{font:600 11.5px var(--mono);margin-left:6px;color:var(--text-faint);}
+    html.tx #view-terminal .tx-dock{grid-area:dock;padding:4px 16px 8px !important;}
+    html.tx .tx-dock .acct-summary{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;}
+    html.tx .tx-dock .acct-summary .cell{border:0;border-radius:0;background:none;padding:10px 4px;border-bottom:1px solid var(--border-soft);}
+    html.tx .tx-dock .pos-card{display:flex;align-items:center;gap:18px;padding:8px 0;margin:0;border:0;border-bottom:1px solid var(--border-soft);border-radius:0;background:none;box-shadow:none;flex-wrap:wrap;}
+    html.tx .tx-dock .pos-head, html.tx .tx-dock .pend-head{display:contents;}
+    html.tx .tx-dock .pos-id{order:1;flex:0 0 184px;flex-wrap:nowrap;} html.tx .tx-dock .pos-pnl{order:3;flex:0 0 92px;}
+    html.tx .tx-dock .pos-grid{order:2;flex:1 1 0;min-width:0;margin:0;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px 12px;}
+    html.tx .tx-dock .pos-v2 .pos-grid > div:is(:nth-child(4),:nth-child(9)){display:none;}
+    @container wbody (max-width:1240px){ html.tx .tx-dock .pos-v2 .pos-grid > div:nth-child(5){display:none;} }
+    @container wbody (max-width:1180px){ html.tx .tx-dock .pos-v2 .pos-grid > div:is(:nth-child(7),:nth-child(8)){display:none;} }
+    @container wbody (max-width:740px){ html.tx .tx-dock .pos-v2 .pos-grid > div:is(:nth-child(1),:nth-child(3)){display:none;} html.tx .tx-dock .pos-id{flex-basis:156px;} html.tx .tx-dock .pos-card{gap:10px;} html.tx .tx-dock .pos-tools .pos-tpsl{padding:7px 7px;} html.tx .tx-dock .pos-close-main span{display:none;} }
+    @container wbody (max-width:640px){ html.tx .tx-dock .pos-badge.mode{display:none;} html.tx .tx-dock .pos-id{flex-basis:92px;} }
+    html.tx .tx-dock .pos-warn{order:5;margin:0;} html.tx .tx-dock .pos-bar{order:4;margin:0;flex:none;} html.tx .tx-dock .pos-lbl{display:none;} html.tx .tx-dock .pos-tools .pos-tpsl{padding:7px 10px;}
+    html.tx .tx-dock .pend-card{padding:8px 0;} html.tx .tx-dock .pend-actions{order:4;margin:0;} html.tx .tx-dock .pending-edit-row{order:6;flex:1 0 100%;} html.tx .tx-dock .pending-edit-row[hidden]{display:none;}
+    html.tx .tx-dock .first-trade-empty{border:0;background:none;padding:12px 0;} html.tx .tx-dock .hist-row{padding:8px 0;font-size:13px;} html.tx .tx-dock .hist-row-sub{font-size:11.5px;} html.tx .tx-dock .sessions-list{display:flex;gap:10px;}
+    html.tx .tx-dock :is(.watchlist,#history-list,.lad-rows){max-height:none;}
+
+    /* ---- Pupitre ---- */
+    html.tx-pupitre #view-terminal .terminal-grid{grid-template-columns:222px minmax(0,1fr) 304px !important;grid-template-rows:minmax(0,1fr) 40px clamp(150px,22vh,230px);grid-template-areas:"wl chart tk" "tabs tabs tk" "dock dock tk";}
+
+    /* ---- Bande : téléscripteur, feuilles blanches, ticket à détacher ---- */
+    html.tx-bande #view-terminal .terminal-grid{background:none;gap:20px 24px;padding:0 24px 20px;grid-template-columns:minmax(0,1fr) 262px 332px !important;grid-template-rows:74px minmax(0,1fr) 22px clamp(130px,19vh,190px);grid-template-areas:"strip strip strip" "chart chart tk" "tabs wl tk" "dock wl tk";}
+    html.tx-bande #view-terminal .terminal-grid .card.widget[data-widget="chart"]:not(.chart-fs){background:var(--panel);box-shadow:var(--shadow-card);padding-left:20px;}
+    html.tx-bande .tx-tabs{padding:0;background:none;gap:18px;} html.tx-bande .tx-tabs button{padding:0;} html.tx-bande #view-terminal .tx-dock{padding:0 !important;margin-top:-12px !important;}
+    html.tx-bande #view-terminal .widget[data-widget="watchlist"]{padding:0 !important;} html.tx-bande #view-terminal .wl-cats{display:none;} html.tx-bande #view-terminal .wl-tools{padding:0;} html.tx-bande #view-terminal .wl-row{padding:6px 8px;min-height:40px;border-bottom:1px solid var(--border-soft);} html.tx-bande #view-terminal .wl-row.selected{background:var(--panel);}
+    html.tx-bande #view-terminal .terminal-grid .card.widget[data-widget="ticket"]:not(.chart-fs){--tx-tk:var(--panel);background:var(--panel);padding:18px 20px 22px;margin-bottom:0 !important;
+      -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 7px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 7px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat;}
+    html.tx-bande #view-terminal .ticket .tk-sum{border-top:2.5px dashed #a9b2b5;} html.tx-bande #view-terminal .ticket > .widget-head h3{font-size:19px;}
+    html.tx-bande #view-terminal .ticket :is(.seg,.seg button,.submit-btn,input:not([type="range"])){border-radius:0;}
+    html.tx-bande .tx-strip{grid-area:strip;display:block;position:relative;margin:0 -24px;overflow:hidden;background:#fff;box-shadow:0 4px 0 #c6cdce;font-family:'Martian Mono',var(--mono);}
+    html.tx-bande .tx-strip::before, html.tx-bande .tx-strip::after{content:"";position:absolute;left:0;right:0;height:16px;background:radial-gradient(circle at 10px 50%,#dfe4e4 3.2px,transparent 3.6px) 0 0/20px 100%;}
+    html.tx-bande .tx-strip::before{top:0;} html.tx-bande .tx-strip::after{bottom:0;}
+    html.tx-bande .tx-strip > div{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;width:max-content;animation:txTape 90s linear infinite;} html.tx-bande .tx-strip:hover > div{animation-play-state:paused;}
+    html.tx-bande .tx-strip button{display:flex;align-items:baseline;gap:9px;padding:0 17px;border:0;background:none;color:#15171a;font:500 14.5px 'Martian Mono',var(--mono);letter-spacing:-.02em;cursor:pointer;white-space:nowrap;} html.tx-bande .tx-strip b{font-weight:700;} html.tx-bande .tx-strip small{font-size:11.5px;}
+    @keyframes txTape{to{transform:translateX(-50%);}}
+
+    /* ---- Échelle : l'order flow au centre ---- */
+    html.tx-echelle #view-terminal .terminal-grid{grid-template-columns:minmax(0,1fr) 438px 292px !important;grid-template-rows:46px minmax(0,1fr) 40px clamp(130px,19vh,200px);grid-template-areas:"strip strip strip" "chart dom tk" "tabs dom tk" "dock dom tk";}
+    html.tx-echelle #view-terminal .terminal-grid .card.widget[data-widget="dom"]:not(.chart-fs){grid-area:dom;background:var(--panel);padding:12px 10px 8px;}
+    html.tx-echelle #view-terminal .widget[data-widget="dom"] > .widget-body, html.tx-echelle #view-terminal #dom-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden !important;}
+    html.tx-echelle #view-terminal .lad-rows{flex:1 1 0;height:auto;min-height:0;} html.tx-echelle #view-terminal .lad-cell i{opacity:.42;}
+    html.tx-echelle .tx-strip{grid-area:strip;display:block;overflow-x:auto;scrollbar-width:none;background:var(--panel);}
+    html.tx-echelle .tx-strip > div{display:flex;height:100%;width:max-content;padding:0 8px;} html.tx-echelle .tx-strip > div > [data-copy]{display:none;}
+    html.tx-echelle .tx-strip button{display:flex;align-items:center;gap:8px;padding:0 13px;border:0;background:none;color:var(--text);font:500 12.5px var(--mono);cursor:pointer;white-space:nowrap;} html.tx-echelle .tx-strip button b{font:600 13.5px var(--sans);} html.tx-echelle .tx-strip button span{display:none;} html.tx-echelle .tx-strip button.on{box-shadow:inset 0 -3px 0 var(--accent);}
+
+    /* ---- Scène : plein écran orange ---- */
+    html.tx-scene #view-terminal .terminal-grid{position:relative;gap:0;background:#f2612c;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) 104px;grid-template-areas:"chart" "bar";}
+    html.tx-scene #view-terminal .terminal-grid .card.widget[data-widget="chart"]:not(.chart-fs){--bg:#f2612c;--panel:#f2612c;--panel-2:#ff7a47;--bg-raised:#ff7a47;--border:#1b0c06;--border-soft:#de5422;--text:#1b0c06;--text-dim:#1b0c06;--text-faint:#4a1d0c;--accent:#1b0c06;--on-accent:#fff;--long:#ffffff;--short:#1b0c06;background:#f2612c;color:#1b0c06;padding:0;}
+    html.tx-scene #view-terminal .widget[data-widget="chart"]:not(.chart-fs) :is(.chart-head,.chart-controls,.widget-head){display:none !important;}
+    html.tx-scene #view-terminal .widget[data-widget="chart"]:not(.chart-fs) > .widget-body{padding-top:clamp(120px,19vh,180px);}
+    html.tx-scene .sc-root{display:contents;} html.tx-scene .tx-tabs{display:none;}
+    .sc-top{grid-area:chart;z-index:4;align-self:start;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding:22px 34px 0;pointer-events:none;color:#1b0c06;font-family:Archivo,var(--sans);}
+    .sc-top span{font-size:18px;font-weight:500;} .sc-top strong{display:block;font-size:clamp(64px,10.5vh,118px);line-height:1;font-weight:800;font-stretch:78%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;} .sc-top div:last-child{text-align:right;} .sc-top div:last-child strong{color:#fff;} .sc-top > div{min-width:0;} .sc-top div:last-child strong.neg{color:#1b0c06;}
+    .sc-bar{grid-area:bar;z-index:4;display:flex;align-items:center;gap:26px;padding:0 34px;background:#1b0c06;color:#fff;font-family:Archivo,var(--sans);}
+    .sc-bar button{border:0;background:none;color:#fff;font:inherit;cursor:pointer;} .sc-sym{display:flex;align-items:center;gap:10px;font-size:24px !important;font-weight:700 !important;height:56px;}
+    .sc-sym svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;} .sc-tf{display:flex;gap:4px;} .sc-tf button{height:44px;min-width:42px;padding:0 8px;font-size:16px;color:#e2cfc7;} .sc-tf button.on{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #f2612c;}
+    .sc-info{display:flex;gap:30px;margin-left:auto;} .sc-info button{white-space:nowrap;text-align:left;font-size:14px;color:#e2cfc7;padding:6px 0;line-height:1.3;} .sc-info b{display:block;font-size:20px;color:#fff;font-weight:700;}
+    .sc-bar .sc-go{height:64px;width:168px;font-size:22px;font-weight:800;} .sc-bar .sc-go.l{background:#fff;color:#1b0c06;} .sc-bar .sc-go.s{background:#f2612c;color:#1b0c06;} .sc-bar .sc-x{height:64px;padding:0 20px;border:2px solid #fff;font-weight:700;font-size:16px;} .sc-x[hidden]{display:none;}
+    html.tx-scene #view-terminal .card.widget.tx-pop{position:absolute !important;z-index:8;display:flex !important;grid-area:auto;top:20px !important;bottom:124px;width:360px !important;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:16px !important;}
+    html.tx-scene #view-terminal .tx-pop[data-widget="watchlist"]{left:24px !important;} html.tx-scene #view-terminal .tx-pop:is([data-widget="ticket"],[data-widget="positions"]){left:auto !important;right:24px;}
+  }
+  @media (min-width:1081px) and (max-width:1320px){ html.tx-pupitre #view-terminal .terminal-grid{grid-template-columns:204px minmax(0,1fr) 292px !important;} html.tx-echelle #view-terminal .terminal-grid{grid-template-columns:minmax(0,1fr) 340px 272px !important;} html.tx-bande #view-terminal .terminal-grid{grid-template-columns:minmax(0,1fr) 220px 304px !important;} 
+    html.tx #view-terminal .widget[data-widget="chart"]:not(.chart-fs) :is(.name-big,.qt-sub){display:none;}
+    html.tx-echelle #view-terminal .widget[data-widget="chart"]:not(.chart-fs) .chart-qt{display:none;}
+    html.tx-echelle .lad-grid{grid-template-columns:0 38px 30px minmax(34px,1fr) 0 66px 0 minmax(34px,1fr) 34px 34px;font-size:10px;} html.tx-echelle .lad-grid > span:is(:nth-child(1),:nth-child(5),:nth-child(7)){visibility:hidden;padding:0;} html.tx-echelle .lad-head{letter-spacing:0;font-size:8px;}
+    .sc-info{gap:18px;} .sc-bar{gap:16px;} .sc-bar .sc-go{width:130px;} }
+  @media (prefers-reduced-motion:reduce){ html.tx-bande .tx-strip > div{animation:none;} }
 </style>
 </head>
 <body data-view="terminal">
@@ -7243,9 +7415,11 @@
       <button type="button" class="save-pill" id="save-pill" data-state="saved" data-icon="✓">✓ Enregistré</button>
     </div>
     <div class="tb-actions">
-      <button type="button" class="tb-icon-btn" id="theme-popover-btn" title="Thème" aria-haspopup="true"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></button>
-      <div class="theme-popover" id="theme-popover" hidden>
-        <div class="widget-panel-title">Thème</div>
+      <button type="button" class="tb-icon-btn" id="theme-popover-btn" title="Style et couleurs" aria-haspopup="true"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></button>
+      <div class="theme-popover has-terms" id="theme-popover" hidden>
+        <div class="widget-panel-title">Style du terminal</div>
+        <div class="ts-list" id="ts-list"></div>
+        <div class="widget-panel-title">Couleurs</div>
         <div class="theme-switch" id="theme-switch" role="group" aria-label="Thème">
           <button type="button" class="theme-dot" data-theme-choice="ember" title="Ember" style="--dot:#E8552B"></button>
           <button type="button" class="theme-dot" data-theme-choice="sage"  title="Sage"  style="--dot:#3E5C4B"></button>
@@ -8286,7 +8460,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4040 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4050 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -9204,6 +9378,7 @@ function setBeginnerMode(on){
   on = !!on;
   const was = easyOn();
   document.documentElement.classList.toggle("pt-beginner", on);
+  setTimeout(termApply, 0);
   try{ localStorage.setItem("paperTapeBeginner", on ? "1" : "0"); }catch(e){}
   const b = document.getElementById("beginner-btn"); if (b) b.setAttribute("aria-pressed", String(on));
   clearInterval(EZ.timer);
@@ -13848,6 +14023,12 @@ const CANDLE_THEMES = {
 };
 let candleTheme = "classic";
 function candleColors(){
+  const th = document.documentElement.dataset.theme;
+  if (candleTheme==="classic"){
+    if (document.documentElement.classList.contains("tx-scene")) return {up:"#ffffff", down:"#1b0c06", upFill:"#ffffff", downFill:"#1b0c06"};
+    if (th==="petrole") return {up:"#7fdcb8", down:"#ff9f8a", upFill:"#7fdcb8", downFill:"#ff9f8a"};
+    if (th==="bande"){ const w = document.documentElement.classList.contains("tx-bande") ? "#ffffff" : "#dfe4e4"; return {up:"#15171a", down:"#15171a", upFill:w, downFill:"#15171a"}; }
+  }
   if (candleTheme==="mono"){
     const pal = chartPalette(); // couleurs du thème en cache
     const text = pal.strong || "#e7ecf3";
@@ -14552,6 +14733,7 @@ function chartPalette(){
   chartPalCache = {grid:g("--border-soft","#2d2820"), axis:g("--text-faint","#8a8072"), text:g("--text-dim","#c9bfa9"),
     strong:g("--text","#fbf7f0"), bg:g("--panel","#211d18"), warn:g("--warn","#e3ac4b"), accent:g("--accent","#e8552b"),
     page:g("--bg","#0a0d12")};
+  if (document.documentElement.classList.contains("tx-scene")) chartPalCache = {grid:"#e25624", axis:"#1b0c06", text:"#1b0c06", strong:"#1b0c06", bg:"#f2612c", warn:"#1b0c06", accent:"#1b0c06", page:"#f2612c"};
   if (!chartPalette.__obs){
     chartPalette.__obs = true;
     const reset = ()=>{ chartPalCache = null; };
@@ -19990,7 +20172,7 @@ function updateChart(forceDuringDrag){
   // Plusieurs indicateurs sous le graphique : la zone grandit (si la carte
   // n'a pas une hauteur fixe) pour que les bougies gardent leur place.
   { const nP = tpoOn() ? 0 : ["rsi","macd","stoch","atr","obv","cvd"].filter(k=>chartInd[k]).length;
-    const fixedBox = svg.closest(".chart-fs") || (svg.closest(".has-h") && window.innerWidth>720);
+    const fixedBox = svg.closest(".chart-fs") || (svg.closest(".has-h") && window.innerWidth>720) || document.documentElement.classList.contains("tx");
     const mh = (!fixedBox && nP>1) ? (230 + (nP-1)*64)+"px" : "";
     if (svg.style.minHeight !== mh) svg.style.minHeight = mh; }
   // Dessiné à la taille réelle de la boîte (1 unité = 1 px). Taille suivie par
@@ -35833,7 +36015,7 @@ function ivcMount(){
   const rate = INVEST_TV_RATE_LABEL[tv];
   note.innerHTML = a.src.bond ? 'Une obligation seule n\'a pas de graphique de prix public : le graphique montre le <b>'+escapeHtml(rate || "taux de référence")+'</b>'+(a.src.bond.spread ? ' (l\'obligation '+escapeHtml(a.name.split(" ")[0])+' rapporte environ '+a.src.bond.spread.toLocaleString("fr-FR")+' point de plus)' : '')+'. Quand ce taux monte, le prix de l\'obligation baisse, et inversement. Son prix calculé est dans sa fiche.'
     : 'Graphique TradingView ('+escapeHtml(tv||"")+'), en différé de 15 min pour certaines Bourses. Le prix des ordres reste celui affiché à droite de la liste.';
-  const theme = document.documentElement.dataset.theme==="ink" ? "light" : "dark";
+  const theme = /^(ink|bande)$/.test(document.documentElement.dataset.theme) ? "light" : "dark";
   const key = tv+"|"+theme;
   if (ivcLoaded===key && wrap.querySelector(".tradingview-widget-container")) return;
   ivcLoaded = key;
@@ -36679,6 +36861,198 @@ function initPhoneTerminal(){
   if (fb) fb.addEventListener("click", ()=>{ if (typeof window.closeShellDrawer==="function") window.closeShellDrawer(); openFeedbackModal(); });
 }
 
+/* ============================= STYLES DU TERMINAL (v4050) =============================
+   Cinq façons de ranger les mêmes widgets, choisies dans le bouton palette.
+   « classique » ne touche à rien : disposition, tailles et thème d'avant.
+   Les autres posent html.tx + html.tx-<style> (voir le bloc CSS du même nom),
+   seulement sur ordinateur, sur la page Terminal, hors mode débutant, compète
+   et graphiques intégrés. Rien de la disposition classique n'est réécrit. */
+const TERM_KEY = "paperTapeTermStyle", TERM_OWN = "paperTapeTermOwnTheme", TERM_SEEN = "paperTapeTermSeen", TERM_DOCK = "paperTapeTermDock";
+const TERM_STYLES = {
+  pupitre:  {t:"Pupitre",   d:"Tout à l'écran, sans défiler", theme:"graphite", c:["#111214","#2b2e33","#f2672f","#35c08e"]},
+  classique:{t:"Classique", d:"L'ancien terminal, blocs à déplacer", theme:null, c:["#12110f","#26231e","#e8552b","#31c882"]},
+  bande:    {t:"Bande",     d:"Papier clair, téléscripteur", theme:"bande", plus:true, c:["#dfe4e4","#ffffff","#c23f12","#15171a"]},
+  echelle:  {t:"Échelle",   d:"Order flow, carnet au centre", theme:"petrole", plus:true, c:["#0f2b2e","#1c4346","#ecf4f2","#7fdcb8"]},
+  scene:    {t:"Scène",     d:"Plein écran, pour les lives", theme:"braise", plus:true, c:["#f2612c","#1b0c06","#ffffff","#1b0c06"]},
+};
+const TERM_DOCKS = [["positions","Positions"],["pending","Ordres"],["history","Historique"],["performance","Performance"],["account","Compte"],["dom","Carnet",1],["poscalc","Calculateur",1],["econcal","Calendrier",1],["sessions","Sessions"]];
+let termTimer = 0, termPop = null;
+function termGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function termPut(k, v){ try{ if (v==null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+function termAllowed(s){ return !TERM_STYLES[s].plus || isEdbPlus() || !!state.isAdmin; }
+// Sans choix enregistré : Pupitre, sauf pour ceux qui avaient déjà déplacé,
+// masqué ou redimensionné leurs blocs (ils gardent leur terminal).
+function termCustomised(){ return [WIDGET_LAYOUT_KEY, WIDGET_HEIGHT_KEY, WIDGET_FREE_KEY].some(k=>{ const v = termGet(k); return v && v!=="{}" && v!=="[]" && v!=="null"; }); }
+function termStyle(){
+  const s = termGet(TERM_KEY);
+  if (!TERM_STYLES[s]) return termCustomised() ? "classique" : "pupitre";
+  return termAllowed(s) ? s : "pupitre"; // adhésion terminée : le choix reste enregistré
+}
+// Couleurs du style, sauf si un membre EDB+ a choisi les siennes ensuite.
+function termTheme(){
+  if (termGet(TERM_OWN)==="1" && canPickTheme()) return null;
+  return TERM_STYLES[termStyle()].theme;
+}
+function termWanted(){
+  const h = document.documentElement;
+  return termStyle()!=="classique" && window.innerWidth>1080 && document.body.dataset.view==="terminal" && !h.classList.contains("pt-beginner") && !window.PT_EMBED && !document.body.classList.contains("cl-lock");
+}
+function termDocks(){ const s = termStyle(); return TERM_DOCKS.filter(d=>(!d[2] || isEdbPlus()) && !(d[0]==="dom" && s==="echelle")); }
+function termDom(){
+  const g = document.querySelector("#view-terminal .terminal-grid"); if (!g || g.querySelector(".tx-tabs")) return;
+  const tabs = document.createElement("div"); tabs.className = "tx-tabs"; tabs.setAttribute("role", "tablist");
+  tabs.addEventListener("click", e=>{ const b = e.target.closest("[data-tx-dock]"); if (b){ termPut(TERM_DOCK, b.dataset.txDock); termApply(); } });
+  const strip = document.createElement("div"); strip.className = "tx-strip"; strip.setAttribute("aria-label", "Cours des marchés"); strip.innerHTML = "<div></div>";
+  strip.addEventListener("click", e=>{ const b = e.target.closest("[data-tx-sym]"); if (b){ selectSymbol(b.dataset.txSym); termTick(); } });
+  const sc = document.createElement("div"); sc.className = "sc-root";
+  sc.innerHTML = '<div class="sc-top"><div><span id="sc-name"></span><strong id="sc-px"></strong></div><div><span id="sc-pos"></span><strong id="sc-pnl"></strong></div></div>'+
+    '<div class="sc-bar"><button type="button" class="sc-sym" data-sc="watchlist"><b id="sc-sym"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>'+
+    '<div class="sc-tf">'+["1m","5m","15m","1h","4h"].map(t=>'<button type="button" data-sc-tf="'+t+'">'+t+'</button>').join("")+'</div>'+
+    '<div class="sc-info"><button type="button" data-sc="ticket">Marge et levier<b id="sc-lev"></b></button><button type="button" data-sc="positions">Positions<b id="sc-npos"></b></button><button type="button" data-sc="positions">Équité<b id="sc-eq"></b></button></div>'+
+    '<button type="button" class="sc-x" id="sc-close" hidden>Fermer</button><button type="button" class="sc-go l" data-sc-go="long">Long</button><button type="button" class="sc-go s" data-sc-go="short">Short</button></div>';
+  sc.addEventListener("click", e=>{
+    const p = e.target.closest("[data-sc]"), t = e.target.closest("[data-sc-tf]"), go = e.target.closest("[data-sc-go]");
+    if (p){ termPop = termPop===p.dataset.sc ? null : p.dataset.sc; termApply(); }
+    else if (t){ const b = document.querySelector('#tf-seg button[data-tf="'+t.dataset.scTf+'"]'); if (b) b.click(); termTick(); }
+    else if (go){ chartQuickTrade(go.dataset.scGo); termTick(); }
+    else if (e.target.closest("#sc-close")){ state.positions.filter(x=>x.symbol===selectedSymbol).map(x=>x.id).forEach(id=>closePosition(id, "closed")); termTick(); }
+  });
+  g.append(tabs, strip, sc);
+  const wl = widgetEl("watchlist");
+  if (wl) wl.addEventListener("click", e=>{ if (termPop==="watchlist" && e.target.closest(".wl-row")){ termPop = null; setTimeout(termApply, 0); } });
+  document.addEventListener("keydown", e=>{ if (e.key==="Escape" && termPop){ termPop = null; termApply(); } });
+}
+function termTop(){ // hauteur prise par l'en-tête et les bandeaux au-dessus du terminal
+  const m = document.querySelector("#app > main"); if (!m) return;
+  const v = Math.round(m.getBoundingClientRect().top + window.scrollY)+"px", h = document.documentElement;
+  if (h.style.getPropertyValue("--tx-top")!==v) h.style.setProperty("--tx-top", v);
+}
+function termTick(){
+  const h = document.documentElement; if (!h.classList.contains("tx")) return;
+  const s = termStyle(); termTop();
+  const cnt = {positions:state.positions.length, pending:state.pendingOrders.length};
+  document.querySelectorAll(".tx-tabs [data-tx-dock]").forEach(b=>{ const n = cnt[b.dataset.txDock], i = b.querySelector("i"); if (i && i.textContent!==String(n||"")) i.textContent = n||""; });
+  if (s==="bande" || s==="echelle"){
+    const box = document.querySelector(".tx-strip > div"), rows = [...document.querySelectorAll("#watchlist .wl-row")].map(r=>({s:r.dataset.symbol, p:(r.querySelector(".price")||{}).textContent||"", c:(r.querySelector(".chg")||{}).textContent||""})).filter(r=>/\d/.test(r.p));
+    const key = rows.map(r=>r.s).join();
+    if (box && box.dataset.k!==key){
+      box.dataset.k = key;
+      const one = copy=>rows.map(r=>'<button type="button" data-tx-sym="'+escapeHtml(r.s)+'"'+(copy ? ' data-copy tabindex="-1" aria-hidden="true"' : '')+'><b>'+escapeHtml(r.s)+'</b><span></span><small></small></button>').join("");
+      box.innerHTML = one(false)+one(true);
+    }
+    const M = new Map(rows.map(r=>[r.s, r]));
+    if (box) box.querySelectorAll("[data-tx-sym]").forEach(b=>{
+      const r = M.get(b.dataset.txSym); if (!r) return; const dn = /^\s*[-−]/.test(r.c), sm = b.lastElementChild, sp = b.children[1], c = (s==="bande" ? (dn ? "▼ " : "▲ ") : "")+r.c;
+      if (sp.textContent!==r.p) sp.textContent = r.p;
+      if (sm.textContent!==c){ sm.textContent = c; sm.className = s==="echelle" ? (dn ? "down" : "up") : ""; }
+      b.classList.toggle("on", r.s===selectedSymbol);
+    });
+  }
+  if (s==="scene"){
+    const set = (id, v)=>{ const e = document.getElementById(id); if (e && e.textContent!==v) e.textContent = v; };
+    const a = ASSETS.find(x=>x.symbol===selectedSymbol) || {}, P = state.positions.filter(x=>x.symbol===selectedSymbol), pnl = P.reduce((t, x)=>t+posUnrealized(x), 0);
+    set("sc-name", (a.name||selectedSymbol)+" · "+currentTimeframe); set("sc-sym", selectedSymbol); { const m = market[selectedSymbol], x = m && m.last; set("sc-px", x>0 ? (x>=1000 ? fmtMoney(Math.round(x)).replace(/\.00$/, "") : fmtPrice(x, a.decimals)) : "—"); }
+    set("sc-pos", P.length ? P.map(x=>(x.side==="long" ? "Long" : "Short")+" x"+fmtLev(x.leverage)+" depuis "+fmtPrice(x.entryPrice, a.decimals)).slice(0, 2).join(" · ") : "Aucune position");
+    set("sc-pnl", P.length ? (Math.abs(pnl)>=100 ? fmtMoneySigned(Math.round(pnl)).replace(/\.00$/, "") : fmtMoneySigned(pnl)) : ""); document.getElementById("sc-pnl").classList.toggle("neg", pnl<0);
+    set("sc-lev", chartTicketSummary() ? (document.getElementById("size-input").value||"0")+({margin:" $",units:" "+selectedSymbol}[sizeUnitName()]||" $")+" · x"+fmtLev(leverage) : "x"+fmtLev(leverage));
+    set("sc-npos", String(state.positions.length)); set("sc-eq", (document.getElementById("strip-equity")||{}).textContent||"");
+    document.getElementById("sc-close").hidden = !P.length;
+    document.querySelectorAll("[data-sc-tf]").forEach(b=>b.classList.toggle("on", b.dataset.scTf===currentTimeframe));
+  }
+}
+function sizeUnitName(){ const b = document.querySelector(".unit-toggle button.active"); return b ? b.id.replace("unit-", "") : "margin"; }
+let termBusy = false;
+function termApply(){
+  if (termBusy || typeof state==="undefined") return;
+  termBusy = true;
+  try{
+    const h = document.documentElement, on = termWanted(), was = h.classList.contains("tx"), s = termStyle();
+    if (on) termDom();
+    if (on || was){
+      h.classList.toggle("tx", on); h.classList.toggle("tx-wide", on && window.innerWidth>=1500);
+      Object.keys(TERM_STYLES).forEach(k=>h.classList.toggle("tx-"+k, on && k===s));
+    }
+    if (on){
+      const docks = termDocks(), want = termGet(TERM_DOCK), dock = docks.some(d=>d[0]===want) ? want : "positions";
+      const show = s==="scene" ? ["chart"].concat(termPop || []) : ["chart","ticket","watchlist",dock].concat(s==="echelle" && isEdbPlus() ? ["dom"] : []).filter(x=>!(s==="echelle" && x==="watchlist"));
+      WIDGET_DEFS.forEach(w=>{ const el = widgetEl(w.id); if (!el) return;
+        const v = show.indexOf(w.id)>=0;
+        el.classList.toggle("tx-on", v); el.classList.toggle("tx-dock", s!=="scene" && w.id===dock); el.classList.toggle("tx-pop", s==="scene" && w.id===termPop);
+        if (v) el.hidden = false; else if (w.id==="dom") el.hidden = true; // carnet caché = flux coupé
+      });
+      const tabs = document.querySelector(".tx-tabs"), key = docks.map(d=>d[0]).join()+"|"+dock;
+      if (tabs && tabs.dataset.k!==key){ tabs.dataset.k = key; tabs.innerHTML = docks.map(d=>'<button type="button" role="tab" aria-selected="'+(d[0]===dock)+'" class="'+(d[0]===dock ? "on" : "")+'" data-tx-dock="'+d[0]+'">'+d[1]+(d[0]==="positions" || d[0]==="pending" ? "<i></i>" : "")+'</button>').join(""); }
+      if (s==="bande" || s==="scene") termFonts();
+      termTick();
+      if (!termTimer) termTimer = setInterval(termTick, 700);
+    } else if (was){
+      clearInterval(termTimer); termTimer = 0; termPop = null;
+      WIDGET_DEFS.forEach(w=>{ const el = widgetEl(w.id); if (el) el.classList.remove("tx-on", "tx-dock", "tx-pop"); });
+      applyWidgetLayout(loadWidgetLayout()); applyWidgetFreeState(); // la disposition classique, telle qu'elle était
+    }
+    if (on!==was || (on && h.dataset.txLast!==s)){
+      h.dataset.txLast = on ? s : "";
+      refreshDom();
+      const sv = document.getElementById("chart-svg"); if (sv) sv.__box = null;
+      setTimeout(()=>{ try{ updateChart(); }catch(e){} }, 60);
+    }
+  } finally { termBusy = false; }
+}
+function termFonts(){
+  if (document.getElementById("tx-fonts")) return;
+  const l = document.createElement("link"); l.id = "tx-fonts"; l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@500;700&display=swap";
+  document.head.appendChild(l);
+}
+function termSet(s){
+  if (!TERM_STYLES[s]) return;
+  if (!termAllowed(s)){ const pop = document.getElementById("theme-popover"), pb = document.getElementById("theme-popover-btn"); if (pop) pop.hidden = true; if (pb) pb.classList.remove("is-open"); goToEdbPlus(); return; }
+  const prev = termStyle();
+  termPut(TERM_KEY, s); termPut(TERM_OWN, null); termPut(TERM_SEEN, "1"); termPop = null;
+  // Échelle : le footprint s'allume avec elle, et s'éteint si c'est elle qui l'avait allumé.
+  if (s==="echelle" && prev!=="echelle" && isEdbPlus() && !chartInd.fp){ chartInd.fp = true; termPut("paperTapeTermFp", "1"); saveChartInd(); }
+  else if (s!=="echelle" && termGet("paperTapeTermFp")==="1"){ chartInd.fp = false; termPut("paperTapeTermFp", null); saveChartInd(); }
+  document.querySelectorAll('#chart-ind-pop [data-chart-ind="fp"]').forEach(cb=>{ cb.checked = !!chartInd.fp; }); if (typeof window.chartIndUiSync==="function") window.chartIndUiSync();
+  if (s==="bande") termFonts();
+  const n = document.getElementById("ts-note"); if (n) n.remove();
+  enforceThemeAccess(); termApply(); termPaintList();
+}
+function termThumb(k){
+  const c = TERM_STYLES[k].c, r = (x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>', ln = (d,f)=>'<path d="'+d+'" fill="none" stroke="'+f+'" stroke-width="1.8"/>';
+  const g = {classique:r(3,4,14,16,c[1])+r(3,23,14,15,c[1])+r(20,4,28,20,c[1])+r(20,27,28,11,c[1])+r(51,4,12,12,c[1])+r(51,19,12,19,c[1])+ln("M22 18l6-5 6 4 6-8 6 3",c[3]),
+    pupitre:r(12,0,1,30,c[1])+r(50,0,1,42,c[1])+r(0,30,50,1,c[1])+ln("M15 21l8-8 7 6 8-11 9 6",c[3])+r(53,34,11,5,c[2]),
+    bande:r(0,2,66,7,c[1])+r(3,12,41,18,c[1])+r(47,12,16,26,c[1])+ln("M6 25l8-7 8 5 9-8 10 4",c[3])+r(50,31,10,4,c[2]),
+    echelle:r(28,0,20,42,c[1])+[5,10,15,20,25,30,35].map((y,i)=>r(38-(i%3)*3-2,y,(i%3)*3+3,3,i<3 ? "#ff9f8a" : c[3])).join("")+[0,1,2,3].map(i=>r(3+i*6,8+i*5,5,14,i%2 ? c[3] : "#ff9f8a")).join("")+r(51,33,12,5,c[2]),
+    scene:ln("M0 26l12-9 11 6 13-14 12 8 18-6",c[2])+r(0,33,66,9,c[1])+r(3,3,17,7,c[1])+r(46,3,17,7,c[2])}[k];
+  return '<svg viewBox="0 0 66 42" aria-hidden="true"><rect width="66" height="42" fill="'+c[0]+'"/>'+g+'</svg>';
+}
+function termPaintList(){
+  const l = document.getElementById("ts-list"); if (!l) return; const cur = termStyle();
+  l.innerHTML = Object.keys(TERM_STYLES).map(k=>{ const S = TERM_STYLES[k]; return '<button type="button" class="ts-opt" data-term-style="'+k+'" aria-pressed="'+(k===cur)+'">'+termThumb(k)+'<div><b>'+S.t+(S.plus ? '<em>EDB+</em>' : '')+'</b><span>'+S.d+'</span></div></button>'; }).join("");
+}
+// Une seule fois : présenter le nouveau terminal, ou le proposer à ceux qui ont gardé le leur.
+function termNote(){
+  if (termGet(TERM_SEEN) || window.innerWidth<=1080 || document.body.dataset.view!=="terminal" || document.getElementById("ts-note") || !accountDocExists) return;
+  const tour = document.getElementById("tour-overlay"); if (tour && !tour.hidden) return;
+  if (document.documentElement.classList.contains("pt-beginner") || window.PT_EMBED || clLocked()) return;
+  const kept = termStyle()==="classique", n = document.createElement("div"); n.className = "ts-note"; n.id = "ts-note"; n.setAttribute("role", "status");
+  n.innerHTML = kept
+    ? '<b>Un nouveau terminal est disponible</b><p>Tout tient à l\'écran sans défiler. Tu avais réglé tes blocs, on n\'a donc rien changé chez toi.</p><div><button type="button" data-tn="pupitre">Essayer</button><button type="button" data-tn="keep">Garder le mien</button></div>'
+    : '<b>Le terminal change</b><p>Tout tient à l\'écran sans défiler. Tu peux retrouver l\'ancien quand tu veux, avec le bouton palette en haut à droite.</p><div><button type="button" data-tn="keep">Compris</button><button type="button" data-tn="classique">Revenir à l\'ancien</button></div>';
+  n.addEventListener("click", e=>{ const b = e.target.closest("[data-tn]"); if (!b) return; if (b.dataset.tn==="keep"){ termPut(TERM_SEEN, "1"); termPut(TERM_KEY, termStyle()); n.remove(); } else termSet(b.dataset.tn); });
+  document.body.appendChild(n);
+}
+function initTerm(){
+  // Un membre qui avait déjà choisi un autre thème garde ses couleurs.
+  const th = termGet(THEME_KEY); if (termGet(TERM_KEY)==null && termGet(TERM_OWN)==null && th && th!=="ember") termPut(TERM_OWN, "1");
+  const l = document.getElementById("ts-list");
+  if (l) l.addEventListener("click", e=>{ const b = e.target.closest("[data-term-style]"); if (b) termSet(b.dataset.termStyle); });
+  termPaintList();
+  window.addEventListener("resize", ()=>termApply());
+  try{ new MutationObserver(()=>termApply()).observe(document.body, {attributes:true, attributeFilter:["class","data-view"]}); }catch(e){}
+  termApply(); setInterval(termNote, 4000);
+}
+
 /* ============================= EVENTS ============================= */
 function initEvents(){
   initShell();
@@ -36841,6 +37215,7 @@ function initEvents(){
 
   document.getElementById("submit-order").addEventListener("click", submitOrder);
   initPhoneTerminal();
+  initTerm();
 
   tfCustomRender();
   document.getElementById("tf-seg").addEventListener("click", (e)=>{
@@ -36903,7 +37278,7 @@ function initEvents(){
 // "ember" regardless of what's saved in localStorage, but that saved choice
 // is never overwritten while locked — see paintTheme() vs applyTheme().
 const THEME_KEY = "paperTapeTheme";
-const THEMES = ["ember","sage","ink","noir","gold","azure"];
+const THEMES = ["ember","sage","ink","noir","gold","azure","graphite","bande","petrole","braise"]; // les 4 derniers : couleurs des styles du terminal (v4050)
 // Paints a theme WITHOUT persisting it — used to enforce the EDB+ lock
 // (snap to "ember" for a non-member) without clobbering the trader's real
 // saved preference, so it comes right back the moment they're upgraded.
@@ -36931,7 +37306,9 @@ function applyTheme(name){
 function canPickTheme(){ return isEdbPlus() || !!state.themesUnlocked; }
 function enforceThemeAccess(){
   if (document.body.classList.contains("cl-lock")){ paintTheme("ink"); return; }
-  if (canPickTheme()){
+  const termTh = termTheme();
+  if (termTh) paintTheme(termTh); // couleurs du style de terminal choisi
+  else if (canPickTheme()){
     let saved = "ember";
     try{ saved = localStorage.getItem(THEME_KEY) || "ember"; }catch(e){}
     paintTheme(saved); // restore the real preference now that it's allowed
@@ -36939,6 +37316,7 @@ function enforceThemeAccess(){
     paintTheme("ember"); // display-only lock — localStorage is untouched
   }
   updateThemeLockUI();
+  termPaintList();
 }
 function updateThemeLockUI(){
   const wrap = document.getElementById("theme-switch");
@@ -36948,11 +37326,12 @@ function updateThemeLockUI(){
   if (badge) badge.hidden = !locked;
 }
 function initTheme(){
-  paintTheme("ember"); // safe default before we know EDB+ status; enforceThemeAccess() corrects it post-hydration
+  paintTheme(TERM_STYLES[termStyle()].theme || "ember"); // safe default before we know EDB+ status; enforceThemeAccess() corrects it post-hydration
   updateThemeLockUI();
   document.querySelectorAll(".theme-dot").forEach(b=>{
     b.addEventListener("click", ()=>{
       if (!canPickTheme()){ goToEdbPlus(); return; }
+      termPut(TERM_OWN, "1"); // ses couleurs passent devant celles du style
       applyTheme(b.dataset.themeChoice);
     });
   });
@@ -37207,6 +37586,7 @@ function enforceWidgetAccess(){
   if (typeof loadWidgetLayout!=="function") return;
   applyWidgetLayout(loadWidgetLayout());
   if (typeof applyWidgetFreeState==="function") applyWidgetFreeState();
+  termApply();
 }
 // Re-checks the leverage cap on the real order ticket (the position-size
 // calculator widget doesn't need this — it's edbPlusOnly outright, see
@@ -37980,6 +38360,7 @@ function initWidgets(){
       if (e.target.closest && e.target.closest("button, a, input, select, textarea, .widget-help")) return;
       // Tactile : seulement par la poignée ⠿ (le reste de l'en-tête laisse défiler la page).
       if ((e.pointerType==="touch" || document.documentElement.classList.contains("touch-ui")) && !(e.target.closest && e.target.closest(".widget-grip"))) return;
+      if (document.documentElement.classList.contains("tx")) return; // styles à disposition fixe
       if (e.button !== 0 && e.pointerType==="mouse") return;
       const r = el.getBoundingClientRect();
       drag = {el, pid:e.pointerId, free:isWidgetFree(el.dataset.widget), x0:e.clientX, y0:e.clientY,
