@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4120">
+<meta name="pt-build" content="4130">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -8535,7 +8535,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4120 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4130 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -12757,6 +12757,10 @@ async function fetchDepthRest(a, limit){
    Clic sur un prix : ordre limite (proposition sur le graphique).
    Données : Binance (carnet complet tenu à jour : photo REST + flux
    @depth@100ms, transactions @aggTrade) ; Hyperliquid (l2Book + trades). */
+// Flux perps de Binance (v4130) : l'ancienne adresse (fstream.binance.com/ws)
+// accepte encore la connexion mais n'envoie plus ni transactions ni tickers.
+// Carnets sur /public, transactions, tickers et bougies sur /market.
+const BIN_FUT_PUBLIC = "wss://fstream.binance.com/public", BIN_FUT_MARKET = "wss://fstream.binance.com/market";
 const LAD = {sym:null, src:null, gen:0, ws:null, wsT:null, bids:new Map(), asks:new Map(), lastU:0, prevU:null, ready:false, buf:[],
   fine:0, vol:new Map(), recent:[], snaps:[], snapStep:0, step:0, center:null, auto:true, vwapN:0, vwapD:0, hist:"idle", histFrom:0,
   lastId:0, tbuf:[], drawT:0, sess:0, hlSig:null, built:false, menu:null};
@@ -12830,7 +12834,7 @@ function ladSetStep(v){
 function ladOpenDepthBinance(src, gen){
   if (typeof WebSocket==="undefined") return;
   const fut = src.kind==="bf";
-  let ws; try{ ws = new WebSocket((fut ? "wss://fstream.binance.com/ws/" : "wss://stream.binance.com:443/ws/")+src.ref.toLowerCase()+"@depth@100ms"); }catch(e){ return; }
+  let ws; try{ ws = new WebSocket((fut ? BIN_FUT_PUBLIC+"/ws/" : "wss://stream.binance.com:443/ws/")+src.ref.toLowerCase()+"@depth@100ms"); }catch(e){ return; }
   LAD.ws = ws; LAD.ready = false; LAD.buf = []; LAD.prevU = null;
   ws.onopen = ()=>ladSnapshot(src, gen);
   ws.onmessage = (ev)=>{
@@ -12888,7 +12892,7 @@ function ladAddTrade(t, px, q, buy){
 }
 function ladOpenTradesBinance(src, gen){
   if (typeof WebSocket==="undefined") return;
-  let ws; try{ ws = new WebSocket((src.kind==="bf" ? "wss://fstream.binance.com/ws/" : "wss://stream.binance.com:443/ws/")+src.ref.toLowerCase()+"@aggTrade"); }catch(e){ return; }
+  let ws; try{ ws = new WebSocket((src.kind==="bf" ? BIN_FUT_MARKET+"/ws/" : "wss://stream.binance.com:443/ws/")+src.ref.toLowerCase()+"@aggTrade"); }catch(e){ return; }
   LAD.wsT = ws;
   ws.onmessage = (ev)=>{
     if (gen!==LAD.gen) return;
@@ -13059,7 +13063,7 @@ function bagStart(){
     ws.onerror = ()=>{ try{ ws.close(); }catch(e){} };
   };
   ["binf","bins"].forEach(ex=>{ const b = aggBin(ex, a, prim); if (!b) return;
-    open(ex, (b.kind==="bf" ? "wss://fstream.binance.com/ws/" : FP_SPOT_WS[0])+b.ref.toLowerCase()+"@depth20@100ms", ()=>{}, m=>{
+    open(ex, (b.kind==="bf" ? BIN_FUT_PUBLIC+"/ws/" : FP_SPOT_WS[0])+b.ref.toLowerCase()+"@depth20@100ms", ()=>{}, m=>{
       const bids = m.bids || m.b, asks = m.asks || m.a; if (!Array.isArray(bids) || !Array.isArray(asks)) return;
       const B = {b:new Map(), a:new Map()}; bids.forEach(l=>put(B.b, +l[0], +l[1])); asks.forEach(l=>put(B.a, +l[0], +l[1])); BAG.books[ex] = B; touch(); }, null); });
   const okxCt = OKX_CTVAL[base], okxId = okxCt ? base+"-USDT-SWAP" : base+"-USDT", mult = okxCt||1;
@@ -13272,10 +13276,10 @@ function initDom(){
    L'affichage (PnL, positions, graphique…) et les vérifications TP / SL /
    liquidations suivent, au plus deux fois par seconde. */
 const BINANCE_WS_SPOT = "wss://stream.binance.com:443/stream?streams=";
-const BINANCE_WS_FUT = "wss://fstream.binance.com/stream?streams=";
+const BINANCE_WS_FUT = "wss://fstream.binance.com/market/stream?streams=", BINANCE_WS_BOOK = "wss://fstream.binance.com/public/stream?streams=";
 const HL_FAST_MS = 1500;
-const binanceWs = {spot:null, fut:null};
-const binanceWsBackoff = {spot:2000, fut:2000};
+const binanceWs = {spot:null, fut:null, book:null}; // book : meilleur bid / ask des perps
+const binanceWsBackoff = {spot:2000, fut:2000, book:2000};
 const binanceWsBook = {};
 let priceRenderTimer = null, priceRenderLastAt = 0, priceRenderDefer = 0, pageRenderTimer = null;
 function afterPriceUpdate(){
@@ -13319,11 +13323,10 @@ function openBinanceWs(kind){
   assets.forEach(a=>{
     const s = (kind==="spot" ? a.binanceSymbol : a.binanceFutures).toLowerCase();
     map[s.toUpperCase()] = a.symbol;
-    streams.push(s+"@ticker");
-    if (kind==="fut") streams.push(s+"@bookTicker"); // le ticker perp ne donne pas bid / ask
+    streams.push(s+(kind==="book" ? "@depth5@500ms" : "@ticker")); // le ticker perp ne donne pas bid / ask
   });
   let ws;
-  try{ ws = new WebSocket((kind==="spot" ? BINANCE_WS_SPOT : BINANCE_WS_FUT)+streams.join("/")); }
+  try{ ws = new WebSocket((kind==="spot" ? BINANCE_WS_SPOT : kind==="book" ? BINANCE_WS_BOOK : BINANCE_WS_FUT)+streams.join("/")); }
   catch(e){ scheduleBinanceWsReconnect(kind); return; }
   binanceWs[kind] = ws;
   ws.onopen = ()=>{ binanceWsBackoff[kind] = 2000; };
@@ -13333,9 +13336,9 @@ function openBinanceWs(kind){
     if (!d || !d.s) return;
     const sym = map[d.s];
     if (!sym || !market[sym]) return;
-    if (d.e==="bookTicker" || (d.e==null && d.b!=null && d.a!=null && d.c==null)){ binanceWsBook[sym] = {b:d.b, a:d.a}; return; }
+    if (d.e==="depthUpdate"){ if (d.b && d.b[0] && d.a && d.a[0]) binanceWsBook[sym] = {b:d.b[0][0], a:d.a[0][0], at:Date.now()}; return; }
     if (d.e!=="24hrTicker" || d.c==null) return;
-    const book = binanceWsBook[sym];
+    const bk0 = binanceWsBook[sym], book = bk0 && Date.now()-bk0.at < 15000 ? bk0 : null;
     processTicker(sym, {
       last: d.c,
       best_bid: d.b!=null ? d.b : (book ? book.b : d.c),
@@ -13385,12 +13388,12 @@ async function pollHlFast(){
 }
 function initLivePrices(){
   openBinanceWs("spot");
-  openBinanceWs("fut");
+  openBinanceWs("fut"); openBinanceWs("book");
   setInterval(pollHlFast, HL_FAST_MS);
   // Retour au premier plan : relance tout de suite un flux coupé pendant la veille.
   document.addEventListener("visibilitychange", ()=>{
     if (document.visibilityState!=="visible") return;
-    ["spot","fut"].forEach(k=>{ if (!binanceWs[k]){ binanceWsBackoff[k] = 2000; openBinanceWs(k); } });
+    ["spot","fut","book"].forEach(k=>{ if (!binanceWs[k]){ binanceWsBackoff[k] = 2000; openBinanceWs(k); } });
     pollHlFast();
   });
 }
@@ -15219,7 +15222,7 @@ const FP_SPOT_WS = ["wss://stream.binance.com:443/ws/", "wss://data-stream.binan
 let fpSpotWsI = 0;
 function fpOpenBinance(src, gen){
   if (typeof WebSocket==="undefined") return;
-  const url = (src.kind==="bf" ? "wss://fstream.binance.com/ws/" : FP_SPOT_WS[fpSpotWsI % FP_SPOT_WS.length])+src.ref.toLowerCase()+"@aggTrade";
+  const url = (src.kind==="bf" ? BIN_FUT_MARKET+"/ws/" : FP_SPOT_WS[fpSpotWsI % FP_SPOT_WS.length])+src.ref.toLowerCase()+"@aggTrade";
   let ws; try{ ws = new WebSocket(url); }catch(e){ fpRetry(gen); return; }
   FP.ws = ws;
   ws.onopen = ()=>{ FP.wsBackoff = 2000; };
@@ -15684,7 +15687,7 @@ function aggStart(){
   const okxCt = OKX_CTVAL[base], okxId = okxCt ? base+"-USDT-SWAP" : base+"-USDT"; AGG.okxId = okxId; AGG.okxCt = okxCt||0;
   AGG.bin = {};
   ["binf","bins"].forEach(ex=>{ const b = aggBin(ex, a, prim); if (!b){ AGG.live[ex] = true; return; } AGG.bin[ex] = b;
-    open(ex, (b.kind==="bf" ? "wss://fstream.binance.com/ws/" : FP_SPOT_WS[0])+b.ref.toLowerCase()+"@aggTrade", ()=>{},
+    open(ex, (b.kind==="bf" ? BIN_FUT_MARKET+"/ws/" : FP_SPOT_WS[0])+b.ref.toLowerCase()+"@aggTrade", ()=>{},
       m=>{ if (m.e==="aggTrade") aggTrade(ex, +m.T, +m.p, +m.q, !m.m); }, null); });
   if (FP.hist==="done" && prim!=="hl") aggHistory(gen);
   open("okx", "wss://ws.okx.com:8443/ws/v5/public", ws=>ws.send(JSON.stringify({op:"subscribe", args:[{channel:"trades", instId:okxId}]})),
@@ -37494,7 +37497,7 @@ function stoWanted(){
 function stoSync(){
   if (STO.gen===LAD.gen) return;
   clearTimeout(STO.timer);
-  Object.assign(STO, {gen:LAD.gen, cur:null, list:[], us:[], q60:0, q97:0, nQ:0, sec:new Map(), from:Date.now(), dirty:true});
+  Object.assign(STO, {gen:LAD.gen, cur:null, list:[], us:[], q60:0, q97:0, nQ:0, sec:new Map(), from:Date.now(), lastAt:0, kickAt:0, dirty:true});
   Object.assign(WALL, {live:new Map(), done:[], step:0, eaten:0, pulled:0});
 }
 // Carnet d'en face au moment où la rafale commence : [prix, quantité].
@@ -37509,7 +37512,7 @@ function stoFront(buy){
 }
 function stoTrade(t, px, q, buy){
   if (!(px>0) || !(q>0) || !stoWanted()) return;
-  stoSync();
+  stoSync(); STO.lastAt = Date.now();
   const s = Math.floor(t/1000); STO.sec.set(s, (STO.sec.get(s)||0)+1);
   if (STO.sec.size > 330) STO.sec.delete(STO.sec.keys().next().value);
   wallTrade(px, q, buy);
@@ -37543,7 +37546,8 @@ function wallSample(){
   if (!stoWanted() || !LAD.sym || !LAD.src) return;
   stoSync();
   if (!LAD.ready || !LAD.bids.size || !LAD.asks.size) return;
-  const now = Date.now();
+  const now = Date.now(), deaf = now-(STO.lastAt || STO.from) > 45000;
+  if (deaf && LAD.wsT && now-STO.kickAt > 60000){ STO.kickAt = now; try{ LAD.wsT.close(); }catch(e){} STO.dirty = true; stoRender(); } // plus de transactions : nouvelle connexion
   let bb = -Infinity, ba = Infinity;
   LAD.bids.forEach((q, p)=>{ if (p>bb) bb = p; }); LAD.asks.forEach((q, p)=>{ if (p<ba) ba = p; });
   const mid = (bb+ba)/2; if (!(mid>0) || !isFinite(mid)) return;
@@ -37564,7 +37568,7 @@ function wallSample(){
     if (q > w.pk){ w.pk = q; w.px = r.px; }
     w.q = q; if (q >= 0.4*w.pk){ w.t1 = now; w.low = 0; if (!w.ok && now-w.t0 >= 4000){ w.ok = true; ch = true; } return; }
     if (!w.low){ w.low = now; return; } // un relevé de plus : la transaction peut arriver après le carnet
-    WALL.live.delete(k); ch = true; if (!w.ok) return;
+    WALL.live.delete(k); ch = true; if (!w.ok || deaf || !STO.lastAt) return; // sans les transactions, impossible de dire mangé ou retiré
     w.st = w.ex >= 0.5*(w.pk-q) ? "mange" : "retire"; WALL[w.st==="mange" ? "eaten" : "pulled"]++;
     WALL.done.unshift(w); if (WALL.done.length > 200) WALL.done.length = 200;
   });
@@ -37645,7 +37649,7 @@ function stoRender(force){
   } else if (!STO.over || force){
     const min = STO.size==="all" ? 0 : STO.q60, out = [];
     for (const c of STO.list){ if (STO.size==="big" ? stoBig(c) : c.u>=min){ out.push(stoRow(c, dec)); if (out.length>=70) break; } }
-    l.innerHTML = out.length ? out.join("") : '<div class="empty-note">'+(STO.list.length ? "Pas encore de gros trade." : "En attente des premiers trades…")+'</div>';
+    l.innerHTML = out.length ? out.join("") : '<div class="empty-note">'+(STO.list.length ? "Pas encore de gros trade." : STO.from && Date.now()-STO.from > 20000 ? "Aucune transaction reçue de l'exchange pour l'instant. Le site réessaie tout seul." : "En attente des premiers trades…")+'</div>';
   }
   stoFoot();
 }
@@ -37849,7 +37853,7 @@ function bigEnsure(a){
     ws.onerror = ()=>{ try{ ws.close(); }catch(e){} };
   };
   const bin = (m, f)=>{ if (m.e==="aggTrade") f(+m.T, +m.p, +m.q, !m.m); }, ct = OKX_CTVAL[base];
-  if (a.binanceFutures) open("binf", "wss://fstream.binance.com/ws/"+a.binanceFutures.toLowerCase()+"@aggTrade", null, bin);
+  if (a.binanceFutures) open("binf", BIN_FUT_MARKET+"/ws/"+a.binanceFutures.toLowerCase()+"@aggTrade", null, bin);
   if (a.binanceSymbol) open("bins", FP_SPOT_WS[0]+a.binanceSymbol.toLowerCase()+"@aggTrade", null, bin);
   open("okx", "wss://ws.okx.com:8443/ws/v5/public", {op:"subscribe", args:[{channel:"trades", instId:ct ? base+"-USDT-SWAP" : base+"-USDT"}]}, (m, f)=>{ (Array.isArray(m.data) ? m.data : []).forEach(d=>f(+d.ts, +d.px, d.sz*(ct||1), d.side==="buy")); }, "ping");
   open("coinbase", "wss://ws-feed.exchange.coinbase.com", {type:"subscribe", product_ids:[base+"-USD"], channels:["matches"]}, (m, f)=>{ if (m.type==="match") f(Date.parse(m.time), +m.price, +m.size, m.side==="sell"); });
