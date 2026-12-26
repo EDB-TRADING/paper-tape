@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4170">
+<meta name="pt-build" content="4180">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -8548,7 +8548,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4170 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4180 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -15202,7 +15202,7 @@ function extendRangeForPositions(min, max, positions){
    (début ≥ covFrom) sont dessinées en footprint ; les autres restent en bougies. */
 const FP_IMB = 3;    // déséquilibre : un côté ≥ 300 % de l'autre (en diagonale)
 const FP_STACK = 3;  // 3 déséquilibres empilés = zone de support / résistance
-const FP = {sym:null, src:null, step0:0, stepA:0, exactFrom:Infinity, backBusy:false, backDone:false, backFailAt:0, min:new Map(), covFrom:Infinity, ws:null, wsBackoff:2000, hist:"idle", lastId:0, lastT:0, wsAt:0, pend:[], catchBusy:false, catchAt:0, buf:[], tids:new Set(), ver:0, histVer:0, cache:new Map(), drawT:0, gen:0, note:""};
+const FP = {sym:null, src:null, step0:0, stepA:0, exactFrom:Infinity, backBusy:false, backDone:false, backFailAt:0, min:new Map(), apx:new Map(), ex:new Set(), refBusy:new Set(), refFail:new Map(), firstId:0, covFrom:Infinity, ws:null, wsBackoff:2000, hist:"idle", lastId:0, lastT:0, wsAt:0, pend:[], catchBusy:false, catchAt:0, buf:[], tids:new Set(), ver:0, histVer:0, cache:new Map(), drawT:0, gen:0, note:""};
 function fpSource(a){
   for (const [kind, ref] of priceSources(a)) if (kind==="hl" || kind==="bf" || kind==="bn") return {kind, ref};
   return null;
@@ -15213,7 +15213,7 @@ function fpWanted(){ return fpOn() && !tpoOn() && chartSource==="internal" && !R
 function fpStop(){
   FP.gen++; if (typeof aggStop==="function") aggStop();
   if (FP.ws){ const w = FP.ws; FP.ws = null; try{ w.onclose = null; w.close(); }catch(e){} }
-  Object.assign(FP, {srvBusy:false, sym:null, src:null, step0:0, stepA:0, exactFrom:Infinity, backBusy:false, backDone:false, backFailAt:0, min:new Map(), covFrom:Infinity, hist:"idle", lastId:0, lastT:0, wsAt:0, pend:[], catchBusy:false, catchAt:0, buf:[], tids:new Set(), cache:new Map(), note:"", wsBackoff:2000});
+  Object.assign(FP, {srvBusy:false, sym:null, src:null, step0:0, stepA:0, exactFrom:Infinity, backBusy:false, backDone:false, backFailAt:0, min:new Map(), apx:new Map(), ex:new Set(), refBusy:new Set(), refFail:new Map(), firstId:0, covFrom:Infinity, hist:"idle", lastId:0, lastT:0, wsAt:0, pend:[], catchBusy:false, catchAt:0, buf:[], tids:new Set(), cache:new Map(), note:"", wsBackoff:2000});
   FP.ver++; FP.histVer++;
 }
 function fpEnsure(a){
@@ -15404,7 +15404,7 @@ async function fpLoadBinance(src, gen){
     if (id > maxId) maxId = id;
     if (+t.T < minT) minT = +t.T;
   }));
-  FP.lastId = maxId;
+  FP.lastId = maxId; FP.firstId = seen.size ? Array.from(seen).reduce((a, b)=>Math.min(a, b), Infinity) : 0;
   pages.forEach(pg=>pg.forEach(t=>{ if (+t.a===maxId) FP.lastT = +t.T; }));
   FP.buf.forEach(tr=>{ if (tr.id > FP.lastId){ fpAdd(tr.t, tr.p, tr.q, tr.buy); FP.lastId = tr.id; FP.lastT = tr.t; if (tr.t < minT) minT = tr.t; } });
   FP.buf = [];
@@ -15422,7 +15422,14 @@ async function fpLoadBinance(src, gen){
 // leur volume acheteur (« taker buy ») exact. Le volume de chaque seconde est
 // réparti à parts égales entre son plus bas et son plus haut (sur BTC, une
 // seconde ne bouge en général que de quelques dollars). Plafond : 24 h.
-function fpAddRange(t, h, l, v, bv){
+// Volumes estimés du marché affiché : on note à part ce qui a été ajouté
+// (FP.apx), pour pouvoir le retirer quand les vrais trades arrivent (fpRefine).
+function fpApx(t, h, l, v, bv){
+  const m = Math.floor(t/60000)*60000; if (FP.ex.has(m)) return; // minute déjà exacte
+  let rec = FP.apx.get(m); if (!rec){ rec = new Map(); FP.apx.set(m, rec); }
+  fpAddRange(t, h, l, v, bv, rec);
+}
+function fpAddRange(t, h, l, v, bv, rec){
   if (!(v>0) || !(h>0) || !(l>0) || !isFinite(t)) return;
   if (!FP.step0){ const a = ASSETS.find(x=>x.symbol===FP.sym); const tick = a && isFinite(a.decimals) ? Math.pow(10, -a.decimals) : 1e-8; FP.step0 = Math.max(tick, chartNiceStep(h*0.000005)); }
   if (!FP.stepA) FP.stepA = Math.max(FP.step0, Math.round(chartNiceStep(h*0.00002)/FP.step0)*FP.step0);
@@ -15438,6 +15445,78 @@ function fpAddRange(t, h, l, v, bv){
     const k = Math.round((i0 + (nLv>1 ? Math.round(j*(span-1)/(nLv-1)) : 0))*stA/FP.step0);
     let cell = lv.get(k); if (!cell){ cell = [0, 0]; lv.set(k, cell); }
     cell[0] += b; cell[1] += s2;
+    if (rec){ let c = rec.get(k); if (!c){ c = [0, 0]; rec.set(k, c); } c[0] += b; c[1] += s2; }
+  }
+}
+// ── Vrais trades pour les bougies estimées (Binance spot, v4180) ─────────
+// L'ouverture charge ~48 000 trades (~2 h sur BTC) ; avant, les bougies sont
+// d'abord estimées, puis remplacées ici par leurs vrais trades, par blocs de
+// 10 min, seulement pour ce qui est affiché, du plus récent au plus ancien.
+// Un bloc terminé est gardé sur l'appareil (IndexedDB, 2 jours).
+const FPX = {run:0, ts:[], hold:0, from:0, to:0, db:null, B:600000, MAX:300}; // MAX : requêtes par minute (poids 4 chacune, limite Binance 6 000)
+function fpxDb(){
+  if (FPX.db) return FPX.db;
+  return FPX.db = new Promise(ok=>{
+    let r; try{ r = indexedDB.open("paperTapeFp", 1); }catch(e){ ok(null); return; }
+    r.onupgradeneeded = ()=>{ try{ r.result.createObjectStore("b", {keyPath:"k"}); }catch(e){} };
+    r.onerror = r.onblocked = ()=>ok(null);
+    r.onsuccess = ()=>{ const d = r.result; ok(d);
+      try{ const c = d.transaction("b", "readwrite").objectStore("b").openCursor(); c.onsuccess = ()=>{ const x = c.result; if (!x) return; if (!(x.value.t > Date.now()-2*864e5)) x.delete(); x.continue(); }; }catch(e){} };
+  });
+}
+async function fpxGet(k){ const d = await fpxDb(); if (!d) return null; return new Promise(ok=>{ try{ const r = d.transaction("b").objectStore("b").get(k); r.onsuccess = ()=>ok(r.result||null); r.onerror = ()=>ok(null); }catch(e){ ok(null); } }); }
+async function fpxPut(o){ const d = await fpxDb(); if (!d) return; try{ d.transaction("b", "readwrite").objectStore("b").put(o); }catch(e){} }
+function fpxJoin(){ return isFinite(FP.exactFrom) && FP.covFrom < FP.exactFrom ? Math.floor(FP.exactFrom/60000)*60000 : 0; } // minute à cheval entre estimé et exact
+function fpxTodo(m){ return FP.apx.has(m) || (m===fpxJoin() && !!m && !FP.ex.has(m)); }
+function fpRefine(from, to){
+  if (from){ FPX.from = from; FPX.to = to; }
+  if (!FP.src || FP.src.kind!=="bn" || FP.hist!=="done" || !FP.step0 || !FP.firstId || Date.now() < FPX.hold) return;
+  const gen = FP.gen, lo = Math.max(FPX.from, FP.covFrom-60000), hi = Math.min(FPX.to, FP.exactFrom);
+  for (let b = Math.floor(hi/FPX.B)*FPX.B; b+FPX.B > lo && FPX.run < 4; b -= FPX.B){
+    if (FP.refBusy.has(b) || (FP.refFail.get(b)||0) > Date.now()) continue;
+    let need = false; for (let m=b; m<b+FPX.B; m+=60000) if (fpxTodo(m)){ need = true; break; }
+    if (!need) continue;
+    FPX.run++; FP.refBusy.add(b);
+    const busy = FP.refBusy, fail = FP.refFail;
+    fpRefineBlock(b, gen).catch(()=>{ fail.set(b, Date.now()+60000); }).then(()=>{ FPX.run--; busy.delete(b); if (gen===FP.gen){ FP.histVer++; fpTouched(!busy.size); } fpRefine(); });
+  }
+}
+async function fpRefineBlock(b, gen){
+  const ref = FP.src.ref, st = FP.step0, end = b+FPX.B, join = fpxJoin(), first = FP.firstId, key = ref+"|"+st+"|"+b;
+  const mins = new Map(), part = new Map(); // part : minute à cheval, seulement les trades pas encore comptés
+  const put = (M, m, k, q, sell)=>{ let lv = M.get(m); if (!lv){ lv = new Map(); M.set(m, lv); } let c = lv.get(k); if (!c){ c = [0, 0]; lv.set(k, c); } c[sell ? 1 : 0] += q; };
+  const hasJoin = join>=b && join<end, hit = hasJoin ? null : await fpxGet(key);
+  if (hit && hit.m) Object.keys(hit.m).forEach(off=>String(hit.m[off]).split(";").forEach(x=>{ const v = x.split(","); if (v.length<3) return; const m = b+(+off)*60000; if (+v[1]>0) put(mins, m, +v[0], +v[1], false); if (+v[2]>0) put(mins, m, +v[0], +v[2], true); }));
+  else {
+    let q = "&startTime="+b+"&endTime="+(end-1), more = true;
+    while (more){
+      for (;;){ const t = Date.now(); FPX.ts = FPX.ts.filter(x=>t-x < 60000); if (FPX.ts.length < FPX.MAX) break; await new Promise(ok=>setTimeout(ok, 1500)); if (gen!==FP.gen) return; }
+      FPX.ts.push(Date.now());
+      const r = await binFetch(BINANCE_API_BASE, "/aggTrades?symbol="+encodeURIComponent(ref)+"&limit=1000"+q, 4);
+      if (r.status===429 || r.status===418) FPX.hold = Date.now()+Math.max(120, parseInt(r.headers.get("Retry-After")||"", 10)||0)*1000;
+      if (!r.ok) throw new Error("http_"+r.status);
+      const j = await r.json(); if (!Array.isArray(j)) throw new Error("bad_payload");
+      if (gen!==FP.gen) return;
+      for (const t of j){
+        const T = +t.T; if (T >= end){ more = false; break; }
+        const m = Math.floor(T/60000)*60000, k = Math.floor(+t.p/st + 1e-6);
+        put(mins, m, k, +t.q, t.m); if (m===join && +t.a < first) put(part, m, k, +t.q, t.m);
+      }
+      if (j.length < 1000) more = false; else q = "&fromId="+(+j[j.length-1].a+1);
+    }
+    if (end < Date.now()-120000){ const o = {}; mins.forEach((lv, m)=>{ o[(m-b)/60000] = Array.from(lv, ([k, c])=>k+","+(+c[0].toPrecision(9))+","+(+c[1].toPrecision(9))).join(";"); }); fpxPut({k:key, t:b, m:o}); }
+  }
+  if (gen!==FP.gen || FP.step0!==st) return;
+  // Remplacement minute par minute : on retire l'estimé, on ajoute le vrai
+  // (les volumes des autres bourses, en mode agrégé, restent en place).
+  for (let m=b; m<end; m+=60000){
+    if (FP.ex.has(m) || !(m < FP.exactFrom)) continue;
+    let lv = FP.min.get(m); if (!lv){ lv = new Map(); FP.min.set(m, lv); }
+    const old = FP.apx.get(m), add = (m===join ? part : mins).get(m);
+    if (old) old.forEach((o, k)=>{ const c = lv.get(k); if (!c) return; for (let i=0; i<2; i++){ c[i] -= o[i]; if (c[i] <= o[i]*1e-7+1e-12) c[i] = 0; } if (!c[0] && !c[1]) lv.delete(k); });
+    if (add) add.forEach((o, k)=>{ let c = lv.get(k); if (!c){ c = [0, 0]; lv.set(k, c); } c[0] += o[0]; c[1] += o[1]; });
+    if (!lv.size) FP.min.delete(m);
+    FP.apx.delete(m); FP.ex.add(m);
   }
 }
 // Historique EXACT enregistré côté serveur (fonctions fpRecorder / fpBackfill,
@@ -15518,10 +15597,10 @@ async function fpLoadBack(targetMs){
           const k = S.c > 0 && P.c > 0 ? P.c/S.c : 1;
           const sb = S.b > 0 ? (P.b/S.b) : 0, ss = (S.v-S.b) > 0 ? ((P.v-P.b)/(S.v-S.b)) : 0;
           const vb = (+r[9])*sb, vs = (+r[5] - +r[9])*ss;
-          fpAddRange(t, +r[2]*k, +r[3]*k, vb+vs, vb);
+          fpApx(t, +r[2]*k, +r[3]*k, vb+vs, vb);
         });
         // Minutes perps sans aucune seconde spot (rare) : bloc d'une minute.
-        perpRows.forEach(r=>{ const t = +r[0]; if (sm.has(t) || t+60000 > FP.exactFrom) return; fpAddRange(t, +r[2], +r[3], +r[5], +r[9]); });
+        perpRows.forEach(r=>{ const t = +r[0]; if (sm.has(t) || t+60000 > FP.exactFrom) return; fpApx(t, +r[2], +r[3], +r[5], +r[9]); });
         FP.covFrom = Math.min(FP.covFrom, w0); FP.histVer++; if (AGG.gen===gen) setTimeout(()=>aggBackfill(gen), 0);
         return;
       }
@@ -15539,7 +15618,7 @@ async function fpLoadBack(targetMs){
     for (let k=0; k<res.length; k++){
       const rows = res[k];
       if (!Array.isArray(rows)){ FP.backFailAt = Date.now(); break; } // erreur : on garde la partie continue
-      rows.forEach(r=>{ const t = +r[0]; if (t+unit > FP.exactFrom) return; fpAddRange(t, +r[2], +r[3], +r[5], +r[9]); });
+      rows.forEach(r=>{ const t = +r[0]; if (t+unit > FP.exactFrom) return; fpApx(t, +r[2], +r[3], +r[5], +r[9]); });
       from = end-(k+1)*span+1; ok++;
     }
     if (ok){ FP.covFrom = Math.min(FP.covFrom, from); FP.histVer++; if (AGG.gen===gen) setTimeout(()=>aggBackfill(gen), 0); }
@@ -15758,7 +15837,9 @@ function fpCandle(ms, tfMs, row){
   if (hit && hit.hv===FP.histVer && (hit.done || hit.v===FP.ver)) return hit.r;
   const lv = new Map(); let buy = 0, sell = 0;
   const ratio = FP.step0/row;
+  let apx = false;
   for (let t = Math.floor(ms/60000)*60000; t < ms+tfMs; t += 60000){
+    if (!apx && fpxTodo(t)) apx = true;
     const m = FP.min.get(t); if (!m) continue;
     m.forEach((cell, k)=>{
       const r = Math.floor(k*ratio + 1e-9);
@@ -15766,7 +15847,7 @@ function fpCandle(ms, tfMs, row){
       c[0] += cell[0]; c[1] += cell[1]; buy += cell[0]; sell += cell[1];
     });
   }
-  const r = {lv, buy, sell, partial: ms < FP.covFrom, approx: ms < FP.exactFrom && isFinite(FP.exactFrom)};
+  const r = {lv, buy, sell, partial: ms < FP.covFrom, approx: chartInd.fpAgg ? ms < FP.exactFrom && isFinite(FP.exactFrom) : apx};
   if (FP.cache.size > 4000) FP.cache.clear();
   FP.cache.set(key, {r, v:FP.ver, hv:FP.histVer, done: now > ms+tfMs+5000});
   return r;
@@ -16076,6 +16157,7 @@ function chartFootprintLayer(g, vis){
   // Bougies visibles plus anciennes que les données : on complète l'historique
   // (marchés Binance spot) avec les bougies d'une seconde, en remontant.
   if (vis.length && vis[0].ms < FP.covFrom && FP.src && (FP.src.kind==="bn" || FP.src.kind==="bf") && FP.hist==="done") setTimeout(()=>fpLoadBack(vis[0].ms), 0);
+  if (vis.length && FP.src && FP.src.kind==="bn" && FP.hist==="done" && FP.covFrom < FP.exactFrom){ const a0 = vis[0].ms, a1 = vis[vis.length-1].ms + (tfMsOf(currentTimeframe)||60000); setTimeout(()=>fpRefine(a0, a1), 0); }
   const imbOn = chartInd.fpImb!==false, sigOn = chartInd.fpSig!==false, sumOn = chartInd.fpSum!==false;
   const imbR = [2,3,5,10].includes(+chartInd.fpImbR) ? +chartInd.fpImbR : FP_IMB, imbStack = [2,3,4,5].includes(+chartInd.fpStack) ? +chartInd.fpStack : FP_STACK;
   // Récap par bougie : seulement si les chiffres tiennent dans la largeur d'une bougie.
@@ -16283,6 +16365,7 @@ function chartFootprintLayer(g, vis){
   else if (!covered) res.note = "Footprint : en attente de transactions…";
   else if (!cellsOn) res.note = "Zoome (+) pour lire le footprint";
   else if (FP.backBusy && uncovered) res.note = "Footprint : chargement de l'historique de ces bougies…";
+  else if (anyApprox && FP.src && FP.src.kind==="bn" && !chartInd.fpAgg) res.note = "~ : bougie estimée, vrais trades en cours de chargement…";
   else if (anyApprox) res.note = "Exact depuis "+new Date(FP.exactFrom).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"})+" · avant : approx."+(FP.backBusy ? " · chargement…" : "");
   else if (uncovered && FP.src && FP.src.kind==="hl") res.note = "Footprint en direct depuis "+new Date(FP.covFrom).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"})+" (pas d'historique sur ce marché)";
   else if (uncovered) res.note = "Footprint depuis "+new Date(FP.covFrom).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
