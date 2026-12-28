@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4350">
+<meta name="pt-build" content="4370">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -1919,13 +1919,13 @@
      time. The huge box-shadow on .tour-highlight is the "cutout" trick: a
      transparent box whose shadow spreads 9999px darkens the entire rest of
      the screen, leaving only the highlighted rect visibly lit. */
-  .tour-overlay{position:fixed;inset:0;z-index:70;}
-  .tour-overlay[hidden]{display:none;}
+  .tour-overlay{position:fixed;inset:0;z-index:99900;}
+  .tour-overlay[hidden]{display:none;} .tour-overlay.no-target{background:rgba(0,0,0,.78);}
   .tour-highlight{position:absolute;border-radius:10px;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(0,0,0,0.78);pointer-events:none;transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease;}
   .tour-card{position:absolute;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 10px 32px rgba(0,0,0,0.5);transition:top .25s ease,left .25s ease;}
-  .tour-card-step{font-family:var(--mono);font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
-  .tour-card h4{margin:0 0 8px;font-size:14px;color:var(--text);}
-  .tour-card p{margin:0 0 14px;font-size:12.5px;line-height:1.5;color:var(--text-dim);}
+  .tour-card-step{font-size:13px;color:var(--text-dim);margin-bottom:6px;font-variant-numeric:tabular-nums;}
+  .tour-card h4{margin:0 0 8px;font-size:19px;font-weight:650;letter-spacing:-.02em;line-height:1.2;color:var(--text);}
+  .tour-card p{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--text-dim);}
   .tour-card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
   .tour-skip{background:none;border:none;color:var(--text-faint);font-size:11.5px;cursor:pointer;padding:4px 0;}
   .tour-skip:hover{color:var(--text);}
@@ -7427,6 +7427,9 @@
   .kf-end{padding:clamp(90px,16vh,190px) 28px;text-align:center;background:radial-gradient(60% 70% at 50% 100%,color-mix(in srgb,var(--s) 32%,transparent),transparent 72%);} .kf-end h2 span{display:inline-block;margin-top:14px;font-size:.5em;letter-spacing:-.03em;color:var(--mut);} .kf-again{margin-top:26px;padding:8px;border:0;background:none;color:var(--mut);font:500 15px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer;} .kf-again:hover{color:#fff;}
   .kn-anim{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-top:16px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent,#fff);font:640 15px var(--sans);cursor:pointer;} .kn-card-meta .an{background:color-mix(in srgb,var(--accent) 20%,transparent) !important;color:color-mix(in srgb,var(--accent) 70%,var(--text)) !important;font-weight:650;}
   @media (max-width:759px){ .kf-bar{gap:12px;padding:0 12px;} .kf-bar nav{gap:5px;} .kf-bar nav span,.kf-bar > button span{display:none;} .kf-bar nav i{margin:0;} .kf-bar nav button{padding:12px 0;} .kf-bar > button{font-size:13.5px;} .kf-hero{min-height:calc(100svh - var(--topbar-h) - var(--tabbar-h) - 50px);} .kf-f{height:calc(var(--n)*108vh);} .kf-f .flm-st{height:calc(100svh - var(--topbar-h) - var(--tabbar-h) - 50px);} .kf-n{left:16px;top:14px;font-size:14.5px;} .kf-f .flm-c{padding-top:42px;} .kf-f .flm-c p{font-size:16px;line-height:1.42;} .kf-q,.kf-try{padding-left:16px;padding-right:16px;} .kf-try{padding-bottom:0;} .kf-lens canvas{height:440px;} }
+  /* v4370 : la bande qui sort du logo */
+  .egg-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:99990;pointer-events:none;} .brand-logo.egg-hit{animation:eggHit .32s ease-out;} @keyframes eggHit{30%{transform:scale(.88) rotate(-5deg);} 65%{transform:scale(1.06) rotate(2deg);}} @media (prefers-reduced-motion:reduce){ .brand-logo.egg-hit{animation:none;} }
+
   /* v4330 : l'outil à manipuler dans les cours animés */
   .kf-tool{max-width:900px;margin:0 auto;} .kf-tool canvas{display:block;width:100%;height:clamp(280px,42vh,400px);} .kf-tool canvas.tap{cursor:pointer;} .kf-tool .kf-lr em{font-style:normal;} .kf-tool label{display:block;max-width:560px;margin:22px auto 0;text-align:left;} .kf-tool label span{display:flex;justify-content:space-between;align-items:baseline;font:560 16px var(--sans);color:#a3a3aa;} .kf-tool output{font:680 20px var(--sans);color:#fff;font-variant-numeric:tabular-nums;} .kf-tool input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer;} .kf-tool input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,255,255,.18);} .kf-tool input::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.18);} .kf-tool input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--s);border:0;} .kf-tool input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--s);border:0;} .kf-tool input:focus-visible{outline:2px solid var(--s);outline-offset:2px;border-radius:8px;}
   @media (max-width:759px){ .kf-tool canvas{height:300px;} .kf-tool .kf-lr{flex-direction:column;align-items:center;gap:4px;} .kf-tool .kf-lr em{font-size:15px;line-height:1.35;} .kf-bar nav{min-width:0;} }
@@ -8692,7 +8695,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4350 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4370 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -8712,8 +8715,8 @@
       <div class="tour-card-actions">
         <button type="button" class="tour-skip" id="tour-skip-btn">Passer</button>
         <div class="tour-nav">
-          <button type="button" class="btn-secondary" id="tour-prev-btn" style="padding:7px 12px;">Précédent</button>
-          <button type="button" class="btn-primary" id="tour-next-btn" style="padding:7px 14px;">Suivant</button>
+          <button type="button" class="btn-secondary" id="tour-prev-btn" style="padding:0 14px;min-height:42px;">Précédent</button>
+          <button type="button" class="btn-primary" id="tour-next-btn" style="padding:0 18px;min-height:42px;">Suivant</button>
         </div>
       </div>
     </div>
@@ -8794,7 +8797,9 @@ const ASSETS = [
   // souvent 20 à 30 $ sous l'or. Les bougies ne collaient plus au prix d'exécution.
   {symbol:"SPY",  name:"S&P 500",              hyperliquid:{dex:"xyz", coin:"SP500"},  instrument:"SPYUSD-PERP", cdcRatio:10.08, decimals:2, icon:"📈", color:"#31c882", cat:"index"},
   {symbol:"QQQ",  name:"Nasdaq",               hyperliquid:{dex:"xyz", coin:"XYZ100"}, instrument:"QQQUSD-PERP", cdcRatio:41.07, decimals:2, icon:"💻", color:"#d7b563", cat:"index"},
-  {symbol:"GOLD", name:"Or", hyperliquid:{dex:"xyz", coin:"GOLD"}, bfFallback:"XAUUSDT", decimals:2, icon:"🥇", color:"#d7b563", cat:"commodity"},
+  // Or (v4360) : perp XAUUSDT de Binance d'abord, prix ET bougies (≈ 500 trades par
+  // minute). Sur Hyperliquid, une dizaine par minute : bougies plates et trous en 1 min.
+  {symbol:"GOLD", name:"Or", binanceFutures:"XAUUSDT", hlFallback:{dex:"xyz", coin:"GOLD"}, decimals:2, icon:"🥇", color:"#d7b563", cat:"commodity"},
   // SILVER: Crypto.com's own XAGUSD perpetual (real spot-silver-tracking
   // instrument, same family as the SPY/QQQ perps above) — no Binance
   // equivalent, no rescaling needed (already 1:1 on the troy ounce spot price).
@@ -14616,7 +14621,7 @@ const TV_SYMBOL_MAP = {
   XRP:"BINANCE:XRPUSDT.P", ZEC:"BINANCE:ZECUSDT.P", ASTER:"BINANCE:ASTERUSDT.P", SUI:"BINANCE:SUIUSDT.P",
   DOGE:"BINANCE:DOGEUSDT.P", LINK:"BINANCE:LINKUSDT.P", AVAX:"BINANCE:AVAXUSDT.P",
   EURUSD:"OANDA:EURUSD", GBPUSD:"OANDA:GBPUSD", USDJPY:"OANDA:USDJPY", USDKRW:"FX_IDC:USDKRW",
-  SPY:"HIP3XYZ:SP500USDC.P", QQQ:"HIP3XYZ:XYZ100USDC.P", GOLD:"HIP3XYZ:GOLDUSDC.P", SILVER:"HIP3XYZ:SILVERUSDC.P",
+  SPY:"HIP3XYZ:SP500USDC.P", QQQ:"HIP3XYZ:XYZ100USDC.P", GOLD:"BINANCE:XAUUSDT.P", SILVER:"HIP3XYZ:SILVERUSDC.P",
   // OIL: the actual Trade[XYZ]/Hyperliquid-listed symbol for the exact "xyz:CL"
   // market this app trades OIL on (same dex, same coin) — NOT a different
   // provider's proxy quote like OANDA's WTI CFD, which trades at a visibly
@@ -23907,106 +23912,54 @@ function initLightbox(){
 // isFreshAccount / initAuth()'s onAuthStateChanged) — never again after
 // that automatically, on any device. Anyone can replay it manually from
 // Profil → "Revoir le tutoriel" (#tour-replay-btn).
+// v4370 : refait pour le nouveau terminal. Chaque étape cite plusieurs cibles, la première
+// visible gagne ; une étape sans cible à l'écran (autre style de terminal, téléphone) est sautée.
 const TOUR_STEPS = [
-  { selector:'.widget[data-widget="watchlist"]', phone:"#mt-sym",
-    title:"Les marchés",
-    text:"Cette liste, c'est tout ce qui se trade ici : crypto, EUR/USD, indices, métaux. Clique sur une ligne pour l'envoyer dans le graphique et le ticket d'ordre." },
-  { selector:'.widget[data-widget="chart"]',
-    title:"Le graphique",
-    text:"TradingView est affiché par défaut (bouton « Interne » pour basculer sur le chart maison). Juste au-dessus dans la colonne de gauche, le widget Sessions te dit en direct quels marchés (Asie, Londres, New York) sont ouverts." },
-  { selector:'.widget[data-widget="ticket"]', phone:"#mt-bar",
-    title:"Passer un ordre",
-    text:"Long ou Short, Marché (exécution immédiate, frais taker) ou Limite (tu fixes ton prix, frais maker moins chers), ton levier, ta marge Isolated/Cross, et en option un Take Profit / Stop Loss dès l'ouverture. Un terme n'est pas clair ? Clique sur le bouton « ? » juste au-dessus, en jaune." },
-  { selector:'.widget[data-widget="positions"]',
-    title:"Gérer tes positions et tes ordres",
-    text:"Une fois une position ouverte, retrouve-la ici : modifie son Take Profit / Stop Loss, utilise le raccourci Breakeven pour sécuriser ton entrée une fois en gain, ou clôture-la en partie seulement. Un ordre Limite pas encore exécuté attend juste en dessous dans Ordres en attente — modifiable ou annulable tant qu'il n'a pas rempli." },
-  { selector:'.widget[data-widget="account"]',
-    title:"Ton compte",
-    text:"Cash, équité, marge utilisée et marge libre — tout est suivi en direct ici." },
+  { on:['.widget[data-widget="watchlist"]', '#mt-sym', '#mt-sym-n'],
+    title:"Choisis un marché", text:"Crypto, indices, actions, or, pétrole, devises. Un clic, et tout l'écran passe sur ce marché." , phone:"Crypto, indices, actions, or, pétrole, devises. Touche ici pour changer de marché." },
+  { on:['.widget[data-widget="chart"]'],
+    title:"Lis le graphique", text:"En haut, l'unité de temps : 1m pour chaque minute, 1J pour chaque jour. Glisse pour remonter dans le temps, molette pour zoomer.", phone:"En haut, l'unité de temps : 1m pour chaque minute, 1J pour chaque jour. Touche le graphique une fois, puis glisse ou pince pour zoomer." },
+  { on:['#chart-ind-btn', '#mt-tools-btn'],
+    title:"Ajoute tes outils", text:"Moyennes, VWAP, footprint, heatmap du carnet : tout est ici, rangé du plus simple au plus avancé.", phone:"Moyennes, VWAP, footprint, dessins : tout est dans Outils, rangé du plus simple au plus avancé." },
+  { on:['.widget[data-widget="ticket"]', '#mt-bar'],
+    title:"Passe un ordre", text:"Long si tu penses que ça monte, Short si tu penses que ça baisse. Règle la taille avant le levier. Un mot t'échappe ? Clique sur le «\u00a0?\u00a0» en haut du ticket.", phone:"Long si tu penses que ça monte, Short si tu penses que ça baisse. Le ticket s'ouvre avec la taille, le levier et tes sorties." },
+  { on:['#sl-input'], up:".field-row",
+    title:"Prévois ta sortie", text:"SL, le prix où tu coupes la perte. TP, le prix où tu prends le gain. Pose-les avant d'ouvrir, pas quand ça bouge." },
+  { on:['.txd-tabs', '.widget[data-widget="positions"]'], also:['.widget[data-widget="positions"]'],
+    title:"Suis tes positions", text:"Ta position s'affiche ici avec son gain en direct. Tu peux déplacer ton stop, en fermer une partie, ou tout fermer. Les autres onglets : ordres en attente, historique, performance." },
+  { on:['.acct-strip'],
+    title:"Garde un œil sur ton équité", text:"C'est ce que vaut ton compte, positions ouvertes comprises. C'est elle qui compte au classement. L'argent est fictif, donc tu peux te tromper." },
+  { on:['#beginner-btn'],
+    title:"Trop de choses d'un coup ?", text:"Ce bouton passe en mode débutant : seulement l'essentiel. Et si tu veux revoir ce tutoriel, il est dans ton profil." },
 ];
-let tourStepIndex = 0;
+let tourStepIndex = 0, tourList = [];
+function tourSee(e){ if (!e) return null; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width>3 && r.height>3 && s.visibility!=="hidden" && s.display!=="none" && r.right>0 && r.left<innerWidth ? r : null; }
+function tourTarget(s){ for (const q of s.on){ let e = document.querySelector(q); if (e && s.up) e = e.closest(s.up)||e; if (tourSee(e)) return e; } return null; }
+// Rectangle à éclairer, ramené dans l'écran.
+function tourRect(s){
+  const t = tourTarget(s); if (!t) return null; const R = [t].concat((s.also||[]).map(q=>document.querySelector(q))).map(tourSee).filter(Boolean), p = 6;
+  const x0 = Math.max(4, Math.min(...R.map(r=>r.left))-p), y0 = Math.max(4, Math.min(...R.map(r=>r.top))-p), x1 = Math.min(innerWidth-4, Math.max(...R.map(r=>r.right))+p), bar = mtPhone() && !t.closest(".mt-bar") && document.getElementById("mt-bar"), y1 = Math.min(bar && tourSee(bar) ? bar.getBoundingClientRect().top-4 : innerHeight-4, Math.max(...R.map(r=>r.bottom))+p); return {x0, y0, x1, y1, w:x1-x0, h:y1-y0};
+}
 function positionTourStep(){
-  const overlay = document.getElementById("tour-overlay");
-  if (!overlay || overlay.hidden) return;
-  const highlight = document.getElementById("tour-highlight");
-  const card = document.getElementById("tour-card");
-  const step = TOUR_STEPS[tourStepIndex];
-  const sel = step.phone && mtPhone() ? step.phone : step.selector; // téléphone : ces widgets s'ouvrent depuis la barre du bas
-  const target = sel ? document.querySelector(sel) : null;
-  // offsetParent is null both for display:none and for [hidden] elements —
-  // a cheap "is this actually on screen" check without extra bookkeeping.
-  const visible = target && (target.offsetParent !== null || target.id==="mt-bar"); // position:fixed : offsetParent vaut null
-  const pad = 6;
-  const cardWidth = Math.min(300, window.innerWidth - 32);
-  card.style.width = cardWidth + "px";
-  if (visible){
-    // Instant (not smooth) on purpose: a smooth scroll is still animating
-    // when the very next line reads getBoundingClientRect(), so the
-    // highlight would be computed against the pre-scroll position and could
-    // land over the wrong widget entirely for a widget that needed real
-    // scrolling (e.g. "center" trying to center a widget taller than the
-    // viewport). Instant scroll is synchronous, so the rect below is always
-    // correct for the final, settled position. "nearest" (not "center")
-    // also means it usually doesn't scroll at all when the widget is
-    // already fully visible, which is the common case on a normal desktop
-    // viewport.
-    target.scrollIntoView({behavior:"auto", block:"nearest", inline:"nearest"});
-    // Native scrollIntoView has no idea header.topbar is position:sticky —
-    // "nearest" happily aligns a target's top edge to y=0 of the viewport,
-    // which is BEHIND the sticky header (whose height itself varies with
-    // viewport width, since its nav wraps onto a second line on narrower
-    // windows). For a widget taller than the header this only clips an
-    // unnoticeable sliver, but for a short one (account, positions) the
-    // header can cover it entirely — the highlight then lands squarely on
-    // the header/nav instead of the widget, looking like it's pointing at
-    // nothing. Nudge the scroll position down by whatever the header still
-    // covers, synchronously, so the rect read right after is the final one.
-    const headerEl = document.querySelector("header.topbar");
-    const headerBottom = headerEl ? headerEl.getBoundingClientRect().bottom : 0;
-    const headerClearance = 12;
-    const preClear = target.getBoundingClientRect();
-    if (preClear.top < headerBottom + headerClearance){
-      window.scrollBy(0, preClear.top - (headerBottom + headerClearance));
-    }
-    const r = target.getBoundingClientRect();
-    highlight.style.display = "";
-    highlight.style.top = (r.top - pad) + "px";
-    highlight.style.left = (r.left - pad) + "px";
-    highlight.style.width = (r.width + pad*2) + "px";
-    highlight.style.height = (r.height + pad*2) + "px";
-    let top = r.bottom + pad + 12;
-    const cardEstHeight = 180;
-    if (top + cardEstHeight > window.innerHeight) top = Math.max(16, r.top - pad - 12 - cardEstHeight);
-    const left = Math.min(Math.max(16, r.left), Math.max(16, window.innerWidth - cardWidth - 16));
-    card.style.top = top + "px";
-    card.style.left = left + "px";
-  } else {
-    // Target widget missing or hidden (e.g. someone rearranged/hid it before
-    // the tour ran) — fall back to a centered card with no spotlight rather
-    // than breaking the tour.
-    highlight.style.display = "none";
-    card.style.top = (window.innerHeight/2 - 90) + "px";
-    card.style.left = ((window.innerWidth - cardWidth)/2) + "px";
+  const overlay = document.getElementById("tour-overlay"); if (!overlay || overlay.hidden) return; const hl = document.getElementById("tour-highlight"), card = document.getElementById("tour-card"), step = tourList[tourStepIndex]; if (!step){ endOnboardingTour(); return; }
+  document.getElementById("tour-step-count").textContent = (tourStepIndex+1)+" sur "+tourList.length; document.getElementById("tour-title").textContent = step.title; document.getElementById("tour-text").textContent = step.phone && mtPhone() ? step.phone : step.text;
+  document.getElementById("tour-prev-btn").hidden = tourStepIndex===0; document.getElementById("tour-next-btn").textContent = tourStepIndex===tourList.length-1 ? "C'est parti" : "Suivant";
+  const W = innerWidth, H = innerHeight, G = 14, M = 12, r = tourRect(step); card.style.width = Math.min(330, W-2*M)+"px"; const cw = card.offsetWidth, ch = card.offsetHeight, cl = (v, a, b)=>Math.max(a, Math.min(b, v)); overlay.classList.toggle("no-target", !r);
+  let x = (W-cw)/2, y = (H-ch)/2; hl.style.display = r ? "" : "none";
+  if (r){
+    hl.style.left = r.x0+"px"; hl.style.top = r.y0+"px"; hl.style.width = r.w+"px"; hl.style.height = r.h+"px"; const ax = cl((r.x0+r.x1)/2-cw/2, M, W-cw-M), ay = cl(r.y0+Math.min(r.h/2, 200)-ch/2, M, H-ch-M);
+    // à côté, sinon dessous, dessus, et en dernier recours dans un coin de la zone, jamais hors de l'écran
+    if (W>760 && r.x1+G+cw<=W-M){ x = r.x1+G; y = ay; } else if (W>760 && r.x0-G-cw>=M){ x = r.x0-G-cw; y = ay; } else if (r.y1+G+ch<=H-M){ x = ax; y = r.y1+G; } else if (r.y0-G-ch>=M){ x = ax; y = r.y0-G-ch; } else { x = cl(r.x1-cw-18, M, W-cw-M); y = cl(r.y1-ch-18, M, H-ch-M); }
   }
-  document.getElementById("tour-step-count").textContent = "Étape "+(tourStepIndex+1)+"/"+TOUR_STEPS.length;
-  document.getElementById("tour-title").textContent = step.title;
-  document.getElementById("tour-text").textContent = step.text;
-  if (visible && sel===step.phone) card.style.top = Math.max(16, target.getBoundingClientRect().top - pad - 12 - card.offsetHeight) + "px"; // au-dessus de la barre, sans la couvrir
-  document.getElementById("tour-prev-btn").hidden = tourStepIndex===0;
-  document.getElementById("tour-next-btn").textContent = (tourStepIndex===TOUR_STEPS.length-1) ? "Terminé" : "Suivant";
+  card.style.left = Math.round(x)+"px"; card.style.top = Math.round(y)+"px";
+}
+function tourGo(i){
+  tourStepIndex = i; const s = tourList[i], t = s && tourTarget(s); if (t && !t.closest(".mt-bar")){ const r = t.getBoundingClientRect(), hb = (document.querySelector("header.topbar")||document.body).getBoundingClientRect().bottom, bar = mtPhone() ? 150 : 0; if (r.top<hb || r.bottom>innerHeight-bar){ if (!t.closest("header")) window.scrollBy({top:r.height>innerHeight-hb-bar ? r.top-hb-10 : r.top<hb ? r.top-hb-10 : r.bottom-innerHeight+bar+10, behavior:"instant"}); } if (t.closest(".widget-body, .ticket")) t.scrollIntoView({block:"nearest", behavior:"instant"}); }
+  positionTourStep(); const n = document.getElementById("tour-next-btn"); if (n) n.focus({preventScroll:true});
 }
 function startOnboardingTour(){
-  tourStepIndex = 0;
-  const overlay = document.getElementById("tour-overlay");
-  if (!overlay) return;
-  // All 5 targets live on the Terminal view — switch there first (this used
-  // to only happen on the auto-trigger path; the manual "Revoir le
-  // tutoriel" button in Profil called this directly and left you on the
-  // Profil view, where every target is hidden and the tour effectively
-  // couldn't highlight anything).
-  switchView("terminal");
-  overlay.hidden = false;
-  positionTourStep();
+  const overlay = document.getElementById("tour-overlay"); if (!overlay) return; if (typeof chartFs!=="undefined" && chartFs) chartFsSet(false);
+  switchView("terminal"); window.scrollTo(0, 0); const go = ()=>{ tourList = TOUR_STEPS.filter(tourTarget); if (!tourList.length) return; overlay.hidden = false; tourGo(0); }; requestAnimationFrame(()=>requestAnimationFrame(go));
 }
 function endOnboardingTour(){
   const overlay = document.getElementById("tour-overlay");
@@ -24018,12 +23971,11 @@ function initOnboardingTour(){
   const skipBtn = document.getElementById("tour-skip-btn");
   const replayBtn = document.getElementById("tour-replay-btn");
   if (nextBtn) nextBtn.addEventListener("click", ()=>{
-    if (tourStepIndex>=TOUR_STEPS.length-1){ endOnboardingTour(); return; }
-    tourStepIndex++;
-    positionTourStep();
+    if (tourStepIndex>=tourList.length-1){ endOnboardingTour(); return; }
+    tourGo(tourStepIndex+1);
   });
   if (prevBtn) prevBtn.addEventListener("click", ()=>{
-    if (tourStepIndex>0){ tourStepIndex--; positionTourStep(); }
+    if (tourStepIndex>0) tourGo(tourStepIndex-1);
   });
   if (skipBtn) skipBtn.addEventListener("click", endOnboardingTour);
   if (replayBtn) replayBtn.addEventListener("click", startOnboardingTour);
@@ -27860,6 +27812,55 @@ kfCourse("products", {t:"Produits et brokers", s:"Ce que tu achètes vraiment, �
     q:["Une plateforme te montre +3 000 € de gains. Pour les retirer, il faut d'abord payer 400 € de frais. Que fais-tu ?", ["Tu paies : 400 € pour en récupérer 3 000, c'est encore très rentable, et les frais de retrait sont habituels.", "Tu demandes à payer les frais en les déduisant des gains, et tu patientes.", "Tu ne paies rien, tu gardes les preuves et tu le signales."], 2, "Un vrai broker déduit ses frais tout seul. Celui qui demande de l'argent pour rendre de l'argent n'a rien à rendre. En France : AMF Épargne Info Service et la plateforme THESEE."]}
 ]});
 
+// ---- Easter egg (v4370) : un clic sur le logo, et il imprime une vraie bande de téléscripteur. Cinq clics de suite : la parade. ----
+const EGG = {cv:null, g:null, W:0, H:0, T:[], F:[], raf:0, hits:[], ac:null, last:0};
+const EGG_SAY = ["1867, NEW YORK : LE PREMIER TELESCRIPTEUR BOURSIER", "COUPE TES PERTES", "LE MARCHE A TOUJOURS RAISON", "UN STOP NE RECULE JAMAIS", "QUI A CLIQUE SUR LE LOGO ?", "LA BANDE NE MENT JAMAIS"];
+function eggQuotes(){
+  const o = []; ["BTC", "GOLD", "ETH", "SPY"].forEach(s=>{ const m = typeof market!=="undefined" && market[s], a = ASSETS.find(x=>x.symbol===s); if (!m || !(m.last>0)) return; const c = +m.changePct; o.push((s==="GOLD" ? "OR" : s==="SPY" ? "S&P" : s)+" "+m.last.toLocaleString("fr-FR", {maximumFractionDigits:m.last>1000 ? 0 : 2}).replace(/[\u202f\u00a0]/g, " ")+(isFinite(c) ? (c>=0 ? " +" : " -")+Math.abs(c).toFixed(1).replace(".", ",")+"%" : "")); }); return o;
+}
+function eggText(){ const u = (state.username||"").toUpperCase().slice(0, 14); return ["PAPER TAPE"].concat(eggQuotes(), u ? ["SALUT "+u] : [], [EGG_SAY[Math.floor(Math.random()*EGG_SAY.length)]]).join("  *  ")+"   "; }
+function eggTick(){ try{ if (!EGG.ac) EGG.ac = new (window.AudioContext || window.webkitAudioContext)(); const c = EGG.ac, t = c.currentTime; if (c.state==="suspended") c.resume(); const o = c.createOscillator(), v = c.createGain(); o.type = "square"; o.frequency.value = 1500+Math.random()*500; v.gain.setValueAtTime(.012, t); v.gain.exponentialRampToValueAtTime(.0001, t+.018); o.connect(v); v.connect(c.destination); o.start(t); o.stop(t+.02); }catch(e){} }
+function eggOpen(){
+  if (EGG.cv) return; const c = EGG.cv = document.createElement("canvas"); c.className = "egg-cv"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c); const d = Math.min(2, window.devicePixelRatio||1); EGG.W = innerWidth; EGG.H = innerHeight; c.width = EGG.W*d; c.height = EGG.H*d; EGG.g = c.getContext("2d"); EGG.g.scale(d, d); EGG.last = performance.now(); EGG.raf = requestAnimationFrame(eggLoop);
+}
+function eggClose(){ cancelAnimationFrame(EGG.raf); EGG.T = []; EGG.F = []; if (EGG.cv) EGG.cv.remove(); EGG.cv = null; }
+function eggStart(el){
+  const r = el.getBoundingClientRect(), now = performance.now(), still = matchMedia("(prefers-reduced-motion:reduce)").matches; EGG.hits = EGG.hits.filter(t=>now-t<2600).concat(now);
+  el.classList.remove("egg-hit"); void el.getBoundingClientRect(); el.classList.add("egg-hit");
+  eggOpen(); const m = EGG.W<760, sg = m ? 9.4 : 11.4, x = r.right-r.width*.18, y = r.top+r.height*.42, tx = eggText();
+  if (EGG.hits.length>=5 && !still){ EGG.hits = []; eggParade(); return; }
+  if (EGG.T.filter(t=>!t.cut).length) return; if (EGG.T.length>2) EGG.T.shift();
+  const T = {x, y, sg, h:m ? 22 : 27, tx, n:[], left:tx.length, feed:0, cut:0, still};
+  if (still){ const n = Math.min(tx.length, Math.floor((EGG.W-x-14)/sg)); for (let i=0; i<=n; i++) T.n.push({x:x+(n-i)*sg, y, px:x+(n-i)*sg, py:y}); T.tx = tx.slice(0, n); T.left = 0; T.cut = now; }
+  EGG.T.push(T);
+}
+function eggParade(){
+  const q = eggQuotes().concat(["PAPER TAPE", "EDB", "BRAVO"]), n = EGG.W<760 ? 90 : 190; for (let i=0; i<n; i++) EGG.F.push({x:Math.random()*EGG.W, y:-30-Math.random()*EGG.H*1.7, v:120+Math.random()*150, a:Math.random()*6.3, w:(Math.random()-.5)*2.4, f:Math.random()*6.3, s:1+Math.random()*2.2, l:52+Math.random()*96, h:11+Math.random()*7, t:q[i%q.length], c:Math.random()});
+  for (let i=0; i<14; i++) setTimeout(eggTick, i*45);
+}
+function eggLoop(now){
+  const g = EGG.g, W = EGG.W, H = EGG.H, dt = Math.min(.033, (now-EGG.last)/1000||.016); EGG.last = now; g.clearRect(0, 0, W, H);
+  EGG.T = EGG.T.filter(T=>{ if (!T.still) eggStep(T, dt, now, H); const age = T.cut ? now-T.cut : 0, al = age>5200 ? 1-(age-5200)/900 : 1; if (al<=0) return false; eggDraw(g, T, al); return true; });
+  EGG.F = EGG.F.filter(p=>{ p.y += p.v*dt; p.f += p.s*2.4*dt; p.a += p.w*dt; p.x += Math.sin(p.f)*46*dt; if (p.y>H+60) return false; if (p.y<-60) return true; const k = Math.cos(p.f); g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, Math.max(.12, Math.abs(k))); g.fillStyle = k<0 ? "#d6cba9" : p.c<.12 ? "#f05a21" : "#f3ead0"; g.fillRect(-p.l/2, -p.h/2, p.l, p.h); if (k>.25 && p.l>70){ g.fillStyle = p.c<.12 ? "#fff" : "#3a3224"; g.font = "700 "+(p.h*.66).toFixed(1)+"px 'Courier New',Courier,monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(p.t, 0, 1, p.l-8); } g.restore(); return true; });
+  if (EGG.T.length || EGG.F.length) EGG.raf = requestAnimationFrame(eggLoop); else eggClose();
+}
+// La bande : une chaîne de points poussée hors du logo, un caractère après l'autre.
+function eggStep(T, dt, now, H){
+  const N = T.n, sg = T.sg, fl = H-T.h/2-3;
+  if (T.left>0){ T.feed += dt*(EGG.W<760 ? 280 : 430); while (T.feed>=sg && T.left>0){ T.feed -= sg; T.left--; N.push({x:T.x, y:T.y, px:T.x-sg*.55, py:T.y+.5}); if (T.left%2) eggTick(); } if (!T.left) T.cut = now; }
+  const G = 1050*dt*dt; N.forEach((p, i)=>{ const vx = (p.x-p.px)*.988, vy = (p.y-p.py)*.988; p.px = p.x; p.py = p.y; p.x += vx+Math.sin(now/700+i*.13)*.012; p.y += vy+G; });
+  const L = N.length, pull = (a, b, d, k, min)=>{ const dx = b.x-a.x, dy = b.y-a.y, l = Math.hypot(dx, dy)||.01; if (min && l>d) return; const f = (l-d)/l*k; a.x += dx*f; a.y += dy*f; b.x -= dx*f; b.y -= dy*f; };
+  for (let k=0; k<14; k++){ if (L && !T.cut){ const sp = Math.min(L, Math.round(Math.min(EGG.W*.3, 460)/sg)); for (let q=0; q<sp; q++){ const e = N[L-1-q], z = q/sp, f = q ? .5*(1-z)**1.5 : 1; e.x += (T.x+T.feed+q*sg*(1-.1*z)-e.x)*f; e.y += (T.y+z*z*sp*sg*.42-e.y)*f; } } for (let i=1; i<L; i++) pull(N[i-1], N[i], sg, .5); for (let i=3; i<L; i++) pull(N[i-3], N[i], sg*2.86, .16, true); N.forEach(p=>{ if (p.y>fl){ p.y = fl; p.px += (p.x-p.px)*.45; } if (p.x>EGG.W-6) p.x = EGG.W-6; if (p.x<6) p.x = 6; }); }
+}
+function eggDraw(g, T, al){
+  const N = T.n, h = T.h/2, L = N.length; if (L<2) return; g.save(); g.globalAlpha = al; const nx = [], ny = [];
+  for (let i=0; i<L; i++){ const a = N[Math.max(0, i-1)], b = N[Math.min(L-1, i+1)], dx = a.x-b.x, dy = a.y-b.y, l = Math.hypot(dx, dy)||1; nx[i] = -dy/l; ny[i] = dx/l; }
+  g.font = "700 "+(T.sg*1.52).toFixed(1)+"px 'Courier New',Courier,monospace"; g.textAlign = "center"; g.textBaseline = "middle"; const quad = (i, a, b)=>{ const p = N[i], q = N[i+1]; g.beginPath(); g.moveTo(p.x+nx[i]*a, p.y+ny[i]*a); g.lineTo(q.x+nx[i+1]*a, q.y+ny[i+1]*a); g.lineTo(q.x+nx[i+1]*b, q.y+ny[i+1]*b); g.lineTo(p.x+nx[i]*b, p.y+ny[i]*b); g.closePath(); };
+  g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 9; g.shadowOffsetY = 4; g.beginPath(); N.forEach((p, i)=>g[i ? "lineTo" : "moveTo"](p.x+nx[i]*h, p.y+ny[i]*h)); for (let i=L-1; i>=0; i--) g.lineTo(N[i].x-nx[i]*h, N[i].y-ny[i]*h); g.closePath(); g.fillStyle = "#efe5c8"; g.fill(); g.shadowColor = "transparent"; g.shadowBlur = 0; g.shadowOffsetY = 0;
+  for (let i=0; i<L-1; i++){ const s = Math.max(-1, Math.min(1, -ny[i])), v = Math.round(226+s*20); g.fillStyle = "rgb("+(v+10)+","+v+","+(v-30)+")"; quad(i, h+.4, -h-.4); g.fill(); g.strokeStyle = g.fillStyle; g.lineWidth = .8; g.stroke(); g.fillStyle = "rgba(110,90,50,.16)"; quad(i, h, h-1.4); g.fill(); quad(i, -h, -h+1.4); g.fill(); const c = T.tx[T.tx.length-1-i]; if (c && c!==" "){ const p = N[i], q = N[i+1]; g.save(); g.translate((p.x+q.x)/2, (p.y+q.y)/2+((i*7)%3-1)*.4); g.rotate(Math.atan2(-nx[i], ny[i])+Math.PI*(ny[i]<0 ? 0 : 0)); g.fillStyle = c==="*" ? "#c8451a" : "rgba(38,31,20,"+(.8+((i*13)%5)*.04)+")"; g.fillText(c, 0, 1); g.restore(); } }
+  g.restore();
+}
+document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest(".sb-brand, .tb-logo"); if (b) eggStart(b.matches("svg") ? b : b.querySelector(".brand-logo")||b); });
 // La loupe : on glisse sur le graphique, la bougie dessous s'ouvre en footprint.
 function kfLensHtml(){ return '<div class="kf-lens"><div class="kf-lr"><span data-l="t"></span><b data-l="d"></b><em data-l="v"></em></div><canvas></canvas></div>'; }
 function kfLens(box){
