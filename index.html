@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4370">
+<meta name="pt-build" content="4380">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -7427,6 +7427,33 @@
   .kf-end{padding:clamp(90px,16vh,190px) 28px;text-align:center;background:radial-gradient(60% 70% at 50% 100%,color-mix(in srgb,var(--s) 32%,transparent),transparent 72%);} .kf-end h2 span{display:inline-block;margin-top:14px;font-size:.5em;letter-spacing:-.03em;color:var(--mut);} .kf-again{margin-top:26px;padding:8px;border:0;background:none;color:var(--mut);font:500 15px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer;} .kf-again:hover{color:#fff;}
   .kn-anim{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-top:16px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent,#fff);font:640 15px var(--sans);cursor:pointer;} .kn-card-meta .an{background:color-mix(in srgb,var(--accent) 20%,transparent) !important;color:color-mix(in srgb,var(--accent) 70%,var(--text)) !important;font-weight:650;}
   @media (max-width:759px){ .kf-bar{gap:12px;padding:0 12px;} .kf-bar nav{gap:5px;} .kf-bar nav span,.kf-bar > button span{display:none;} .kf-bar nav i{margin:0;} .kf-bar nav button{padding:12px 0;} .kf-bar > button{font-size:13.5px;} .kf-hero{min-height:calc(100svh - var(--topbar-h) - var(--tabbar-h) - 50px);} .kf-f{height:calc(var(--n)*108vh);} .kf-f .flm-st{height:calc(100svh - var(--topbar-h) - var(--tabbar-h) - 50px);} .kf-n{left:16px;top:14px;font-size:14.5px;} .kf-f .flm-c{padding-top:42px;} .kf-f .flm-c p{font-size:16px;line-height:1.42;} .kf-q,.kf-try{padding-left:16px;padding-right:16px;} .kf-try{padding-bottom:0;} .kf-lens canvas{height:440px;} }
+  /* ============ Investissement (v4380) ============ */
+  body[data-view="invest"] main{padding:0;max-width:none;} body[data-view="invest"] #invest-root{display:block;max-width:none;margin:0;}
+  .ix{--gx:clamp(16px,2.8vw,42px);--hi:color-mix(in srgb,var(--text) 13%,transparent);font:450 15.5px/1.5 var(--sans);color:var(--text);font-variant-numeric:tabular-nums;} .ix *{box-sizing:border-box;min-width:0;} .ix :is(h1,h2,h3,p,ul,dl,dd){margin:0;padding:0;} .ix ul{list-style:none;} .ix button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;} .ix button:disabled{cursor:not-allowed;opacity:.4;} .ix canvas{display:block;width:100%;} .ix [hidden]{display:none !important;} .ix :focus-visible{outline:2px solid var(--accent-light);outline-offset:2px;border-radius:6px;} .ix .m{color:var(--text-dim);} .ix .up{color:var(--long);} .ix .down{color:var(--short);} .ix-w{padding-inline:var(--gx);padding-bottom:56px;} .ix-w:has(+ .ix-cvb),.ix-w:has(+ .ix-lab){padding-bottom:0;}
+  .ix h2{font-size:clamp(20px,1.7vw,25px);font-weight:600;letter-spacing:-.03em;line-height:1.15;} .ix h2 + p{color:var(--text-dim);margin-top:5px;max-width:62ch;} .ix-nt{color:var(--text-dim);font-size:14px;margin-top:12px !important;max-width:70ch;}
+  .ix .ix-b{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:var(--radius-sm);background:var(--text);color:var(--bg);font-weight:600;white-space:nowrap;transition:filter .15s;} .ix .ix-b:hover:not(:disabled){filter:brightness(1.1);} .ix .ix-b.x{background:var(--panel-2);color:var(--text);} .ix .ix-b.s{min-height:36px;padding:0 13px;font-size:14.5px;} .ix .ix-b.l{min-height:52px;font-size:17px;padding:0 28px;}
+  .ix-top{position:sticky;top:var(--topbar-h);z-index:12;display:flex;align-items:center;gap:12px;height:58px;padding-inline:var(--gx);background:var(--bg);border-bottom:1px solid var(--border-soft);} .ix-top nav{display:flex;gap:24px;align-self:stretch;margin-right:auto;overflow-x:auto;scrollbar-width:none;} .ix-top nav button{position:relative;flex:none;color:var(--text-dim);font-weight:550;white-space:nowrap;} .ix-top nav button:hover{color:var(--text);} .ix-top nav [aria-selected=true]{color:var(--text);} .ix-top nav [aria-selected=true]::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--text);}
+  .ix-sg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-sm);background:var(--panel-2);} .ix .ix-sg button{min-height:34px;padding:0 13px;border-radius:calc(var(--radius-sm) - 2px);color:var(--text-dim);font-weight:550;font-size:14.5px;white-space:nowrap;text-align:center;} .ix .ix-sg [aria-pressed=true]{background:var(--hi);color:var(--text);} .ix-sg.w{display:flex;} .ix-sg.w button{flex:1;} .ix-sg.off,.tl.off button:not([data-v=tv]){opacity:.35;pointer-events:none;}
+  .ix-hero{padding-top:clamp(24px,4vh,40px);} .ix-tot{font-size:clamp(44px,5.8vw,82px);font-weight:600;letter-spacing:-.055em;line-height:1;} .ix-tot small{font-size:.5em;color:var(--text-dim);letter-spacing:-.03em;margin-left:.1em;} .ix-hero p{margin-top:10px !important;font-size:17px;color:var(--text-dim);max-width:72ch;} .ix-hero b{font-weight:600;} .ix-cvb{position:relative;margin-top:14px;} #ix-cv{height:clamp(250px,40vh,400px);touch-action:pan-y;cursor:crosshair;} #ix-cv-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:0 24px;margin-inline:var(--gx);border-radius:var(--radius);background:var(--panel);} #ix-cv-empty b{font-size:20px;font-weight:600;letter-spacing:-.02em;} #ix-cv-empty span{color:var(--text-dim);}
+  .ix-lg{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:12px;color:var(--text-dim);font-size:14.5px;} .ix-lg i{display:inline-block;width:16px;height:3px;border-radius:9px;margin-right:8px;vertical-align:middle;} .ix-lg i.d{width:9px;height:9px;border-radius:50%;border:2px solid var(--accent-light);} .ix-lg .ix-sg{margin-left:auto;}
+  .ix-kp{display:grid;grid-template-columns:repeat(6,1fr);margin-top:26px;border-block:1px solid var(--border-soft);} .ix-kp div{padding:17px 14px 17px 0;} .ix-kp div + div{padding-left:18px;border-left:1px solid var(--border-soft);} .ix-kp span{display:block;color:var(--text-dim);font-size:14.5px;} .ix-kp b{display:block;font-size:clamp(18px,1.6vw,23px);font-weight:600;letter-spacing:-.03em;margin-top:2px;} .ix-kp em{display:block;font-style:normal;font-size:14px;color:var(--text-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ix-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;padding-top:clamp(42px,6vh,64px);margin-bottom:16px;} .ix-hd.t{padding-top:32px;} .ix-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;} #ix-map{position:relative;height:clamp(320px,44vh,440px);} #ix-map button{position:absolute;padding:11px 13px;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:filter .15s;} #ix-map button[data-ix]:hover{filter:brightness(1.14);} #ix-map button:not([data-ix]){cursor:default;} #ix-map b{font-weight:600;font-size:15.5px;line-height:1.15;letter-spacing:-.015em;} #ix-map span{font-size:14px;opacity:.88;white-space:nowrap;} #ix-map .big b{font-size:22px;} #ix-map .big span{font-size:16.5px;} #ix-map .tiny{padding:7px 8px;} #ix-map .tiny b{font-size:13px;} #ix-map .tiny span{display:none;}
+  .ix-two{display:grid;grid-template-columns:1.15fr 1fr;gap:0 clamp(32px,4.6vw,76px);} .ix-ct li{display:grid;grid-template-columns:150px 1fr 96px;gap:14px;align-items:center;height:40px;} .ix-ct .tr{position:relative;height:14px;} .ix-ct .tr i{position:absolute;top:0;height:100%;border-radius:3px;} .ix-ct .tr::before{content:"";position:absolute;left:var(--z);top:-13px;height:40px;width:1px;background:var(--border);} .ix-ct b{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ix-ct span{text-align:right;font-weight:600;}
+  .ix-ag li{display:grid;grid-template-columns:58px 1fr auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border-soft);} .ix-ag li:last-child{border:0;} .ix-ag .dt{font-size:21px;font-weight:600;letter-spacing:-.04em;line-height:1;} .ix-ag .dt small{display:block;font-size:13.5px;font-weight:500;color:var(--text-dim);letter-spacing:0;margin-top:4px;} .ix-ag b{display:block;font-weight:550;} .ix-ag small{color:var(--text-dim);font-size:14px;} .ix-ag .n{font-weight:600;text-align:right;white-space:nowrap;}
+  .ix-first{padding-top:44px;} .ix-first > div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;} .ix-first button{padding:22px 22px 26px;border-radius:var(--radius);background:var(--panel);transition:background .15s;} .ix-first button:hover{background:var(--panel-2);} .ix-first b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;} .ix-first span{display:block;margin-top:6px;color:var(--text-dim);}
+  .ix-lab{margin-top:clamp(50px,7vh,76px);background:var(--panel);border-top:1px solid var(--border-soft);display:grid;grid-template-columns:1fr 1fr;} .ix-w + .ix-lab{margin-top:clamp(50px,7vh,76px);} .ix-lab > div{padding:clamp(30px,5vh,48px) var(--gx) 56px;} .ix-lab > div + div{border-left:1px solid var(--border-soft);} .ix-lab p{color:var(--text-dim);} .ix-lab.one{grid-template-columns:minmax(0,920px);justify-content:center;} .ix-res{font-size:clamp(32px,3.4vw,50px);font-weight:600;letter-spacing:-.05em;line-height:1.08;margin-top:20px;} .ix-lab canvas{height:176px;margin:20px 0 12px;} .ix-tk0{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+  .ix-rg{display:block;color:var(--text-dim);} .ix-rg span{display:flex;justify-content:space-between;} .ix-rg output{color:var(--text);font-weight:600;} .ix-rg input{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;display:block;} .ix-rg input::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:var(--border);} .ix-rg input::-moz-range-track{height:4px;border-radius:9px;background:var(--border);} .ix-rg input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--text);border:0;} .ix-rg input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--text);border:0;}
+  .ix-env{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border-soft);padding-top:24px;} .ix-env > div{padding:0 clamp(18px,3vw,44px) 26px 0;} .ix-env > div + div{border-left:1px solid var(--border-soft);padding-inline:clamp(18px,3vw,44px) 0;} .ix-env b.v{display:block;font-size:clamp(28px,3vw,44px);font-weight:600;letter-spacing:-.05em;line-height:1.1;margin:2px 0 12px;} .ix-sp{display:flex;height:10px;gap:2px;border-radius:5px;overflow:hidden;} .ix-env dl{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:12px;font-size:14.5px;color:var(--text-dim);} .ix-env :is(dt,dd){display:inline;} .ix-env dd{color:var(--text);font-weight:600;}
+  .ix-tb{width:100%;border-collapse:collapse;} .ix-tb th{font:500 14px var(--sans);text-transform:none;letter-spacing:0;color:var(--text-dim);text-align:right;padding:10px 12px;border-bottom:1px solid var(--border-soft);white-space:nowrap;background:none;} .ix-tb td{padding:12px;border-bottom:1px solid var(--border-soft);text-align:right;white-space:nowrap;font-size:15.5px;} .ix-tb :is(th,td):first-child{text-align:left;padding-left:0;} .ix-tb :is(th,td):last-child{padding-right:0;} .ix-tb tr[data-ix]{cursor:pointer;} .ix-tb tr[data-ix]:hover td{background:color-mix(in srgb,var(--text) 4%,transparent);} .ix-tb b{font-weight:600;} .ix-tb td > small{display:block;color:var(--text-faint);font-size:14px;} .ix-tb td > small.up{color:var(--long);} .ix-tb td > small.down{color:var(--short);} .ix-tb canvas{width:110px;height:32px;margin-left:auto;} .ix-tx tr:last-child td{font-weight:600;font-size:17px;border:0;}
+  .ix-as{display:flex;align-items:center;gap:13px;} .ix-as b{display:block;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;} .ix-as small{display:block;color:var(--text-faint);font-size:14px;} .ix .inv-mono{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--panel-2);border:0;color:var(--text);font:600 12.5px var(--sans);letter-spacing:-.02em;} .ix-wg{display:inline-block;width:60px;height:5px;border-radius:9px;background:var(--border);margin-right:10px;vertical-align:middle;overflow:hidden;} .ix-wg i{display:block;height:100%;background:var(--text);border-radius:9px;} .ix-none{padding:44px 0;display:flex;flex-direction:column;gap:4px;} .ix-none b{font-size:18px;font-weight:600;} .ix-none span{color:var(--text-dim);} .ix-ck{height:8px;border-radius:9px;background:var(--border);overflow:hidden;margin:14px 0 8px;} .ix-ck i{display:block;height:100%;background:var(--accent-light);border-radius:9px;} .ix-bt{display:flex;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:14.5px;} #ix-dv{height:250px;margin-top:22px;} .ix .iv-empty-plan{align-items:flex-start;text-align:left;border:0;padding:4px 0;background:none;} .ix .iv-empty-ic{display:none;} .ix :is(.num,.iv-h-when,.iv-h-env,.iv-plan b){font-family:var(--sans);letter-spacing:0;} .ix .iv-plan b{font-size:15.5px;font-weight:600;} .ix .iv-plan span{font-size:14px;} .ix .iv-plan .iv-btn{font-size:14px;min-height:34px;} .ix .iv-h-row{font-size:15px;} .ix :is(.iv-h-when,.iv-h-env,.iv-h-fee){font-size:13.5px;} .ix .iv-h-row > i{display:none;} .ix .iv-h-row{grid-template-columns:auto auto minmax(0,1fr) auto;} .ix .iv-link{min-height:40px;font-size:15px;}
+  .ix-ws{display:grid;grid-template-columns:286px minmax(0,1fr) 312px;height:calc(100vh - var(--topbar-h) - 58px);min-height:600px;} .ix-ws .li{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--border-soft);} .ix-ws .li input{margin:14px 14px 10px;height:42px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--panel);color:var(--text);font:450 16px var(--sans);} .ix-ws .fl{display:flex;gap:2px;padding:0 12px 10px;flex-wrap:wrap;} .ix-ws .fl button{min-height:32px;padding:0 10px;border-radius:8px;color:var(--text-dim);font-weight:550;font-size:14px;} .ix-ws .fl [aria-pressed=true]{background:var(--hi);color:var(--text);} .ix-ws .ls{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--border) transparent;} .ix-ws .ls button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;padding:9px 14px 9px 17px;box-shadow:inset 0 0 0 transparent;} .ix-ws .ls button:hover{background:color-mix(in srgb,var(--text) 4%,transparent);} .ix-ws .ls [aria-current]{background:var(--panel-2);box-shadow:inset 3px 0 0 var(--text);} .ix-ws .ls b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ix-ws .ls small{font-size:14px;color:var(--text-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ix-ws .ls .r{text-align:right;} .ix-ws small.up{color:var(--long);} .ix-ws small.down{color:var(--short);} .ix-ws .ls .ix-nt{padding:0 17px;}
+  .ix-ws .ch{display:flex;flex-direction:column;min-height:0;} .ix-ws .hh{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 18px 10px;} #ix-ci{display:flex;align-items:center;} .ix-ws .hh .ix-as b{font-size:20px;letter-spacing:-.025em;line-height:1.2;} .ix-ws .pp{font-size:25px;font-weight:600;letter-spacing:-.04em;margin-left:20px;white-space:nowrap;} .ix-ws .pp small{font-size:15.5px;letter-spacing:0;margin-left:9px;color:var(--text-dim);} .ix-ws .tl{display:flex;gap:4px;padding:0 14px 8px;flex-wrap:wrap;} .ix-ws .tl button{min-height:32px;padding:0 11px;border-radius:8px;color:var(--text-faint);font-weight:550;font-size:14px;white-space:nowrap;} .ix-ws .tl [aria-pressed=true]{color:var(--text);background:var(--hi);} .ix-ws .tl [data-v=tv]{margin-left:auto;} .ix-ws .bx{position:relative;flex:1;min-height:240px;} #ix-cc{position:absolute;inset:0;height:100%;cursor:crosshair;touch-action:pan-y;} #ix-tvb{position:absolute;inset:0;} #ix-tvb .ivc-chart{height:100%;min-height:0;border:0;border-radius:0;} .ix-ws .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-dim);} .ix-ws .ch > .ix-nt{margin:8px 18px !important;max-width:none;} .ix-ws .st{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--border-soft);} .ix-ws .st div{padding:12px 8px 13px 18px;border-left:1px solid var(--border-soft);} .ix-ws .st div:first-child{border:0;} .ix-ws dt{color:var(--text-dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ix-ws dd{font-weight:600;font-size:16.5px;letter-spacing:-.02em;white-space:nowrap;}
+  .ix-ws .or{border-left:1px solid var(--border-soft);padding:14px 18px 84px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;} .ix-ws .tk{display:flex;flex-direction:column;} .ix-ws .tk .ix-sg + .ix-sg{margin-top:8px;} .ix-ws .am{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--text);margin:16px 0 8px;} .ix-ws .am input{flex:1;width:100%;background:none;border:0;color:var(--text);font:600 36px var(--sans);letter-spacing:-.045em;padding:0;outline:0;} .ix-ws .am button{flex:none;min-height:36px;padding:0 10px;border-radius:8px;font-weight:600;color:var(--text-dim);background:var(--panel-2);} .ix-ws .cp{display:flex;gap:6px;margin-bottom:10px;} .ix-ws .cp button{flex:1;min-height:36px;border-radius:9px;background:var(--panel-2);text-align:center;font-weight:550;font-size:14.5px;color:var(--text-dim);} .ix-ws .cp button:hover{color:var(--text);} .ix-ws :is(#ix-sum,.po) p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--text-dim);} .ix-ws :is(#ix-sum,.po) b{color:var(--text);font-weight:600;text-align:right;} .ix-ws :is(#ix-sum,.po) :is(b,span).up{color:var(--long);} .ix-ws :is(#ix-sum,.po) :is(b,span).down{color:var(--short);} .ix-ws .po + .po{border-top:1px solid var(--border-soft);margin-top:6px;padding-top:6px;} .ix-ws #ix-sum .wn{display:block;color:var(--warn);font-size:14.5px;} .ix-ws .err{color:var(--short);font-size:14.5px;margin-top:4px;} .ix-ws #ix-go{margin-top:12px;} .ix-ws #ix-plan{margin-top:8px;} .ix-ws h3{font-size:15px;font-weight:600;margin:22px 0 6px;} .ix-ws .ab{color:var(--text-dim);font-size:15px;} .ix-ws .ab + .ab{margin-top:8px;} .ix-bf{margin-top:12px;} .ix-bf div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14.5px;color:var(--text-dim);} .ix-bf b{color:var(--text);font-weight:600;text-align:right;}
+  .ix-in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,100px);align-items:center;padding:clamp(48px,11vh,120px) var(--gx) clamp(40px,8vh,90px);} .ix-in h1{font-size:clamp(40px,5.2vw,76px);font-weight:600;letter-spacing:-.05em;line-height:1.02;text-wrap:balance;} .ix-in p{font-size:18px;color:var(--text-dim);margin:18px 0 28px !important;max-width:48ch;} .ix-in li{padding:18px 0;border-top:1px solid var(--border-soft);} .ix-in li:last-child{border-bottom:1px solid var(--border-soft);} .ix-in li b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;} .ix-in li span{color:var(--text-dim);} .ix-in + .ix-lab{margin-top:0;}
+  @media (max-width:1240px){ .ix-ws{grid-template-columns:240px minmax(0,1fr) 280px;} .ix-tb .h2{display:none;} .ix-kp{grid-template-columns:repeat(3,1fr);} .ix-kp div:nth-child(4){border-left:0;padding-left:0;} .ix-kp div:nth-child(n+4){border-top:1px solid var(--border-soft);} .ix-ws .st{grid-template-columns:repeat(3,1fr);} .ix-ws .st div:nth-child(4){border-left:0;} .ix-ws .st div:nth-child(n+4){border-top:1px solid var(--border-soft);} }
+  @media (max-width:980px){ .ix-ws{display:flex;flex-direction:column;height:auto;min-height:0;} .ix-ws .li{order:3;border:0;border-top:1px solid var(--border-soft);margin-top:10px;} .ix-ws .ls{overflow:visible;} .ix-ws .or{order:2;border:0;padding:6px var(--gx) 20px;} .ix-ws .bx{flex:none;height:46vh;min-height:300px;} .ix-ws .st{border-bottom:1px solid var(--border-soft);} .ix-ws .tl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;} .ix-ws .tl button{flex:none;} .ix-in{grid-template-columns:1fr;} }
+  @media (max-width:759px){ .ix-top{height:52px;padding-inline:0;} .ix-top nav{padding-inline:16px;gap:22px;} .ix-top .ix-b{display:none;} .ix-top .ix-b.s{display:inline-flex;margin-right:12px;} .ix-lg .ix-sg{margin-left:0;width:100%;} .ix-lg .ix-sg button{flex:1;} .ix-kp{grid-template-columns:1fr 1fr;} .ix-kp div,.ix-kp div + div,.ix-kp div:nth-child(4){padding:13px 0;border-left:0;border-top:1px solid var(--border-soft);} .ix-kp div:nth-child(-n+2){border-top:0;} .ix-kp div:nth-child(even){padding-left:16px;border-left:1px solid var(--border-soft);} .ix-two,.ix-lab,.ix-env,.ix-first > div{grid-template-columns:minmax(0,1fr);} .ix-lab > div + div{border-left:0;border-top:1px solid var(--border-soft);} .ix-env > div,.ix-env > div + div{padding:0 0 20px;border-left:0;} .ix-env > div + div{border-top:1px solid var(--border-soft);padding-top:18px;} .ix-ct li{grid-template-columns:112px 1fr 80px;gap:10px;} #ix-map{height:500px;} .ix-tb .h1{display:none;} .ix-tb :is(th,td){padding-inline:6px;} .ix-tx :is(th,td){padding-inline:4px;font-size:14px;} .ix-tx tr:last-child td{font-size:14.5px;} .ix-as b{white-space:normal;line-height:1.2;} .ix-tb .ix-as b{font-size:15.5px;} .ix-hd .ix-sg{width:100%;} .ix-hd .ix-sg button{flex:1;padding:0 6px;} .ix-ws .hh{flex-wrap:wrap;padding:12px 16px 8px;gap:10px;} .ix-ws .hh > .ix-sg{width:100%;} .ix-ws .hh > .ix-sg button{flex:1;} #ix-ci{width:100%;justify-content:space-between;} .ix-ws .hh .ix-as b{font-size:18px;} .ix-ws .pp{font-size:21px;margin-left:10px;text-align:right;} .ix-ws .pp small{display:block;margin:0;font-size:14px;} .ix-ws .st div{padding:10px 6px 11px 14px;} .ix-ws dd{font-size:15px;} .ix-ws .fl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;} .ix-ws .fl button{flex:none;} .ix-ws .st div:nth-child(4){padding-left:14px;} }
+
   /* v4370 : la bande qui sort du logo */
   .egg-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:99990;pointer-events:none;} .brand-logo.egg-hit{animation:eggHit .32s ease-out;} @keyframes eggHit{30%{transform:scale(.88) rotate(-5deg);} 65%{transform:scale(1.06) rotate(2deg);}} @media (prefers-reduced-motion:reduce){ .brand-logo.egg-hit{animation:none;} }
 
@@ -8695,7 +8722,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4370 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4380 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -36920,6 +36947,7 @@ function investBondCouponsBetween(a, qty, from, to){
   s.flows.forEach(d=>{ if (d<=to) out.push({d, amount: qty*INVEST_BOND_NOMINAL*b.cpn/100/b.freq*fx}); });
   return out;
 }
+const ivMoney = (v, d)=>typeof v!=="number" || !isFinite(v) ? "—" : (v<0 ? "−" : "")+Math.abs(v).toLocaleString("fr-FR", {minimumFractionDigits:d==null ? 2 : d, maximumFractionDigits:d==null ? 2 : d}).replace(/\u202f/g, "\u00a0")+"\u00a0$", ivSigned = v=>typeof v!=="number" || !isFinite(v) ? "—" : (v>=0 ? "+" : "")+ivMoney(v), ivPct = v=>typeof v!=="number" || !isFinite(v) ? "—" : (v>=0 ? "+" : "−")+Math.abs(v).toLocaleString("fr-FR", {minimumFractionDigits:1, maximumFractionDigits:Math.abs(v)<1 ? 2 : 1})+"\u00a0%";
 function investQuote(a){
   if (a.src.bond) return investBondQuote(a);
   if (a.src.eu){
@@ -37023,7 +37051,7 @@ function investFmtQty(a, q){
 function investFmtPx(p){
   if (p==null || !isFinite(p)) return "—";
   const d = p<1 ? 4 : 2;
-  return "$"+p.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+  return p.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/\u202f/g,"\u00a0")+"\u00a0$";
 }
 function investFmtEur(p){
   if (p==null || !isFinite(p)) return "—";
@@ -37088,7 +37116,7 @@ function investCheckOrder(id, env, side, qty, atOpen, exceptId){
   const gross = qty*q.px, fee = gross*INVEST_FEE_RATE;
   if (side==="buy"){
     const total = gross+fee, reserved = investPendingReserve(env, exceptId), avail = inv[env].cash-reserved;
-    if (total > avail+1e-9) return {err:"Espèces insuffisantes dans le "+investEnvName(env)+" ("+fmtMoney(Math.max(0, avail))+(reserved>0.5 ? " après les ordres en attente" : "")+")"+(inv.reserve>0.5 ? ". Verse d'abord tes liquidités à placer." : ". Vends des titres pour libérer des espèces.")+"", px:q.px, gross, fee, total};
+    if (total > avail+1e-9) return {err:"Espèces insuffisantes dans le "+investEnvName(env)+" ("+ivMoney(Math.max(0, avail))+(reserved>0.5 ? " après les ordres en attente" : "")+")"+(inv.reserve>0.5 ? ". Verse d'abord tes liquidités à placer." : ". Vends des titres pour libérer des espèces.")+"", px:q.px, gross, fee, total};
     return {ok:true, px:q.px, gross, fee, total};
   }
   const h = inv[env].holdings[id], held = h ? h.qty-investPendingSellQty(env, id, exceptId) : 0;
@@ -37137,12 +37165,12 @@ function investTransfer(kind, env, amount){
   amount = Math.round(amount*100)/100;
   if (!(amount>0)) return {err:"Indique un montant."};
   if (kind==="deposit"){
-    if (amount > inv.reserve+1e-9) return {err:"Tu n'as que "+fmtMoney(inv.reserve)+" de liquidités à placer."};
-    if (env==="pea" && e.deposits+amount > INVEST_PEA_CAP+1e-9) return {err:"Plafond de versements du PEA atteint ("+fmtMoney(INVEST_PEA_CAP)+")."};
+    if (amount > inv.reserve+1e-9) return {err:"Tu n'as que "+ivMoney(inv.reserve)+" de liquidités à placer."};
+    if (env==="pea" && e.deposits+amount > INVEST_PEA_CAP+1e-9) return {err:"Plafond de versements du PEA atteint ("+ivMoney(INVEST_PEA_CAP)+")."};
     inv.reserve -= amount; e.cash += amount; e.deposits += amount;
     investLog({type:"deposit", env, amount});
   } else {
-    if (amount > e.cash+1e-9) return {err:"Seulement "+fmtMoney(e.cash)+" d'espèces disponibles dans le "+investEnvName(env)+". Vends d'abord des titres pour en retirer plus."};
+    if (amount > e.cash+1e-9) return {err:"Seulement "+ivMoney(e.cash)+" d'espèces disponibles dans le "+investEnvName(env)+". Vends d'abord des titres pour en retirer plus."};
     if (env==="pea"){
       if (!investPeaAge().mature) return {err:"Avant 5 ans, un retrait clôture le PEA : utilise « Clôturer le PEA »."};
       const before = investEnvTotals("pea").value;
@@ -37213,55 +37241,6 @@ function investMonogram(a){
   const letters = a.cat==="crypto" ? a.short.slice(0,3) : a.short.replace(/[^A-Z]/g,"").slice(0,2) || a.short.slice(0,2);
   return '<span class="inv-mono cat-'+a.cat+'" aria-hidden="true">'+escapeHtml(letters)+'</span>';
 }
-function investIntroHtml(){
-  const hold = [["CW8","ETF MSCI World","PEA",38,"+12,4 %"],["MC","LVMH","PEA",12,"+3,1 %"],["NVDA","Nvidia","CTO",18,"+27,8 %"],["BTC","Bitcoin","CTO",8,"+41,0 %"]];
-  const ico = (d)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
-  return '<div class="ivl">'+
-    '<section class="ivl-hero">'+
-      '<div class="ivl-hero-l">'+
-        '<span class="ivl-pill"><i></i>Sans levier · long terme · argent fictif</span>'+
-        '<h1>Investis comme<br><em>un vrai épargnant.</em></h1>'+
-        '<p class="ivl-sub">Un patrimoine de <b>100 000 $</b>, séparé de ton compte de trading : <b>50 000 $ sur un PEA</b> et <b>50 000 $ sur un compte-titres</b>. ETF, actions européennes et américaines, obligations, or, crypto.</p>'+
-        '<div class="ivl-cta-row"><button class="ivl-cta" data-inv-act="start">Ouvrir mon espace<span>100 000 $</span></button><small>Gratuit · aucun vrai argent · tu peux tout réinitialiser</small></div>'+
-        '<dl class="ivl-facts"><div><dt>Enveloppes</dt><dd>PEA + CTO</dd></div><div><dt>Frais</dt><dd>0,5 %</dd></div><div><dt>Placements</dt><dd>60+</dd></div><div><dt>Dividendes</dt><dd>réels</dd></div></dl>'+
-      '</div>'+
-      '<div class="ivl-mock" aria-hidden="true">'+
-        '<div class="ivl-mock-card ivl-mock-main">'+
-          '<div class="ivl-mock-h"><span>Mon patrimoine</span><em>Exemple</em></div>'+
-          '<div class="ivl-mock-v">112 840 $ <small class="up">+12,8 %</small></div>'+
-          '<div class="ivl-mock-art">'+investIntroArt().replace('<svg ', '<svg preserveAspectRatio="none" ')+'</div>'+
-          '<div class="ivl-env"><div class="pea"><span>PEA</span><b>58 210 $</b><u><i style="width:72%"></i></u></div><div class="cto"><span>Compte-titres</span><b>54 630 $</b><u><i style="width:64%"></i></u></div></div>'+
-        '</div>'+
-        '<div class="ivl-mock-card ivl-mock-list">'+
-          '<div class="ivl-mock-h"><span>Positions</span><em>Exemple</em></div>'+
-          hold.map(h=>'<div class="ivl-row"><span class="ivl-mono">'+h[0].slice(0,3)+'</span><div><b>'+h[1]+'</b><small>'+h[2]+' · '+h[3]+' %</small></div><span class="up">'+h[4]+'</span></div>').join("")+
-        '</div>'+
-      '</div>'+
-    '</section>'+
-    '<section class="ivl-feats">'+
-      '<article><span class="ivl-ico pea">'+ico('<path d="M4 10l8-5 8 5M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/>')+'</span><h3>PEA</h3><p>Actions européennes et ETF éligibles. Fiscalité allégée après 5 ans, comme le vrai.</p></article>'+
-      '<article><span class="ivl-ico cto">'+ico('<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>')+'</span><h3>Compte-titres</h3><p>Tout le reste, sans plafond : actions US, obligations, or, crypto. Flat tax de 31,4 %.</p></article>'+
-      '<article><span class="ivl-ico">'+ico('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>')+'</span><h3>Comme en vrai</h3><p>Frais de 0,5 %, ordres seulement quand la Bourse est ouverte, dividendes et investissement programmé.</p></article>'+
-    '</section>'+
-    '<section class="ivl-steps">'+
-      '<div class="ivl-steps-h"><span class="ivl-k">Comment ça marche</span><h2>Trois étapes, et ton patrimoine vit tout seul</h2></div>'+
-      '<ol><li><b>1</b><h4>Ouvre ton espace</h4><p>100 000 $ fictifs, répartis entre ton PEA et ton compte-titres.</p></li>'+
-        '<li><b>2</b><h4>Choisis tes placements</h4><p>Un ETF monde pour la base, quelques actions, un peu d\'or : à toi de construire.</p></li>'+
-        '<li><b>3</b><h4>Suis-le dans le temps</h4><p>Performance, répartition, dividendes : reviens chaque semaine et compare-toi au marché.</p></li></ol>'+
-      '<button class="ivl-cta ivl-cta-2" data-inv-act="start">Ouvrir mon espace<span>100 000 $</span></button>'+
-    '</section>'+
-  '</div>';
-}
-function investIntroArt(){
-  const pts = [], r = dailyRng ? dailyRng("inv-art") : Math.random; let v = 50;
-  for (let i=0;i<60;i++){ v += (r()-0.42)*3; pts.push(v); }
-  const lo = Math.min(...pts), hi = Math.max(...pts), X = i=>10+i*(380/59), Y = p=>200-(p-lo)/(hi-lo)*160;
-  const d = pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p).toFixed(1)).join(" ");
-  return '<svg viewBox="0 0 400 230"><defs><linearGradient id="iv-ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--long)" stop-opacity=".35"/><stop offset="1" stop-color="var(--long)" stop-opacity="0"/></linearGradient></defs>'+
-    '<path d="'+d+' L390 225 L10 225 Z" fill="url(#iv-ag)"/><path d="'+d+'" fill="none" stroke="var(--long)" stroke-width="3" stroke-linejoin="round"/>'+
-    '<circle cx="'+X(59)+'" cy="'+Y(pts[59])+'" r="6" fill="var(--long)"/></svg>';
-}
-// ---------- Données dérivées ----------
 function investToday(){ // variation du jour des titres détenus
   let ch = 0;
   ["pea","cto"].forEach(env=>Object.keys(state.invest[env].holdings).forEach(id=>{ const a = investAssetById(id), h = state.invest[env].holdings[id]; if (!a) return;
@@ -37288,139 +37267,15 @@ function investRecordCurve(){
   if (c.length>400) inv.curve = c.slice(-400);
 }
 // ---------- Pages ----------
-function investShellHtml(inner){
-  const inv = state.invest, tabs = [["home","Vue d'ensemble"],["pea","PEA"],["cto","Compte-titres"],["charts","Graphiques"]];
-  return '<div class="iv-top">'+
-      '<div class="iv-tabs" role="tablist">'+tabs.map(([k,l])=>'<button type="button" role="tab" class="'+(investTab===k ? "on" : "")+'" data-inv-act="tab" data-tab="'+k+'">'+(k==="pea" || k==="cto" ? '<i class="iv-dot '+k+'"></i>' : '')+l+'</button>').join("")+'</div>'+
-      '<div class="iv-top-acts">'+
-        (inv.reserve>0.5 ? '<button type="button" class="iv-reserve" data-inv-act="transfer" data-kind="deposit" title="Liquidités pas encore versées sur une enveloppe">Liquidités à placer <b class="num">'+fmtMoney(inv.reserve)+'</b><span>Verser →</span></button>' : '')+
-        '<button type="button" class="iv-move-btn" data-inv-act="move" title="Déplacer des espèces entre ton PEA et ton compte-titres"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>Déplacer des fonds</button>'+
-      '</div>'+
-    '</div>'+inner;
-}
-function investHomeHtml(){
-  const plans = state.invest.plans || [];
-  return investShellHtml(
-    '<section class="iv-hero">'+
-      '<div class="iv-hero-main">'+
-        '<span class="iv-eyebrow">Patrimoine · ouvert le '+investFmtDate(state.invest.openedAt)+'</span>'+
-        '<div class="iv-total num" data-live="total">—</div>'+
-        '<div class="iv-perfs"><span class="num" data-live="perf">—</span><span class="num" data-live="today">—</span></div>'+
-      '</div>'+
-      '<div class="iv-hero-kpis">'+
-        '<button type="button" class="iv-kpi" data-inv-act="tab" data-tab="pea"><span><i class="iv-dot pea"></i>PEA</span><b class="num" data-live="pea.value">—</b><em class="num" data-live="pea.gain">—</em></button>'+
-        '<button type="button" class="iv-kpi" data-inv-act="tab" data-tab="cto"><span><i class="iv-dot cto"></i>Compte-titres</span><b class="num" data-live="cto.value">—</b><em class="num" data-live="cto.gain">—</em></button>'+
-        '<div class="iv-kpi"><span>Dividendes reçus</span><b class="num" data-live="div.total">—</b><em data-live="div.next">—</em></div>'+
-      '</div>'+
-    '</section>'+
-    investPendingHtml(null)+
-    '<div class="iv-grid">'+
-      '<section class="iv-card iv-curve-card"><header><h3>Évolution</h3>'+investRangeChips()+'</header><div class="iv-curve" id="iv-curve" data-env=""></div></section>'+
-      '<section class="iv-card"><header><h3>Répartition</h3><div class="iv-chips sm"><button type="button" class="'+(investAllocMode==="cat" ? "on" : "")+'" data-inv-act="alloc" data-mode="cat">Catégories</button><button type="button" class="'+(investAllocMode==="asset" ? "on" : "")+'" data-inv-act="alloc" data-mode="asset">Actifs</button></div></header><div id="iv-alloc" data-env=""></div></section>'+
-    '</div>'+
-    '<div class="iv-grid">'+
-      '<section class="iv-card"><header><h3>Investissements programmés</h3><button type="button" class="iv-btn sm" data-inv-act="plan">+ Programmer</button></header>'+investPlansHtml(null)+'</section>'+
-      '<section class="iv-card"><header><h3>Dividendes</h3></header><div id="iv-divs">'+investDivsHtml(null)+'</div></section>'+
-    '</div>'+
-    '<section class="iv-card"><header><h3>Opérations</h3></header><div id="inv-history-body">'+investHistoryHtml()+'</div></section>'
-  );
-}
-function investEnvPageHtml(env){
-  const isPea = env==="pea", inv = state.invest;
-  let clock = "";
-  if (isPea){ const age = investPeaAge();
-    clock = '<div class="iv-clock"><div><span>Ouvert le '+investFmtDate(inv.pea.openedAt)+'</span><span>'+(age.mature ? "Plus de 5 ans : fiscalité allégée ✓" : "Fiscalité allégée le "+investFmtDate(age.matures.toISOString()))+'</span></div><u><i style="width:'+(age.progress*100).toFixed(1)+'%"></i></u></div>'; }
-  return investShellHtml(
-    '<section class="iv-hero iv-hero-env '+env+'">'+
-      '<div class="iv-hero-main">'+
-        '<span class="iv-eyebrow">'+(isPea ? "Plan d'épargne en actions" : "Compte-titres ordinaire")+'</span>'+
-        '<div class="iv-total num" data-live="'+env+'.value">—</div>'+
-        '<div class="iv-perfs"><span class="num" data-live="'+env+'.gain">—</span></div>'+
-        clock+
-      '</div>'+
-      '<div class="iv-hero-kpis">'+
-        '<div class="iv-kpi"><span>Espèces disponibles</span><b class="num" data-live="'+env+'.cash">—</b><em>pour acheter</em></div>'+
-        '<div class="iv-kpi"><span>Titres</span><b class="num" data-live="'+env+'.holdings">—</b><em data-live="'+env+'.lines">—</em></div>'+
-        '<div class="iv-kpi"><span>'+(isPea ? "Versements" : "Versements nets")+'</span><b class="num" data-live="'+env+'.deposits">—</b><em>'+(isPea ? "plafond 150 000 €" : "sans plafond")+'</em></div>'+
-      '</div>'+
-    '</section>'+
-    investPendingHtml(env)+
-    '<section class="iv-card"><header><h3>Mes lignes</h3><span class="iv-sub">'+(isPea ? "Actions européennes et ETF éligibles" : "Tous les actifs")+'</span></header>'+investHoldingsHtml(env)+'</section>'+
-    '<div class="iv-grid">'+
-      '<section class="iv-card iv-curve-card"><header><h3>Évolution du '+(isPea ? "PEA" : "compte-titres")+'</h3>'+investRangeChips()+'</header><div class="iv-curve" id="iv-curve" data-env="'+env+'"></div></section>'+
-      '<section class="iv-card"><header><h3>Répartition</h3><div class="iv-chips sm"><button type="button" class="'+(investAllocMode==="cat" ? "on" : "")+'" data-inv-act="alloc" data-mode="cat">Catégories</button><button type="button" class="'+(investAllocMode==="asset" ? "on" : "")+'" data-inv-act="alloc" data-mode="asset">Actifs</button></div></header><div id="iv-alloc" data-env="'+env+'"></div></section>'+
-    '</div>'+
-    investMarketHtml(env)+
-    '<div class="iv-grid">'+
-      '<section class="iv-card"><header><h3>Investissements programmés</h3><button type="button" class="iv-btn sm" data-inv-act="plan" data-env="'+env+'">+ Programmer</button></header>'+investPlansHtml(env)+'</section>'+
-      '<section class="iv-card"><header><h3>Fiscalité · si tu vendais tout aujourd\'hui</h3></header><div id="inv-fiscal-body" data-env="'+env+'"></div></section>'+
-    '</div>'
-  );
-}
-function investRangeChips(){
-  return '<div class="iv-chips sm">'+[["1m","1M"],["3m","3M"],["1y","1A"],["all","Tout"]].map(([k,l])=>'<button type="button" class="'+(investRange===k ? "on" : "")+'" data-inv-act="range" data-range="'+k+'">'+l+'</button>').join("")+'</div>';
-}
-// v3870 : prix d'entrée moyen (hors frais) et PRU (prix de revient unitaire, frais inclus).
 function investEntryPx(h){ return h && h.qty ? (h.gross!=null ? h.gross : h.cost/(1+INVEST_FEE_RATE))/h.qty : 0; }
 function investPru(h){ return h && h.qty ? h.cost/h.qty : 0; }
-function investHoldingsHtml(env){
-  const e = state.invest[env], ids = Object.keys(e.holdings);
-  if (!ids.length) return '<div class="iv-empty"><b>Aucune ligne pour l\'instant.</b><span>Choisis un actif dans le marché ci-dessous : tu as '+fmtMoney(e.cash)+' d\'espèces pour commencer.</span></div>';
-  const tot = ids.reduce((x,id)=>x+e.holdings[id].cost, 0);
-  return '<div class="iv-table iv-hold">'+
-    '<div class="iv-th"><span>Actif</span><span class="r iv-col-wide" title="Prix moyen payé par part, hors frais · PRU = frais inclus">Prix d\'entrée</span><span class="r iv-col-wide">Cours</span><span class="r iv-col-wide" title="Prix de revient total : ce que la ligne t\'a coûté, frais inclus">Investi</span><span class="r">Valeur</span><span class="r">+/- value</span><span class="r iv-col-opt">Poids</span><span></span></div>'+
-    ids.map(id=>{
-      const a = investAssetById(id) || {id, name:id, short:id, cat:"etf"}, h = e.holdings[id], k = env+"."+id;
-      const unit = a.fractional ? escapeHtml(a.short) : "part"+(h.qty>1?"s":"");
-      return '<div class="iv-tr" data-inv-act="asset" data-id="'+id+'">'+
-        '<span class="iv-asset">'+investMonogram(a)+'<span><b>'+escapeHtml(a.name)+'</b><em>'+investFmtQty(a,h.qty)+' '+unit+'</em>'+
-          '<em class="iv-hold-mob">Entrée '+investFmtPx(investEntryPx(h))+' · PRU '+investFmtPx(investPru(h))+' · investi '+fmtMoney(h.cost)+'</em></span></span>'+
-        '<span class="r num iv-col-wide iv-hold-entry"><b>'+investFmtPx(investEntryPx(h))+'</b><small>PRU '+investFmtPx(investPru(h))+'</small></span>'+
-        '<span class="r num iv-col-wide iv-hold-px"><b data-live="h.'+k+'.px">—</b><small data-live="h.'+k+'.vs">—</small></span>'+
-        '<span class="r num iv-col-wide">'+fmtMoney(h.cost)+'</span>'+
-        '<span class="r num" data-live="h.'+k+'.value">—</span>'+
-        '<span class="r num" data-live="h.'+k+'.gain">—</span>'+
-        '<span class="r num iv-col-opt" data-live="h.'+k+'.w">—</span>'+
-        '<span class="iv-row-acts"><button type="button" class="iv-btn xs" data-inv-act="order" data-id="'+id+'" data-env="'+env+'" data-side="buy">Acheter</button><button type="button" class="iv-btn xs ghost" data-inv-act="order" data-id="'+id+'" data-env="'+env+'" data-side="sell">Vendre</button></span>'+
-      '</div>';
-    }).join("")+
-    '<div class="iv-tr iv-hold-tot"><span class="iv-asset"><span><b>Total des lignes</b><em class="iv-hold-mob">investi '+fmtMoney(tot)+'</em></span></span><span class="iv-col-wide"></span><span class="iv-col-wide"></span>'+
-      '<span class="r num iv-col-wide">'+fmtMoney(tot)+'</span><span class="r num" data-live="'+env+'.holdings">—</span><span class="r num" data-live="'+env+'.hgain">—</span><span class="iv-col-opt"></span><span></span></div>'+
-  '</div>';
-}
-function investMarketHtml(env){
-  const held = id=>!!(state.invest && ["pea","cto"].some(x=>state.invest[x].holdings[id]));
-  const s = investSearch.trim().toLowerCase();
-  const cats = INVEST_CATS.filter(([k])=>env!=="pea" || ["all","etf","eu","semi"].includes(k));
-  const list = INVEST_ASSETS.filter(a=>(env!=="pea" || a.pea) && (investFilter==="all" || (investFilter==="semi" ? a.semi : a.cat===investFilter)) &&
-    (!s || a.name.toLowerCase().includes(s) || a.short.toLowerCase().includes(s) || (investMeta(a.id).sec||"").toLowerCase().includes(s)) &&
-    !(a.src.xyz && investXyzMissing.has(a.src.xyz) && !held(a.id)));
-  return '<section class="iv-card inv-market" data-env="'+env+'">'+
-    '<header><h3>Marché'+(env==="pea" ? " · éligible PEA" : "")+'</h3><input type="search" class="iv-search" id="iv-search" placeholder="Rechercher (nom, secteur…)" value="'+escapeHtml(investSearch)+'"></header>'+
-    '<div class="iv-chips">'+cats.map(([k,l])=>'<button type="button" class="'+(investFilter===k ? "on" : "")+'" data-inv-act="filter" data-cat="'+k+'">'+l+'</button>').join("")+'</div>'+
-    '<div class="iv-table iv-mkt">'+
-      '<div class="iv-th"><span>Actif</span><span class="iv-col-opt">Bourse</span><span class="r">Cours</span><span class="r">Jour</span><span class="r iv-col-opt">Rendement</span></div>'+
-      (list.length ? (investMarketAll || s || list.length<=14 ? list : list.slice(0, 12)).map(a=>{ const m = investMeta(a.id);
-        return '<div class="iv-tr" data-inv-act="asset" data-id="'+a.id+'">'+
-          '<span class="iv-asset">'+investMonogram(a)+'<span><b>'+escapeHtml(a.name)+(a.pea ? ' <i class="iv-pea-tag">PEA</i>' : '')+'</b><em>'+escapeHtml(a.short)+(m.sec ? ' · '+escapeHtml(m.sec) : '')+'</em></span></span>'+
-          '<span class="iv-col-opt iv-st" data-live="st.'+a.id+'">—</span>'+
-          '<span class="r num" data-live="px.'+a.id+'">—</span>'+
-          '<span class="r num" data-live="chg.'+a.id+'">—</span>'+
-          '<span class="r num iv-col-opt iv-yield">'+(a.src.bond ? '<em data-live="ytm.'+a.id+'">—</em>' : m.cap ? '<em>capitalisant</em>' : m.y>0 ? m.y.toLocaleString("fr-FR")+' %' : '—')+'</span>'+
-        '</div>'; }).join("") : '<div class="iv-empty"><span>Aucun actif ne correspond.</span></div>')+
-    '</div>'+
-    (!s && list.length>14 ? '<button type="button" class="iv-link" data-inv-act="market-all">'+(investMarketAll ? "Réduire la liste" : "Voir les "+list.length+" actifs")+'</button>' : '')+
-    '<p class="iv-note">Ordres au marché au dernier cours, pendant les heures de Bourse · frais 0,5 % · actions européennes cotées en €, converties au taux EUR/USD en direct · obligations : prix recalculé chaque jour depuis les taux (BCE, Trésor US), 1 part = 1 000 de nominal'+
-      (investXyzError ? ' · <span class="down">cours actions US indisponibles</span>' : '')+(investEu.error ? ' · <span class="down">cours européens : '+escapeHtml(investEu.error)+'</span>' : '')+'</p>'+
-  '</section>';
-}
 function investPlanNext(p){ return new Date(p.next); }
 function investPlansHtml(env){
   const plans = (state.invest.plans||[]).filter(p=>!env || p.env===env);
   if (!plans.length) return '<div class="iv-empty iv-empty-plan"><i class="iv-empty-ic" aria-hidden="true">↻</i><b>Aucun investissement programmé.</b><span>Investis automatiquement un montant fixe chaque semaine ou chaque mois : c\'est la méthode « DCA », qui lisse ton prix d\'achat dans le temps.</span></div>';
   return '<div class="iv-plans">'+plans.map(p=>{ const a = investAssetById(p.aid) || {name:p.aid, short:p.aid, cat:"etf"};
     return '<div class="iv-plan'+(p.on ? "" : " off")+'">'+investMonogram(a)+
-      '<div><b>'+fmtMoney(p.amt)+' '+(p.freq==="w" ? "chaque semaine" : "chaque mois")+'</b><span>'+escapeHtml(a.name)+' · '+investEnvName(p.env)+' · '+(p.on ? "prochain le "+investFmtDate(p.next) : "en pause")+(p.runs ? ' · '+p.runs+' achat'+(p.runs>1?"s":"")+' ('+fmtMoney(p.spent||0)+')' : '')+'</span></div>'+
+      '<div><b>'+ivMoney(p.amt)+' '+(p.freq==="w" ? "chaque semaine" : "chaque mois")+'</b><span>'+escapeHtml(a.name)+' · '+investEnvName(p.env)+' · '+(p.on ? "prochain le "+investFmtDate(p.next) : "en pause")+(p.runs ? ' · '+p.runs+' achat'+(p.runs>1?"s":"")+' ('+ivMoney(p.spent||0)+')' : '')+'</span></div>'+
       '<span class="iv-plan-acts"><button type="button" class="iv-btn xs ghost" data-inv-act="plan-toggle" data-plan="'+p.id+'">'+(p.on ? "Pause" : "Reprendre")+'</button><button type="button" class="iv-btn xs ghost" data-inv-act="plan-del" data-plan="'+p.id+'" title="Supprimer">✕</button></span></div>'; }).join("")+'</div>';
 }
 function investDivNextDate(from){ // 15 mars, juin, septembre, décembre
@@ -37433,26 +37288,6 @@ function investDivEstimate(env){ // revenu annuel estimé
     const ab = investAssetById(id); if (ab && ab.src.bond){ tot += h.qty*INVEST_BOND_NOMINAL*ab.src.bond.cpn/100*(ab.src.bond.cur==="EUR" ? (eurUsdRate()||1) : 1); return; } if (m.y>0) tot += h.qty*investHoldingPx(id, h)*m.y/100; }));
   return tot;
 }
-function investDivsHtml(env){
-  const inv = state.invest, est = investDivEstimate(env), nx = investDivNextDate();
-  const recv = env ? (inv[env].divs||0) : (inv.pea.divs||0)+(inv.cto.divs||0);
-  const list = (inv.history||[]).filter(x=>x.type==="div" && (!env || x.env===env)).slice(0, 5);
-  return '<div class="iv-div-kpis"><div><span>Reçus depuis l\'ouverture</span><b class="num">'+fmtMoney(recv)+'</b></div><div><span>Revenu annuel estimé</span><b class="num">'+fmtMoney(est)+'</b></div><div><span>Prochain versement</span><b>'+(nx ? investFmtDate(nx.toISOString()) : "—")+'</b></div></div>'+
-    (list.length ? '<div class="iv-div-list">'+list.map(x=>{ const a = investAssetById(x.id) || {short:x.id}; return '<div><span>'+investFmtDate(x.t)+' · '+escapeHtml(a.short)+' · '+investEnvName(x.env)+'</span><b class="num up">+'+fmtMoney(x.amount)+'</b></div>'; }).join("")+'</div>' : '')+
-    '<p class="iv-note">Dividendes simulés d\'après un rendement estimé, versés chaque trimestre pour simplifier. Sur le PEA, ils restent dans l\'enveloppe sans impôt ; sur le compte-titres, la flat tax de 31,4 % est prélevée. Les ETF « capitalisants » ne versent rien : ils réinvestissent les dividendes dans leur cours.</p>';
-}
-function investFiscalHtml(env){
-  const t = investTotals(), y = String(new Date().getFullYear());
-  const row = (l,v,cls)=>'<div class="iv-fx-row"><span>'+l+'</span><b class="num '+(cls||"")+'">'+v+'</b></div>';
-  if (env==="cto"){
-    const realized = state.invest.cto.realized[y] || 0, base = realized + t.cto.gain, tax = Math.max(0, base)*INVEST_PFU_RATE;
-    return row("Plus-values réalisées en "+y, fmtMoneySigned(realized), realized>=0?"up":"down")+row("Plus-values latentes", fmtMoneySigned(t.cto.gain), t.cto.gain>=0?"up":"down")+row("Impôt estimé (flat tax 31,4 %)", fmtMoney(tax))+
-      '<p class="iv-note">'+(base<0 ? "Moins-value nette : pas d'impôt, et elle serait reportable sur tes plus-values des 10 années suivantes." : "12,8 % d'impôt sur le revenu + 18,6 % de prélèvements sociaux, sur les gains nets de l'année.")+'</p>';
-  }
-  const age = investPeaAge(), gain = t.pea.value - t.pea.deposits, rate = age.mature ? INVEST_PS_RATE : INVEST_PFU_RATE, tax = Math.max(0, gain)*rate, later = Math.max(0, gain)*INVEST_PS_RATE;
-  return row("Gain (valeur − versements)", fmtMoneySigned(gain), gain>=0?"up":"down")+row("Impôt si tu retirais aujourd'hui ("+(age.mature ? "18,6 %" : "31,4 %")+")", fmtMoney(tax))+(age.mature ? "" : row("Après le "+investFmtDate(age.matures.toISOString())+" (18,6 %)", fmtMoney(later)))+
-    '<p class="iv-note">'+(age.mature ? "Plus de 5 ans : seulement les prélèvements sociaux." : "Dans un PEA, vendre et racheter ne coûte aucun impôt : tant que l'argent reste dans l'enveloppe, rien n'est taxé. L'impôt ne tombe qu'au retrait, allégé après 5 ans."+(tax>later ? " Attendre 5 ans économiserait "+fmtMoney(tax-later)+"." : ""))+'</p>';
-}
 function investHistoryHtml(){
   const h = state.invest.history;
   if (!h.length) return '<div class="iv-empty"><span>Aucune opération pour l\'instant.</span></div>';
@@ -37460,17 +37295,17 @@ function investHistoryHtml(){
     const a = x.id ? (investAssetById(x.id) || {name:x.id, short:x.id}) : null;
     const when = new Date(x.t).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
     let what = "", amount = "", cls = "", ic = "";
-    if (x.type==="buy"){ ic = "↗"; cls = "buy"; what = (x.plan ? "Achat programmé " : x.atOpen ? "Achat à l'ouverture " : "Achat ")+investFmtQty(a,x.qty)+" "+escapeHtml(a.short)+" à "+investFmtPx(x.px); amount = "−"+fmtMoney(x.amount); }
-    else if (x.type==="sell"){ ic = "↘"; cls = "sell"; what = (x.atOpen ? "Vente à l'ouverture " : "Vente ")+investFmtQty(a,x.qty)+" "+escapeHtml(a.short)+" à "+investFmtPx(x.px)+' <span class="'+(x.pnl>=0?"up":"down")+'">('+fmtMoneySigned(x.pnl)+')</span>'; amount = "+"+fmtMoney(x.amount); }
-    else if (x.type==="div"){ ic = "◆"; what = (x.coupon ? "Coupon " : "Dividende ")+escapeHtml(a ? a.short : "")+(x.gross && x.gross!==x.amount ? ' <span class="iv-h-fee">brut '+fmtMoney(x.gross)+', flat tax prélevée</span>' : ''); amount = "+"+fmtMoney(x.amount); cls = "div"; }
-    else if (x.type==="deposit"){ ic = "→"; what = "Versement sur le "+investEnvName(x.env); amount = fmtMoney(x.amount); cls = "move"; }
-    else if (x.type==="open"){ ic = "★"; what = "Ouverture du "+investEnvName(x.env); amount = fmtMoney(x.amount); cls = "move"; }
-    else if (x.type==="withdraw"){ ic = "←"; what = "Retrait du "+investEnvName(x.env); amount = fmtMoney(x.amount); cls = "move"; }
-    else if (x.type==="move"){ ic = "⇄"; what = "Transfert du "+investEnvName(x.from)+" vers le "+investEnvName(x.to); amount = fmtMoney(x.amount); cls = "move"; }
-    else if (x.type==="close"){ ic = "×"; what = "Clôture du PEA"; amount = fmtMoney(x.amount); cls = "move"; }
+    if (x.type==="buy"){ ic = "↗"; cls = "buy"; what = (x.plan ? "Achat programmé " : x.atOpen ? "Achat à l'ouverture " : "Achat ")+investFmtQty(a,x.qty)+" "+escapeHtml(a.short)+" à "+investFmtPx(x.px); amount = "−"+ivMoney(x.amount); }
+    else if (x.type==="sell"){ ic = "↘"; cls = "sell"; what = (x.atOpen ? "Vente à l'ouverture " : "Vente ")+investFmtQty(a,x.qty)+" "+escapeHtml(a.short)+" à "+investFmtPx(x.px)+' <span class="'+(x.pnl>=0?"up":"down")+'">('+ivSigned(x.pnl)+')</span>'; amount = "+"+ivMoney(x.amount); }
+    else if (x.type==="div"){ ic = "◆"; what = (x.coupon ? "Coupon " : "Dividende ")+escapeHtml(a ? a.short : "")+(x.gross && x.gross!==x.amount ? ' <span class="iv-h-fee">brut '+ivMoney(x.gross)+', flat tax prélevée</span>' : ''); amount = "+"+ivMoney(x.amount); cls = "div"; }
+    else if (x.type==="deposit"){ ic = "→"; what = "Versement sur le "+investEnvName(x.env); amount = ivMoney(x.amount); cls = "move"; }
+    else if (x.type==="open"){ ic = "★"; what = "Ouverture du "+investEnvName(x.env); amount = ivMoney(x.amount); cls = "move"; }
+    else if (x.type==="withdraw"){ ic = "←"; what = "Retrait du "+investEnvName(x.env); amount = ivMoney(x.amount); cls = "move"; }
+    else if (x.type==="move"){ ic = "⇄"; what = "Transfert du "+investEnvName(x.from)+" vers le "+investEnvName(x.to); amount = ivMoney(x.amount); cls = "move"; }
+    else if (x.type==="close"){ ic = "×"; what = "Clôture du PEA"; amount = ivMoney(x.amount); cls = "move"; }
     else if (x.type==="pending-fail"){ ic = "!"; what = "Ordre à l'ouverture non exécuté · "+escapeHtml(a ? a.short : "")+' <span class="iv-h-fee">'+escapeHtml(x.why||"")+'</span>'; cls = "move"; }
     else if (x.type==="plan-skip"){ ic = "!"; what = "Achat programmé non passé ("+escapeHtml(x.why||"")+") · "+escapeHtml(a ? a.short : ""); cls = "move"; }
-    return '<div class="iv-h-row '+cls+'"><i>'+ic+'</i><span class="iv-h-when">'+when+'</span><span class="iv-h-env">'+(x.env ? investEnvName(x.env) : "")+'</span><span class="iv-h-what">'+what+(x.fee ? ' <span class="iv-h-fee">frais '+fmtMoney(x.fee)+'</span>' : '')+'</span><span class="r num">'+amount+'</span></div>';
+    return '<div class="iv-h-row '+cls+'"><i>'+ic+'</i><span class="iv-h-when">'+when+'</span><span class="iv-h-env">'+(x.env ? investEnvName(x.env) : "")+'</span><span class="iv-h-what">'+what+(x.fee ? ' <span class="iv-h-fee">frais '+ivMoney(x.fee)+'</span>' : '')+'</span><span class="r num">'+amount+'</span></div>';
   }).join("");
   return rows + (h.length>8 ? '<button type="button" class="iv-link" data-inv-act="history">'+(investHistoryAll ? "Réduire" : "Tout afficher ("+h.length+")")+'</button>' : "");
 }
@@ -37510,30 +37345,6 @@ function ivcList(){
     (!s || a.name.toLowerCase().includes(s) || a.short.toLowerCase().includes(s) || (investMeta(a.id).sec||"").toLowerCase().includes(s)) &&
     !(a.src.xyz && investXyzMissing.has(a.src.xyz) && !held(a.id)));
 }
-function ivcListHtml(){
-  const held = id=>["pea","cto"].some(x=>state.invest[x].holdings[id]);
-  const list = ivcList();
-  return list.length ? list.map(a=>'<button type="button" class="ivc-row'+(a.id===ivcAsset ? " on" : "")+'" data-inv-act="ivc-pick" data-id="'+a.id+'">'+investMonogram(a)+
-      '<span class="ivc-n"><b>'+escapeHtml(a.name)+(held(a.id) ? '<i class="ivc-held" title="Dans ton portefeuille"></i>' : '')+'</b><em>'+escapeHtml(a.short)+'</em></span>'+
-      '<span class="ivc-q"><b class="num" data-live="px.'+a.id+'">—</b><em class="num" data-live="chg.'+a.id+'">—</em></span></button>').join("")
-    : '<div class="iv-empty"><span>Aucun actif ne correspond.</span></div>';
-}
-function investChartsPageHtml(){
-  const cats = [["all","Tout"],["held","Mes lignes"]].concat(INVEST_CATS.filter(([k])=>k!=="all"));
-  return investShellHtml(
-    '<div class="iv-charts">'+
-      '<aside class="ivc-side">'+
-        '<input type="search" class="iv-search" id="ivc-search" placeholder="Rechercher un actif" value="'+escapeHtml(ivcSearch)+'">'+
-        '<div class="iv-chips sm ivc-chips">'+cats.map(([k,l])=>'<button type="button" class="'+(ivcFilter===k ? "on" : "")+'" data-inv-act="ivc-filter" data-cat="'+k+'">'+l+'</button>').join("")+'</div>'+
-        '<div class="ivc-list" id="ivc-list">'+ivcListHtml()+'</div>'+
-      '</aside>'+
-      '<section class="ivc-main">'+
-        '<header class="ivc-head" id="ivc-head"></header>'+
-        '<div class="ivc-chart" id="ivc-chart"></div>'+
-        '<p class="iv-note" id="ivc-note"></p>'+
-      '</section>'+
-    '</div>');
-}
 function ivcHeadHtml(a){
   const st = investVenueStatus(a), tv = INVEST_TV[a.id];
   return investMonogram(a)+'<div class="ivc-title"><h3>'+escapeHtml(a.name)+'</h3><span>'+escapeHtml(a.short)+' · '+escapeHtml(INVEST_VENUES[a.venue].label)+' · <em class="'+(st.open ? "up" : "down")+'">'+escapeHtml(st.label)+'</em></span></div>'+
@@ -37570,62 +37381,46 @@ function ivcMount(){
   armIframeShield(wrap, "Clique pour utiliser le graphique");
 }
 function ivcRefreshList(){
-  const l = document.getElementById("ivc-list"); if (!l) return;
-  l.innerHTML = ivcListHtml(); renderInvestLive();
-}
-function renderInvest(){
-  const root = document.getElementById("invest-root");
-  if (!root) return;
-  root.classList.toggle("iv-landing", !state.invest);
-  if (!state.invest){ root.innerHTML = investIntroHtml(); return; }
-  investRunEngines();
-  if (investTab==="charts"){
-    // Ne pas reconstruire la page : ça rechargerait le graphique TradingView.
-    if (root.querySelector(".iv-charts")){ ivcRefreshList(); ivcMount(); return; }
-    ivcLoaded = ""; root.innerHTML = investChartsPageHtml(); ivcMount(); investDrawSig = ""; renderInvestLive(); return;
-  }
-  root.innerHTML = investTab==="pea" || investTab==="cto" ? investEnvPageHtml(investTab) : investHomeHtml();
-  investDrawSig = "";
-  renderInvestLive();
+  ixListDraw(); renderInvestLive();
 }
 function investSignedCls(v){ return v>0.004 ? "up" : v<-0.004 ? "down" : "flat"; }
 function renderInvestLive(){
   const root = document.getElementById("invest-root");
-  if (!root || !state.invest || !root.querySelector(".iv-hero, .iv-charts")) return;
+  if (!root || !state.invest || !root.querySelector(".ix")) return;
   const t = investTotals(), vals = {}, today = investToday();
-  vals.total = [fmtMoney(t.total)];
-  vals.perf = [fmtMoneySigned(t.gain)+" ("+fmtPct(t.perf)+") depuis l'ouverture", investSignedCls(t.gain)];
-  vals.today = [(today>=0 ? "+" : "−")+fmtMoney(Math.abs(today))+" aujourd'hui", investSignedCls(today)];
+  vals.total = [ivMoney(t.total)];
+  vals.perf = [ivSigned(t.gain)+" ("+ivPct(t.perf)+") depuis l'ouverture", investSignedCls(t.gain)];
+  vals.today = [(today>=0 ? "+" : "−")+ivMoney(Math.abs(today))+" aujourd'hui", investSignedCls(today)];
   ["pea","cto"].forEach(env=>{
     const e = t[env];
-    vals[env+".value"] = [fmtMoney(e.value)];
+    vals[env+".value"] = [ivMoney(e.value)];
     const gEnv = e.value - e.deposits;
-    vals[env+".gain"] = [fmtMoneySigned(gEnv)+" ("+fmtPct(e.deposits>0 ? gEnv/e.deposits*100 : 0)+") sur tes versements", investSignedCls(gEnv)];
-    vals[env+".cash"] = [fmtMoney(e.cash)];
-    vals[env+".holdings"] = [fmtMoney(e.holdings)];
+    vals[env+".gain"] = [ivSigned(gEnv)+" ("+ivPct(e.deposits>0 ? gEnv/e.deposits*100 : 0)+") sur tes versements", investSignedCls(gEnv)];
+    vals[env+".cash"] = [ivMoney(e.cash)];
+    vals[env+".holdings"] = [ivMoney(e.holdings)];
     vals[env+".lines"] = [e.lines+" ligne"+(e.lines>1 ? "s" : "")];
-    vals[env+".deposits"] = [fmtMoney(e.deposits)];
+    vals[env+".deposits"] = [ivMoney(e.deposits)];
     { let hc = 0, hv = 0; Object.keys(state.invest[env].holdings).forEach(id=>{ const h = state.invest[env].holdings[id]; hc += h.cost; hv += h.qty*investHoldingPx(id, h); });
-      const hg = hv-hc; vals[env+".hgain"] = [fmtMoneySigned(hg)+" · "+fmtPct(hc ? hg/hc*100 : 0), investSignedCls(hg)]; }
+      const hg = hv-hc; vals[env+".hgain"] = [ivSigned(hg)+" · "+ivPct(hc ? hg/hc*100 : 0), investSignedCls(hg)]; }
     Object.keys(state.invest[env].holdings).forEach(id=>{
       const h = state.invest[env].holdings[id], px = investHoldingPx(id, h), value = h.qty*px, gain = value-h.cost;
       vals["h."+env+"."+id+".px"] = [investFmtPx(px)];
       const ent = investEntryPx(h), vs = ent ? (px/ent-1)*100 : 0;
-      vals["h."+env+"."+id+".vs"] = [fmtPct(vs)+" vs entrée", investSignedCls(vs)];
-      vals["h."+env+"."+id+".value"] = [fmtMoney(value)];
-      vals["h."+env+"."+id+".gain"] = [fmtMoneySigned(gain)+" · "+fmtPct(h.cost ? gain/h.cost*100 : 0), investSignedCls(gain)];
-      vals["h."+env+"."+id+".w"] = [(value/Math.max(1,e.value)*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %"];
+      vals["h."+env+"."+id+".vs"] = [ivPct(vs)+" vs entrée", investSignedCls(vs)];
+      vals["h."+env+"."+id+".value"] = [ivMoney(value)];
+      vals["h."+env+"."+id+".gain"] = [ivSigned(gain)+" · "+ivPct(h.cost ? gain/h.cost*100 : 0), investSignedCls(gain)];
+      vals["h."+env+"."+id+".w"] = [(value/Math.max(1,t.total)*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %"];
     });
   });
   const nx = investDivNextDate();
-  vals["div.total"] = [fmtMoney((state.invest.pea.divs||0)+(state.invest.cto.divs||0))];
+  vals["div.total"] = [ivMoney((state.invest.pea.divs||0)+(state.invest.cto.divs||0))];
   vals["div.next"] = [nx ? "prochain le "+investFmtDate(nx.toISOString()) : "—"];
   const now = new Date();
   INVEST_ASSETS.forEach(a=>{
     const q = investQuote(a);
     vals["px."+a.id] = [q.bond ? investFmtPctNom(q.bond.clean) : q.native!=null ? investFmtEur(q.native) : investFmtPx(q.px)];
     if (a.src.bond) vals["ytm."+a.id] = [q.bond ? "taux "+investFmtPctNom(q.bond.ytm) : "—"];
-    vals["chg."+a.id] = [q.chg==null ? "—" : fmtPct(q.chg), q.chg==null ? "flat" : investSignedCls(q.chg)];
+    vals["chg."+a.id] = [q.chg==null ? "—" : ivPct(q.chg), q.chg==null ? "flat" : investSignedCls(q.chg)];
     const st = investVenueStatus(a, now);
     vals["st."+a.id] = [st.always ? "24/7" : st.open ? "Ouverte" : "Fermée", st.open ? "open" : "closed"];
   });
@@ -37634,66 +37429,10 @@ function renderInvestLive(){
     if (el.textContent!==v[0]) el.textContent = v[0];
     if (v[1]!==undefined){ ["up","down","flat","open","closed"].forEach(c=>{ if (c!==v[1]) el.classList.remove(c); }); el.classList.add(v[1]); }
   });
-  const fx = document.getElementById("inv-fiscal-body");
-  if (fx){ const html = investFiscalHtml(fx.dataset.env||"cto"); if (fx.innerHTML!==html) fx.innerHTML = html; }
   // Courbe et répartition : redessinées seulement si quelque chose a bougé.
   const sig = investTab+"|"+investRange+"|"+investAllocMode+"|"+Math.round(t.total)+"|"+(state.invest.curve||[]).length;
-  if (sig!==investDrawSig){ investDrawSig = sig; investDrawCurve(); investDrawAlloc(); }
+  if (sig!==investDrawSig){ investDrawSig = sig; } ixLive();
   investMaybePersist();
-}
-// ---------- Courbe (portefeuille vs S&P 500) ----------
-function investDrawCurve(){
-  const box = document.getElementById("iv-curve"); if (!box) return;
-  investRecordCurve();
-  const env = box.dataset.env, col = env==="pea" ? 2 : env==="cto" ? 3 : 1;
-  let c = (state.invest.curve||[]).map(r=>[r.d, r.t, r.p, r.c, r.s==null ? null : r.s]);
-  const days = {"1m":31, "3m":92, "1y":366}[investRange];
-  if (days){ const lim = investDayKey(new Date(Date.now()-days*864e5)); c = c.filter(r=>r[0]>=lim); }
-  if (c.length < 2){
-    box.innerHTML = '<div class="iv-curve-empty"><svg class="iv-ce-art" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="iv-ceg" x1="0" x2="1"><stop offset="0" stop-color="var(--iv-a)" stop-opacity="0"/><stop offset="1" stop-color="var(--iv-a)" stop-opacity=".9"/></linearGradient></defs><path d="M0 92 C90 88 140 70 210 76 S330 50 400 56 S520 30 600 24" fill="none" stroke="url(#iv-ceg)" stroke-width="2.5" stroke-dasharray="6 7"/><circle cx="596" cy="24" r="5" class="iv-ce-dot"/></svg>'+
-      '<div class="iv-ce-txt"><span class="iv-eyebrow">Aujourd\'hui</span><b>'+fmtMoney(c.length ? c[0][col] : 0)+'</b><span>Ta courbe démarre : un point est ajouté chaque jour, comparé au S&P 500.</span></div></div>';
-    return;
-  }
-  const W = 760, H = 230, pl = 8, pr = 64, pt = 14, pb = 24;
-  const v = c.map(r=>r[col]), b0 = c.find(r=>r[4]) , base = b0 ? b0[4] : null;
-  const bench = base ? c.map(r=>r[4] ? v[0]*r[4]/base : null) : [];
-  const all = v.concat(bench.filter(x=>x!=null));
-  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi-lo)*0.12 || hi*0.01; lo -= pad; hi += pad;
-  const X = i=>pl+i*(W-pl-pr)/(c.length-1), Y = p=>pt+(hi-p)/(hi-lo)*(H-pt-pb);
-  const line = arr=>arr.map((p,i)=>p==null ? "" : (i && arr[i-1]!=null ? "L" : "M")+X(i).toFixed(1)+" "+Y(p).toFixed(1)).join(" ");
-  const up = v[v.length-1] >= v[0], colr = up ? "var(--long)" : "var(--short)";
-  let grid = ""; for (let i=0;i<=3;i++){ const p = lo+(hi-lo)*i/3, y = Y(p); grid += '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" class="iv-grid-l"/><text x="'+(W-pr+8)+'" y="'+(y+4).toFixed(1)+'" class="iv-ax">'+(p>=1000 ? Math.round(p/100)/10+"k" : Math.round(p))+'</text>'; }
-  const fmtD = k=>{ const [y,m,d] = k.split("-"); return d+"/"+m; };
-  const lbl = [0, Math.floor((c.length-1)/2), c.length-1].map(i=>'<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" class="iv-ax" text-anchor="'+(i===0 ? "start" : i===c.length-1 ? "end" : "middle")+'">'+fmtD(c[i][0])+'</text>').join("");
-  const perf = (v[v.length-1]/v[0]-1)*100, bperf = bench.length && bench[bench.length-1]!=null ? (bench[bench.length-1]/bench[0]-1)*100 : null;
-  box.innerHTML = '<div class="iv-curve-leg"><span><i style="background:'+colr+'"></i>'+(env ? investEnvName(env) : "Patrimoine")+' <b class="num '+(perf>=0 ? "up" : "down")+'">'+fmtPct(perf)+'</b></span>'+(bperf!=null ? '<span><i class="b"></i>S&P 500 <b class="num">'+fmtPct(bperf)+'</b></span>' : '')+'</div>'+
-    '<svg viewBox="0 0 '+W+' '+H+'" class="iv-curve-svg"><defs><linearGradient id="iv-cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+colr+'" stop-opacity=".28"/><stop offset="1" stop-color="'+colr+'" stop-opacity="0"/></linearGradient></defs>'+grid+
-      '<path d="'+line(v)+' L'+X(c.length-1)+' '+(H-pb)+' L'+X(0)+' '+(H-pb)+' Z" fill="url(#iv-cg)"/>'+
-      (bench.length ? '<path d="'+line(bench)+'" class="iv-bench"/>' : '')+
-      '<path d="'+line(v)+'" fill="none" stroke="'+colr+'" stroke-width="2.6" stroke-linejoin="round"/>'+
-      '<circle cx="'+X(c.length-1)+'" cy="'+Y(v[v.length-1])+'" r="4.5" fill="'+colr+'"/>'+lbl+
-      '<line class="iv-hover-l" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" style="display:none"/></svg><div class="iv-tip" hidden></div>';
-  const svg = box.querySelector("svg"), tip = box.querySelector(".iv-tip"), hl = box.querySelector(".iv-hover-l");
-  svg.addEventListener("mousemove", e=>{ const r = svg.getBoundingClientRect(), x = (e.clientX-r.left)/r.width*W, i = Math.max(0, Math.min(c.length-1, Math.round((x-pl)/((W-pl-pr)/(c.length-1)))));
-    hl.style.display = ""; hl.setAttribute("x1", X(i)); hl.setAttribute("x2", X(i));
-    tip.hidden = false; tip.innerHTML = '<b>'+fmtD(c[i][0])+'</b> '+fmtMoney(v[i])+(bench[i]!=null ? '<br><span>S&P 500 : '+fmtMoney(bench[i])+'</span>' : '');
-    tip.style.left = Math.min(r.width-150, Math.max(0, (X(i)/W)*r.width-60))+"px"; });
-  svg.addEventListener("mouseleave", ()=>{ hl.style.display = "none"; tip.hidden = true; });
-}
-// ---------- Répartition ----------
-function investDrawAlloc(){
-  const box = document.getElementById("iv-alloc"); if (!box) return;
-  const env = box.dataset.env || null, A = investAlloc(env);
-  const items = investAllocMode==="asset"
-    ? A.assets.slice(0, 7).map((x, i)=>({l:x.a.name, v:x.v, c:["var(--iv-c1)","var(--iv-c2)","var(--iv-c3)","var(--iv-c4)","var(--iv-c5)","var(--iv-c6)","var(--iv-c7)"][i]})).concat(A.assets.length>7 ? [{l:"Autres", v:A.assets.slice(7).reduce((s,x)=>s+x.v, 0), c:"var(--text-faint)"}] : []).concat(A.cash>0.5 ? [{l:"Liquidités", v:A.cash, c:INVEST_CAT_COLOR.cash}] : [])
-    : Object.keys(A.cats).sort((a,b)=>A.cats[b]-A.cats[a]).map(k=>({l:INVEST_CAT_LABEL[k]||k, v:A.cats[k], c:INVEST_CAT_COLOR[k]||"#888"}));
-  const tot = items.reduce((s,x)=>s+x.v, 0) || 1;
-  const R = 54, C = 2*Math.PI*R; let off = 0;
-  const arcs = items.map(x=>{ const len = x.v/tot*C, s = '<circle r="'+R+'" cx="70" cy="70" fill="none" stroke="'+x.c+'" stroke-width="18" stroke-dasharray="'+Math.max(0, len-2).toFixed(2)+' '+(C-Math.max(0, len-2)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 70 70)"/>'; off += len; return s; }).join("");
-  const top = items[0];
-  box.innerHTML = '<div class="iv-alloc"><svg viewBox="0 0 140 140" class="iv-donut">'+arcs+'<text x="70" y="66" text-anchor="middle" class="iv-donut-n">'+items.length+'</text><text x="70" y="84" text-anchor="middle" class="iv-donut-l">'+(investAllocMode==="asset" ? "lignes" : "catégories")+'</text></svg>'+
-    '<div class="iv-alloc-leg">'+items.map(x=>'<div><i style="background:'+x.c+'"></i><span>'+escapeHtml(x.l)+'</span><b class="num">'+(x.v/tot*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+' %</b></div>').join("")+'</div></div>'+
-    (top && top.l!=="Liquidités" && top.v/tot>0.4 && investAllocMode==="asset" ? '<p class="iv-note warn">'+escapeHtml(top.l)+' pèse plus de 40 % : ton portefeuille dépend beaucoup d\'une seule ligne.</p>' : '');
 }
 function investOnPrices(){
   if (document.body.dataset.view==="invest") renderInvestLive();
@@ -37772,7 +37511,7 @@ function renderInvestOrderModal(){
       // tells the trader to make a deposit first.
       const budget = investTotals().total*pct;
       qty = investMaxBuyQty(a, budget, q.px);
-      if (!qty) hint = pct*100+" % de ton patrimoine ("+fmtMoney(budget)+") ne suffit pas pour une part à "+investFmtPx(q.px*(1+INVEST_FEE_RATE))+".";
+      if (!qty) hint = pct*100+" % de ton patrimoine ("+ivMoney(budget)+") ne suffit pas pour une part à "+investFmtPx(q.px*(1+INVEST_FEE_RATE))+".";
     } else {
       const h = held(o.env);
       qty = a.fractional ? Math.floor(h*pct*1e6)/1e6 : (pct>=1 ? h : Math.floor(h*pct));
@@ -37802,7 +37541,7 @@ function renderInvestOrderModal(){
     }
     const res = investExecute(o.id, o.env, o.side, qty);
     if (!res.ok){ updateInvestOrderPreview(res.err); return; }
-    const msg = (o.side==="buy" ? "Achat" : "Vente")+" de "+investFmtQty(a,qty)+" "+a.short+" exécuté"+(o.side==="sell" ? " · "+fmtMoneySigned(res.pnl) : "");
+    const msg = (o.side==="buy" ? "Achat" : "Vente")+" de "+investFmtQty(a,qty)+" "+a.short+" exécuté"+(o.side==="sell" ? " · "+ivSigned(res.pnl) : "");
     closeModal();
     renderInvest();
     investToast(msg);
@@ -37820,7 +37559,7 @@ function updateInvestOrderPreview(forcedErr){
   if (!pxEl) return;
   pxEl.textContent = q.bond ? investFmtPctNom(q.bond.clean)
     : q.native!=null ? investFmtEur(q.native)+" · ≈ "+investFmtPx(q.px) : investFmtPx(q.px);
-  chgEl.textContent = (q.chg==null ? "" : fmtPct(q.chg)+(a.src.bond ? " sur 1 jour" : a.src.eu ? " aujourd'hui" : " sur 24 h"))+
+  chgEl.textContent = (q.chg==null ? "" : ivPct(q.chg)+(a.src.bond ? " sur 1 jour" : a.src.eu ? " aujourd'hui" : " sur 24 h"))+
     (q.bond ? " · + coupon couru "+investFmtPctNom(q.bond.acc)+" · 1 part ≈ "+investFmtPx(q.px) : "");
   chgEl.className = "num "+(q.chg==null ? "" : investSignedCls(q.chg));
   stEl.textContent = st.label;
@@ -37836,10 +37575,10 @@ function updateInvestOrderPreview(forcedErr){
   const hNow = e.holdings[o.id];
   const lineNow = hNow ? hNow.qty*(q.px||0) : 0;
   const pctTxt = (v)=>(v).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %";
-  let html = row("Montant", fmtMoney(gross)+(gross>0 ? '  <span class="inv-om-w">'+pctTxt(gross/tot*100)+' du patrimoine</span>' : '')) + row("Frais (0,5 %)", fmtMoney(fee));
+  let html = row("Montant", ivMoney(gross)+(gross>0 ? '  <span class="inv-om-w">'+pctTxt(gross/tot*100)+' du patrimoine</span>' : '')) + row("Frais (0,5 %)", ivMoney(fee));
   if (o.side==="buy"){
-    html += row("Total débité", fmtMoney(gross+fee));
-    html += row("Espèces "+investEnvName(o.env)+" après", fmtMoney(e.cash-(gross+fee)), (e.cash-(gross+fee))<0?"down":"");
+    html += row("Total débité", ivMoney(gross+fee));
+    html += row("Espèces "+investEnvName(o.env)+" après", ivMoney(e.cash-(gross+fee)), (e.cash-(gross+fee))<0?"down":"");
     const lineAfter = lineNow + gross;
     const wAfter = lineAfter/tot*100;
     html += row("Poids de la ligne après achat", pctTxt(wAfter)+(lineNow>0 ? ' <span class="inv-om-w">(avant '+pctTxt(lineNow/tot*100)+')</span>' : ''), wAfter>25 ? "warn" : "");
@@ -37847,9 +37586,9 @@ function updateInvestOrderPreview(forcedErr){
   } else {
     const h = e.holdings[o.id];
     const pnl = (h && qty>0) ? (gross-fee) - h.cost*(Math.min(qty,h.qty)/h.qty) : 0;
-    html += row("Montant crédité", fmtMoney(gross-fee));
+    html += row("Montant crédité", ivMoney(gross-fee));
     if (h) html += row("PRU", investFmtPx(h.cost/h.qty));
-    html += row(o.env==="cto" ? "Plus-value réalisée (imposable)" : "Plus-value réalisée (reste dans le PEA)", fmtMoneySigned(pnl), investSignedCls(pnl));
+    html += row(o.env==="cto" ? "Plus-value réalisée (imposable)" : "Plus-value réalisée (reste dans le PEA)", ivSigned(pnl), investSignedCls(pnl));
     const lineAfter = Math.max(0, lineNow - gross);
     html += row("Poids de la ligne après vente", pctTxt(lineAfter/tot*100)+' <span class="inv-om-w">(avant '+pctTxt(lineNow/tot*100)+')</span>');
   }
@@ -37865,8 +37604,8 @@ function updateInvestOrderPreview(forcedErr){
   if (info){ info.hidden = !chk.closed; info.innerHTML = chk.closed ? '<b>Marché fermé</b> · '+escapeHtml(st.label.replace("Fermé · ",""))+'. Ton ordre attendra l\'ouverture et passera au premier cours disponible (montant estimé au dernier cours). Annulable à tout moment.' : ''; }
   const go = document.getElementById("inv-om-go");
   go.disabled = chk.closed ? !o.atOpen : !chk.ok;
-  go.textContent = chk.closed ? (o.side==="buy" ? "Acheter à l'ouverture" : "Vendre à l'ouverture")+(qty>0 ? " · ≈ "+fmtMoney(o.side==="buy" ? gross+fee : gross-fee) : "")
-    : (o.side==="buy" ? "Acheter" : "Vendre")+(qty>0 ? " · "+fmtMoney(o.side==="buy" ? gross+fee : gross-fee) : "");
+  go.textContent = chk.closed ? (o.side==="buy" ? "Acheter à l'ouverture" : "Vendre à l'ouverture")+(qty>0 ? " · ≈ "+ivMoney(o.side==="buy" ? gross+fee : gross-fee) : "")
+    : (o.side==="buy" ? "Acheter" : "Vendre")+(qty>0 ? " · "+ivMoney(o.side==="buy" ? gross+fee : gross-fee) : "");
 }
 
 /* ---- moteurs : investissements programmés + dividendes ---- */
@@ -37912,7 +37651,7 @@ function investPendingHtml(env){
   if (!list.length) return "";
   return '<section class="iv-card iv-pending"><header><h3>Ordres à l\'ouverture</h3><span class="iv-sub">'+list.length+' en attente</span></header>'+
     list.map(p=>{ const a = investAssetById(p.aid) || {name:p.aid, short:p.aid, cat:"etf", venue:"euronext"}, st = a.venue ? investVenueStatus(a) : {label:""};
-      return '<div class="iv-pd-row">'+investMonogram(a)+'<div><b>'+(p.side==="buy" ? "Achat" : "Vente")+' · '+investFmtQty(a, p.qty)+' '+escapeHtml(a.short)+'</b><span>'+escapeHtml(a.name)+' · '+investEnvName(p.env)+' · ≈ '+fmtMoney(p.qty*p.estPx)+' · '+escapeHtml(st.label)+'</span></div>'+
+      return '<div class="iv-pd-row">'+investMonogram(a)+'<div><b>'+(p.side==="buy" ? "Achat" : "Vente")+' · '+investFmtQty(a, p.qty)+' '+escapeHtml(a.short)+'</b><span>'+escapeHtml(a.name)+' · '+investEnvName(p.env)+' · ≈ '+ivMoney(p.qty*p.estPx)+' · '+escapeHtml(st.label)+'</span></div>'+
         '<button type="button" class="iv-btn xs ghost" data-inv-act="pending-del" data-pd="'+p.id+'">Annuler</button></div>'; }).join("")+'</section>';
 }
 function investAddPeriod(d, freq){ const x = new Date(d); if (freq==="w") x.setDate(x.getDate()+7); else x.setMonth(x.getMonth()+1); return x; }
@@ -38023,14 +37762,14 @@ function openInvestAsset(id, range){
   const m = investMeta(id), venue = INVEST_VENUES[a.venue], q = investQuote(a), st = investVenueStatus(a);
   const pos = ["pea","cto"].map(env=>{ const h = state.invest[env].holdings[id]; if (!h) return "";
     const px = investHoldingPx(id, h), val = h.qty*px, g = val-h.cost;
-    return '<div class="iv-fa-pos"><span><i class="iv-dot '+env+'"></i>'+investEnvName(env)+'</span><b>'+investFmtQty(a,h.qty)+' · '+fmtMoney(val)+'</b><em class="'+investSignedCls(g)+'">'+fmtMoneySigned(g)+' ('+fmtPct(h.cost ? g/h.cost*100 : 0)+')</em>'+
-      '<div class="iv-fa-pos-d"><div><span>Prix d\'entrée moyen</span><b>'+investFmtPx(investEntryPx(h))+'</b><small>hors frais</small></div><div><span>PRU</span><b>'+investFmtPx(investPru(h))+'</b><small>prix de revient unitaire, frais inclus</small></div><div><span>Prix de revient</span><b>'+fmtMoney(h.cost)+'</b><small>total investi sur la ligne</small></div><div><span>Cours actuel</span><b>'+investFmtPx(px)+'</b><small class="'+investSignedCls(px-investEntryPx(h))+'">'+fmtPct(investEntryPx(h) ? (px/investEntryPx(h)-1)*100 : 0)+' vs entrée</small></div></div></div>'; }).join("");
+    return '<div class="iv-fa-pos"><span><i class="iv-dot '+env+'"></i>'+investEnvName(env)+'</span><b>'+investFmtQty(a,h.qty)+' · '+ivMoney(val)+'</b><em class="'+investSignedCls(g)+'">'+ivSigned(g)+' ('+ivPct(h.cost ? g/h.cost*100 : 0)+')</em>'+
+      '<div class="iv-fa-pos-d"><div><span>Prix d\'entrée moyen</span><b>'+investFmtPx(investEntryPx(h))+'</b><small>hors frais</small></div><div><span>PRU</span><b>'+investFmtPx(investPru(h))+'</b><small>prix de revient unitaire, frais inclus</small></div><div><span>Prix de revient</span><b>'+ivMoney(h.cost)+'</b><small>total investi sur la ligne</small></div><div><span>Cours actuel</span><b>'+investFmtPx(px)+'</b><small class="'+investSignedCls(px-investEntryPx(h))+'">'+ivPct(investEntryPx(h) ? (px/investEntryPx(h)-1)*100 : 0)+' vs entrée</small></div></div></div>'; }).join("");
   const ranges = (a.src.eu || a.src.bond) ? [["1m","1M"],["1y","1A"]] : [["1d","1J"],["1w","1S"],["1m","1M"],["1y","1A"]];
   openModal(
     '<div class="iv-fa" id="iv-fa">'+
       '<div class="iv-fa-head">'+investMonogram(a)+'<div><h3>'+escapeHtml(a.name)+'</h3><span>'+escapeHtml(a.short)+' · '+escapeHtml(venue.label)+' · <em class="'+(st.open ? "up" : "down")+'">'+escapeHtml(st.label)+'</em></span></div></div>'+
-      (q.bond ? '<div class="iv-fa-px"><b class="num">'+investFmtPctNom(q.bond.clean)+' <small>du nominal</small></b><span class="iv-fa-sub">1 part = '+(a.src.bond.cur==="EUR" ? investFmtEur(q.native)+' (≈ '+investFmtPx(q.px)+')' : investFmtPx(q.px))+', coupon couru inclus</span><span class="num '+(q.chg==null ? "" : investSignedCls(q.chg))+'">'+(q.chg==null ? "" : fmtPct(q.chg)+" sur 1 jour")+'</span></div>' :
-      '<div class="iv-fa-px"><b class="num">'+(q.native!=null ? investFmtEur(q.native)+' <small>≈ '+investFmtPx(q.px)+'</small>' : investFmtPx(q.px))+'</b><span class="num '+(q.chg==null ? "" : investSignedCls(q.chg))+'">'+(q.chg==null ? "" : fmtPct(q.chg)+(a.src.eu ? " aujourd'hui" : " sur 24 h"))+'</span></div>')+
+      (q.bond ? '<div class="iv-fa-px"><b class="num">'+investFmtPctNom(q.bond.clean)+' <small>du nominal</small></b><span class="iv-fa-sub">1 part = '+(a.src.bond.cur==="EUR" ? investFmtEur(q.native)+' (≈ '+investFmtPx(q.px)+')' : investFmtPx(q.px))+', coupon couru inclus</span><span class="num '+(q.chg==null ? "" : investSignedCls(q.chg))+'">'+(q.chg==null ? "" : ivPct(q.chg)+" sur 1 jour")+'</span></div>' :
+      '<div class="iv-fa-px"><b class="num">'+(q.native!=null ? investFmtEur(q.native)+' <small>≈ '+investFmtPx(q.px)+'</small>' : investFmtPx(q.px))+'</b><span class="num '+(q.chg==null ? "" : investSignedCls(q.chg))+'">'+(q.chg==null ? "" : ivPct(q.chg)+(a.src.eu ? " aujourd'hui" : " sur 24 h"))+'</span></div>')+
       '<div class="iv-chips sm iv-fa-ranges">'+ranges.map(([k,l])=>'<button type="button" class="'+(investAssetView.range===k ? "on" : "")+'" data-fa-range="'+k+'">'+l+'</button>').join("")+'<span class="iv-fa-perf num" id="iv-fa-perf"></span></div>'+
       '<div class="iv-fa-chart" id="iv-fa-chart"><div class="iv-fa-load">Chargement du graphique…</div></div>'+
       '<div class="iv-fa-facts">'+
@@ -38069,7 +37808,7 @@ function openInvestAsset(id, range){
       '';
     const fmtP = a.src.bond ? investFmtPctNom : a.src.eu ? investFmtEur : investFmtPx;
     el.insertAdjacentHTML("afterend", '<div class="iv-fa-hilo"><span>Plus bas <b>'+fmtP(lo)+'</b></span><span>Plus haut <b>'+fmtP(hi)+'</b></span></div>');
-    const pe = document.getElementById("iv-fa-perf"); if (pe){ pe.textContent = fmtPct(perf)+" sur la période"; pe.className = "iv-fa-perf num "+investSignedCls(perf); }
+    const pe = document.getElementById("iv-fa-perf"); if (pe){ pe.textContent = ivPct(perf)+" sur la période"; pe.className = "iv-fa-perf num "+investSignedCls(perf); }
   });
 }
 /* ---- investissement programmé (DCA) ---- */
@@ -38099,7 +37838,7 @@ function openInvestPlan(aid, env){
         '<div class="inv-om-label">Fréquence</div>'+
         '<div class="seg inv-om-seg"><button type="button" class="on-mode'+(o.freq==="w" ? " active" : "")+'" data-pl-freq="w">Chaque semaine</button><button type="button" class="on-mode'+(o.freq==="m" ? " active" : "")+'" data-pl-freq="m">Chaque mois</button></div>'+
         '<label class="iv-check"><input type="checkbox" id="pl-now"'+(o.now ? " checked" : "")+'> Faire le premier achat maintenant</label>'+
-        '<div class="inv-om-sum"><div><span>Investi sur un an</span><b class="num">'+fmtMoney(perYear)+'</b></div><div><span>Espèces du '+investEnvName(o.env)+'</span><b class="num">'+fmtMoney(inv[o.env].cash)+'</b></div></div>'+
+        '<div class="inv-om-sum"><div><span>Investi sur un an</span><b class="num">'+ivMoney(perYear)+'</b></div><div><span>Espèces du '+investEnvName(o.env)+'</span><b class="num">'+ivMoney(inv[o.env].cash)+'</b></div></div>'+
         '<div class="inv-om-err" id="pl-err" hidden></div>'+
         '<button type="button" class="btn-primary inv-om-go" id="pl-go">Programmer</button>'+
       '</div>');
@@ -38115,7 +37854,7 @@ function openInvestPlan(aid, env){
         next:(o.now ? new Date() : investAddPeriod(new Date(), o.freq)).toISOString()};
       (inv.plans || (inv.plans = [])).push(p);
       investEngineAt = 0; investPersistNow(); closeModal();
-      investToast("Investissement programmé : "+fmtMoney(p.amt)+" "+(p.freq==="w" ? "par semaine" : "par mois"));
+      investToast("Investissement programmé : "+ivMoney(p.amt)+" "+(p.freq==="w" ? "par semaine" : "par mois"));
       investRunEngines(); renderInvest();
     });
   };
@@ -38129,12 +37868,12 @@ function openInvestTransfer(kind, env){
   openModal(
     '<div id="inv-transfer" class="inv-order">'+
       '<h3>Verser tes liquidités</h3>'+
-      '<p class="inv-om-desc">Il te reste '+fmtMoney(avail)+' de liquidités pas encore placées. Verse-les sur ton PEA ou ton compte-titres pour pouvoir investir.</p>'+
+      '<p class="inv-om-desc">Il te reste '+ivMoney(avail)+' de liquidités pas encore placées. Verse-les sur ton PEA ou ton compte-titres pour pouvoir investir.</p>'+
       '<div class="inv-om-label">Vers</div>'+
       '<div class="seg inv-om-seg"><button type="button" class="on-mode'+(env==="pea"?" active":"")+'" data-tr-env="pea">PEA</button><button type="button" class="on-mode'+(env==="cto"?" active":"")+'" data-tr-env="cto">Compte-titres</button></div>'+
-      '<div class="inv-om-label">Montant <span class="inv-om-avail">disponible : '+fmtMoney(avail)+'</span></div>'+
+      '<div class="inv-om-label">Montant <span class="inv-om-avail">disponible : '+ivMoney(avail)+'</span></div>'+
       '<div class="inv-om-qty"><input type="number" id="inv-tr-amt" inputmode="decimal" min="0" step="0.01" placeholder="0"><button type="button" class="btn-secondary" id="inv-tr-max">Tout</button></div>'+
-      (env==="pea" ? '<div class="inv-om-hint">Plafond réel du PEA : 150 000 € de versements (ici '+fmtMoney(INVEST_PEA_CAP-inv.pea.deposits)+' restants).</div>' : '')+
+      (env==="pea" ? '<div class="inv-om-hint">Plafond réel du PEA : 150 000 € de versements (ici '+ivMoney(INVEST_PEA_CAP-inv.pea.deposits)+' restants).</div>' : '')+
       '<div class="inv-om-err" id="inv-tr-err" hidden></div>'+
       '<button type="button" class="btn-primary inv-om-go" id="inv-tr-go">Verser</button>'+
     '</div>'
@@ -38158,8 +37897,8 @@ function investMove(from, to, amount){
   if (from===to) return {err:"Choisis deux comptes différents."};
   if (from==="reserve") return investTransfer("deposit", to, amount);
   const A = inv[from], B = inv[to];
-  if (amount > A.cash+1e-9) return {err:"Seulement "+fmtMoney(A.cash)+" d'espèces disponibles sur le "+investEnvName(from)+". Vends d'abord des titres pour déplacer plus."};
-  if (to==="pea" && B.deposits+amount > INVEST_PEA_CAP+1e-9) return {err:"Plafond de versements du PEA atteint : il reste "+fmtMoney(Math.max(0, INVEST_PEA_CAP-B.deposits))+"."};
+  if (amount > A.cash+1e-9) return {err:"Seulement "+ivMoney(A.cash)+" d'espèces disponibles sur le "+investEnvName(from)+". Vends d'abord des titres pour déplacer plus."};
+  if (to==="pea" && B.deposits+amount > INVEST_PEA_CAP+1e-9) return {err:"Plafond de versements du PEA atteint : il reste "+ivMoney(Math.max(0, INVEST_PEA_CAP-B.deposits))+"."};
   if (from==="pea"){
     const before = investEnvTotals("pea").value;
     A.deposits = Math.max(0, A.deposits*(1-amount/Math.max(before, amount)));
@@ -38178,7 +37917,7 @@ function openInvestMove(from, to){
   const peaLocked = false; // v3831 : transfert PEA → compte-titres toujours possible (plus de blocage des 5 ans ici)
   const capLeft = Math.max(0, INVEST_PEA_CAP - inv.pea.deposits);
   const max = Math.max(0, Math.min(availOf(from), to==="pea" ? capLeft : Infinity));
-  const card = (k, role, cur)=>'<button type="button" class="iv-mv-acc'+(k===cur ? " on" : "")+'" data-mv-'+role+'="'+k+'"><span><i class="iv-dot '+(k==="reserve" ? "cash" : k)+'"></i>'+name(k)+'</span><b class="num">'+fmtMoney(availOf(k))+'</b><small>espèces disponibles</small></button>';
+  const card = (k, role, cur)=>'<button type="button" class="iv-mv-acc'+(k===cur ? " on" : "")+'" data-mv-'+role+'="'+k+'"><span><i class="iv-dot '+(k==="reserve" ? "cash" : k)+'"></i>'+name(k)+'</span><b class="num">'+ivMoney(availOf(k))+'</b><small>espèces disponibles</small></button>';
   openModal(
     '<div id="inv-move" class="inv-order">'+
       '<h3>Déplacer des fonds</h3>'+
@@ -38188,9 +37927,9 @@ function openInvestMove(from, to){
       '<div class="inv-om-label">Vers</div><div class="iv-mv-row">'+["cto","pea"].filter(k=>k!==from).map(k=>card(k, "to", to)).join("")+'</div>'+
       (peaLocked
         ? ''
-        : '<div class="inv-om-label">Montant <span class="inv-om-avail">maximum : '+fmtMoney(max)+'</span></div>'+
+        : '<div class="inv-om-label">Montant <span class="inv-om-avail">maximum : '+ivMoney(max)+'</span></div>'+
           '<div class="inv-om-qty"><input type="number" id="inv-mv-amt" inputmode="decimal" min="0" step="0.01" placeholder="0"><button type="button" class="btn-secondary" id="inv-mv-max">Tout</button></div>'+
-          (to==="pea" ? '<div class="inv-om-hint">Plafond réel du PEA : 150 000 € de versements (ici '+fmtMoney(capLeft)+' restants).</div>' : '')+
+          (to==="pea" ? '<div class="inv-om-hint">Plafond réel du PEA : 150 000 € de versements (ici '+ivMoney(capLeft)+' restants).</div>' : '')+
           '<div class="inv-om-err" id="inv-mv-err" hidden></div>'+
           '<button type="button" class="btn-primary inv-om-go" id="inv-mv-go">Transférer vers le '+investEnvName(to)+'</button>')+
     '</div>'
@@ -38218,6 +37957,7 @@ function investToast(msg){
 function initInvest(){
   const root = document.getElementById("invest-root");
   if (!root) return;
+  ixInit();
   root.addEventListener("click", (e)=>{
     const btn = e.target.closest("[data-inv-act]");
     if (!btn || !root.contains(btn)) return;
@@ -38255,11 +37995,199 @@ function initInvest(){
   root.addEventListener("input", (e)=>{ if (e.target.id==="ivc-search"){ ivcSearch = e.target.value; clearTimeout(initInvest.__c); initInvest.__c = setTimeout(ivcRefreshList, 120); return; } if (e.target.id==="iv-search"){ investSearch = e.target.value; clearTimeout(initInvest.__t); initInvest.__t = setTimeout(investRefreshMarket, 120); } });
   setInterval(()=>{ investRunEngines(); }, 60000);
 }
-function investRefreshMarket(){
-  const mk = document.querySelector("#invest-root .inv-market"); if (!mk) return;
-  const env = mk.dataset.env, foc = document.activeElement && document.activeElement.id==="iv-search", pos = foc ? document.activeElement.selectionStart : 0;
-  mk.outerHTML = investMarketHtml(env); renderInvestLive();
-  if (foc){ const s = document.getElementById("iv-search"); if (s){ s.focus(); try{ s.setSelectionRange(pos, pos); }catch(e){} } }
+function investRefreshMarket(){}
+
+/* ============================= INVESTISSEMENT (v4380) =============================
+   Quatre pages : vue d'ensemble, portefeuille, marché (poste de travail : liste, graphique,
+   ticket), revenus et impôts. Le moteur (ordres, plans, dividendes, fiscalité) ne change pas. */
+const ixE = (v, d)=>ivMoney(v, d||0), ixS = (v, d)=>(v>=0 ? "+" : "")+ixE(v, d), ixN = (v, d)=>(+v||0).toLocaleString("fr-FR", {minimumFractionDigits:d||0, maximumFractionDigits:d||0}), ixC = v=>v>0.004 ? "up" : v<-0.004 ? "down" : "";
+const ixQ = s=>{ const r = document.getElementById("invest-root"); return r ? r.querySelector(s) : null; }, ixPhone = ()=>innerWidth<760, ixDay = t=>investDayKey(new Date(t));
+let ixEnv = "all", ixMap = "line", ixHover = null, ixAt = 0, ixSim = {k:34, m:200, y:15, r:5};
+let ixW = {range:"1A", tools:{candle:1, m50:1, m200:0, spx:0, buys:1}, tv:false, auto:false, x:null, y:null, day:null, bars:null, id:""}, ixO = {side:"buy", env:"pea", mode:"usd", val:""};
+const IX_ABOUT = {etf:"Un panier de centaines d'entreprises en un seul achat. Tu ne choisis pas, tu suis le marché.", eu:"Une part de l'entreprise. Éligible au PEA, donc moins d'impôt après 5 ans.", stock:"Une part de l'entreprise, cotée à New York. Le dollar compte aussi dans ton résultat.", bond:"Tu prêtes, on te verse un intérêt, et on te rembourse à la date prévue. Si les taux montent, le prix baisse.", commodity:"Il ne verse rien, mais il bouge rarement comme les actions.", crypto:"Très volatil, coté jour et nuit. Garde une petite part."};
+const IX_CAT = {etf:"var(--text)", eu:"#93a4bf", stock:"#64789b", bond:"#4f8fb0", commodity:"var(--gold)", crypto:"var(--accent-light)"};
+// ---- Données ----
+function ixLines(env){ const o = []; ["pea", "cto"].forEach(e=>{ if (env && env!=="all" && env!==e) return; Object.keys(state.invest[e].holdings).forEach(id=>{ const a = investAssetById(id) || {id, name:id, short:id, cat:"etf", src:{}, venue:"euronext"}, h = state.invest[e].holdings[id], px = investHoldingPx(id, h), v = h.qty*px; o.push({id, a, env:e, h, px, v, cost:h.cost, gain:v-h.cost, g:h.cost ? (v/h.cost-1)*100 : 0}); }); }); return o.sort((x, y)=>y.v-x.v); }
+function ixMerged(){ const m = {}; ixLines().forEach(l=>{ const x = m[l.id]||(m[l.id] = {id:l.id, a:l.a, v:0, cost:0}); x.v += l.v; x.cost += l.cost; }); return Object.values(m).map(x=>Object.assign(x, {gain:x.v-x.cost, g:x.cost ? (x.v/x.cost-1)*100 : 0})).sort((x, y)=>y.v-x.v); }
+function ixCash(){ return state.invest.reserve+state.invest.pea.cash+state.invest.cto.cash; }
+function ixCurve(){ const n = {"1m":31, "3m":92, "6m":183}[investRange]; let c = (state.invest.curve||[]).slice(); if (n){ const l = ixDay(Date.now()-n*864e5); c = c.filter(r=>r.d>=l); } return c; }
+function ixRisk(){ const c = (state.invest.curve||[]).map(r=>r.t); if (c.length<2) return {dd:null, vol:null}; let pk = 0, dd = 0; c.forEach(v=>{ pk = Math.max(pk, v); dd = Math.min(dd, v/pk-1); }); const r = c.slice(1).map((v, i)=>v/c[i]-1), m = r.reduce((s, v)=>s+v, 0)/r.length; return {dd:dd*100, vol:r.length<20 ? null : Math.sqrt(r.reduce((s, v)=>s+(v-m)*(v-m), 0)/r.length)*Math.sqrt(252)*100}; }
+const ixNet = (env, v)=>env==="cto" ? v*(1-INVEST_PFU_RATE) : v;
+function ixDivQuarter(){ return ixLines().reduce((s, l)=>{ const m = investMeta(l.id); return l.a.src.bond || !(m.y>0) ? s : s+ixNet(l.env, l.v*m.y/400); }, 0); }
+function ixCoupons(from, to){ const o = []; ixLines().forEach(l=>{ if (l.a.src.bond) investBondCouponsBetween(l.a, l.h.qty, from, to).forEach(c=>o.push({d:c.d, v:ixNet(l.env, c.amount), a:l.a})); }); return o; }
+function ixAgenda(){
+  const inv = state.invest, o = [], now = new Date(); (inv.plans||[]).filter(p=>p.on).forEach(p=>{ const a = investAssetById(p.aid); o.push({d:new Date(p.next), t:"Achat programmé", s:(a ? a.name : p.aid)+", sur ton "+(p.env==="pea" ? "PEA" : "compte-titres"), v:"−"+ixE(p.amt)}); });
+  const q = ixDivQuarter(), nx = investDivNextDate(); if (q>0.5 && nx) o.push({d:nx, t:"Dividendes du trimestre", s:"Estimation nette, d'après tes lignes", v:"+"+ixE(q), c:"up"});
+  const seen = {}; ixCoupons(now, new Date(+now+370*864e5)).sort((x, y)=>x.d-y.d).forEach(c=>{ if (seen[c.a.id]) return; seen[c.a.id] = 1; o.push({d:c.d, t:"Coupon", s:c.a.name, v:"+"+ixE(c.v), c:"up"}); });
+  const g = investPeaAge(); if (!g.mature) o.push({d:g.matures, t:"Ton PEA a 5 ans", s:"L'impôt sur les gains passe à 18,6 %", v:"", y:true}); return o.sort((x, y)=>x.d-y.d).slice(0, 6);
+}
+// ---- Dessin ----
+function ixPal(){ let p = document.getElementById("ix-probe"); if (!p){ p = document.createElement("i"); p.id = "ix-probe"; p.hidden = true; document.body.appendChild(p); } const o = {}; ["long", "short", "text", "text-dim", "text-faint", "border", "panel", "panel-2", "bg", "accent", "accent-light"].forEach(k=>{ p.style.color = "var(--"+k+")"; o[k.replace("-", "_")] = getComputedStyle(p).color; }); return o; }
+function ixCx(c){ const W = c.clientWidth, H = c.clientHeight, d = Math.min(2, window.devicePixelRatio||1); if (c.width!==Math.round(W*d) || c.height!==Math.round(H*d)){ c.width = Math.round(W*d); c.height = Math.round(H*d); } const g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.font = "500 13px Geist,'IBM Plex Sans',system-ui,sans-serif"; g.lineJoin = "round"; return [g, W, H]; }
+const ixStep = r=>{ const m = Math.pow(10, Math.floor(Math.log10(r))); return [1, 2, 2.5, 5, 10].map(q=>q*m).find(q=>q>=r); };
+function ixDrawCurve(){
+  const cv = ixQ("#ix-cv"); if (!cv || !cv.clientWidth) return; investRecordCurve(); const c = ixCurve(), P = ixPal(), [g, W, H] = ixCx(cv), empty = ixQ("#ix-cv-empty"); empty.hidden = c.length>1; const t = investTotals().total; let cur = {t, d:null}, bs = INVEST_START, bench = null;
+  if (c.length>1){
+    const T = c.map(r=>Date.parse(r.d+"T12:00:00")), v = c.map(r=>r.t), k0 = c.findIndex(r=>r.s), b = k0<0 ? [] : c.map((r, i)=>i>=k0 && r.s ? v[k0]*r.s/c[k0].s : null), all = v.concat(b.filter(x=>x!=null)); let lo = Math.min(...all), hi = Math.max(...all); const pd = (hi-lo)*.1||hi*.004; lo -= pd; hi += pd; const gx = parseFloat(getComputedStyle(cv).getPropertyValue("--gx"))||16, rx = 62, xr = W-rx, X = i=>gx+(T[i]-T[0])/(T[T.length-1]-T[0]||1)*(xr-gx), Y = q=>8+(hi-q)/(hi-lo)*(H-40);
+    const st = ixStep((hi-lo)/5); for (let q=Math.ceil(lo/st)*st; q<hi; q+=st){ g.globalAlpha = .55; g.fillStyle = P.border; g.fillRect(gx, Y(q), xr-gx, 1); g.globalAlpha = 1; g.fillStyle = P.text_faint; g.textAlign = "left"; g.fillText(ixN(q/1000, st<100 ? 2 : st<1000 ? 1 : 0)+"\u00a0k", xr+11, Y(q)+4.5); }
+    const L = (z, col, w)=>{ g.beginPath(); let on = false; z.forEach((q, i)=>{ if (q==null){ on = false; return; } g[on ? "lineTo" : "moveTo"](X(i), Y(q)); on = true; }); g.strokeStyle = col; g.lineWidth = w; g.stroke(); }; g.beginPath(); v.forEach((q, i)=>g[i ? "lineTo" : "moveTo"](X(i), Y(q))); g.lineTo(X(v.length-1), H-30); g.lineTo(gx, H-30); g.closePath(); const f = g.createLinearGradient(0, 0, 0, H-30); f.addColorStop(0, P.long); f.addColorStop(1, "transparent"); g.globalAlpha = .2; g.fillStyle = f; g.fill(); g.globalAlpha = 1; if (b.length) L(b, P.text_faint, 1.6); L(v, P.long, 2.4);
+    const days = new Set(state.invest.history.filter(h=>h.type==="buy").map(h=>ixDay(h.t))); c.forEach((r, i)=>{ if (!days.has(r.d)) return; g.beginPath(); g.arc(X(i), Y(v[i]), 4.5, 0, 7); g.fillStyle = P.bg; g.fill(); g.lineWidth = 2.2; g.strokeStyle = P.accent_light; g.stroke(); });
+    const nt = Math.min(c.length, ixPhone() ? 3 : 6), T0 = T[0], T1 = T[T.length-1]; g.fillStyle = P.text_faint; for (let j=0; j<nt; j++){ g.textAlign = j ? j===nt-1 ? "right" : "center" : "left"; g.fillText(new Date(T0+(T1-T0)*j/(nt-1)).toLocaleDateString("fr-FR", {day:"numeric", month:"short"}), gx+(xr-gx)*j/(nt-1), H-8); }
+    let i = c.length-1; if (ixHover!=null){ let m = 1/0; T.forEach((_, j)=>{ const d = Math.abs(X(j)-ixHover); if (d<m){ m = d; i = j; } }); g.globalAlpha = .4; g.fillStyle = P.text; g.fillRect(X(i), 0, 1, H-30); g.globalAlpha = 1; cur = {t:v[i], d:c[i].d}; if (b[i]!=null){ g.beginPath(); g.arc(X(i), Y(b[i]), 4, 0, 7); g.fillStyle = P.text_dim; g.fill(); } } g.beginPath(); g.arc(X(i), Y(v[i]), 5, 0, 7); g.fillStyle = P.text; g.fill(); if (investRange!=="all") bs = v[0]; if (b[i]!=null) bench = (b[i]/v[k0]-1)*100;
+  }
+  const big = ixQ("#ix-tot"), n = cur.t, d = n-bs, pc = d/bs*100, ct = String(Math.round((n-Math.floor(n))*100)%100).padStart(2, "0"); big.innerHTML = ixN(Math.floor(n))+"<small>,"+ct+"\u00a0$</small>"; ixQ("#ix-perf").innerHTML = (cur.d ? new Date(cur.d+"T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"})+". " : "")+'<b class="'+ixC(d)+'">'+ixS(d)+", "+ivPct(pc)+"</b> "+(investRange==="all" ? "depuis l'ouverture" : "sur la période")+"."+(bench!=null && c.length>4 ? " "+(pc>=bench ? "Tu fais mieux que le S&P 500" : "Le S&P 500 fait mieux que toi")+" ("+ivPct(bench)+")." : "");
+}
+function ixSquare(it, x, y, w, h, o){ o = o||[]; if (!it.length || w<=0 || h<=0) return o; const T = it.reduce((s, a)=>s+a.v, 0), sh = Math.min(w, h); let r = [], best = 1/0; for (let k=1; k<=it.length; k++){ const p = it.slice(0, k), s = p.reduce((q, a)=>q+a.v, 0), t = s/T*w*h/sh, z = Math.max(...p.map(a=>{ const l = a.v/s*sh; return Math.max(l/t, t/l); })); if (z>best) break; best = z; r = p; } const s = r.reduce((q, a)=>q+a.v, 0), t = s/T*w*h/sh; let c = 0; r.forEach(a=>{ const l = a.v/s*sh; o.push(w<h ? {a, x:x+c, y, w:l, h:t} : {a, x, y:y+c, w:t, h:l}); c += l; }); return w<h ? ixSquare(it.slice(r.length), x, y+t, w, h-t, o) : ixSquare(it.slice(r.length), x+t, y, w-t, h, o); }
+function ixDrawMap(){
+  const b = ixQ("#ix-map"); if (!b || !b.clientWidth) return; const l = ixMerged(), T = investTotals().total||1, cash = ixCash(); let it; if (ixMap==="line") it = l.map(x=>({k:x.id, n:x.a.name, v:x.v, g:x.g})); else { const m = {}; l.forEach(x=>{ const k = ixMap==="cat" ? INVEST_CAT_LABEL[x.a.cat]||x.a.cat : investMeta(x.id).sec||"Autres", q = m[k]||(m[k] = {k:"", n:k, v:0, c:0}); q.v += x.v; q.c += x.cost; }); it = Object.values(m).map(q=>Object.assign(q, {g:q.c ? (q.v/q.c-1)*100 : 0})); } if (cash>1) it.push({k:"cash", n:"Disponible", v:cash, g:null}); it.sort((p, q)=>q.v-p.v);
+  const W = b.clientWidth, H = b.clientHeight; b.innerHTML = ixSquare(it, 0, 0, W, H).map(r=>{ const u = r.a.g==null ? 0 : Math.pow(Math.min(1, Math.abs(r.a.g)/20), .6), bg = r.a.g==null ? "var(--panel-2)" : "color-mix(in srgb,var(--"+(r.a.g>=0 ? "long" : "short")+") "+Math.round(16+38*u)+"%,var(--panel))", s = Math.min(r.w, r.h); return '<button type="button"'+(r.a.k && r.a.k!=="cash" ? ' data-ix="open" data-id="'+r.a.k+'"' : " tabindex=\"-1\"")+' title="'+escapeHtml(r.a.n)+", "+ixE(r.a.v)+'" class="'+(s>150 && r.w>190 ? "big" : r.w<92 || r.h<62 ? "tiny" : "")+'" style="left:'+(r.x+1.5).toFixed(1)+"px;top:"+(r.y+1.5).toFixed(1)+"px;width:"+Math.max(0, r.w-3).toFixed(1)+"px;height:"+Math.max(0, r.h-3).toFixed(1)+"px;background:"+bg+'"><b>'+escapeHtml(r.a.n)+"</b><span>"+ixN(r.a.v/T*100, 1)+"\u00a0%"+(r.a.g==null ? "" : "<br>"+ivPct(r.a.g))+"</span></button>"; }).join("");
+}
+function ixDrawShock(){
+  const cv = ixQ("#ix-kc"); if (!cv || !cv.clientWidth) return; const T = investTotals().total, eq = ixLines().filter(l=>/^(etf|eu|stock)$/.test(l.a.cat)).reduce((s, l)=>s+l.v, 0), cash = ixCash(), ot = Math.max(0, T-eq-cash), s = ixSim.k, n = T-eq*s/100, d = n-T, P = ixPal(), [g, W, H] = ixCx(cv); ixQ("#ix-ok").textContent = "−"+s+"\u00a0%"; const r = ixQ("#ix-k1"); r.textContent = eq<1 ? "Rien à perdre" : s ? ixE(d) : ixE(0); r.className = "ix-res "+(s && eq>1 ? "down" : ""); ixQ("#ix-k2").textContent = eq<1 ? "Tu n'as encore ni action ni ETF. Le simulateur s'anime dès ton premier achat." : "Il te resterait "+ixE(n)+". Pour revenir à zéro : "+ivPct((T/n-1)*100)+".";
+  const bar = (y, t, p)=>{ let x = 0; p.forEach(([w, c, a])=>{ const q = w/T*W; g.globalAlpha = a||1; g.fillStyle = c; g.fillRect(x, y, Math.max(0, q-2), 44); x += q; }); g.globalAlpha = 1; g.fillStyle = P.text_dim; g.textAlign = "left"; g.fillText(t, 0, y-9); }; bar(24, "Aujourd'hui", [[eq, P.long], [ot, P.text_faint], [cash, P.border]]); bar(108, "Après la chute", [[eq*(1-s/100), P.short], [ot, P.text_faint], [cash, P.border]]); g.fillStyle = P.text_faint; g.fillText(ixPhone() ? "Actions et ETF, puis le reste, puis disponible" : "Actions et ETF, puis or, obligations et crypto, puis disponible", 0, H-5);
+}
+function ixDrawProj(){
+  const cv = ixQ("#ix-pc"); if (!cv || !cv.clientWidth) return; const S = ixSim, T = state.invest ? investTotals().total : INVEST_START, q = Math.pow(1+S.r/100, 1/12), z = [T]; for (let i=1; i<=S.y*12; i++) z.push(z[i-1]*q+S.m); const e = z[z.length-1], put = S.m*S.y*12, P = ixPal(), [g, W, H] = ixCx(cv), n = z.length-1, X = i=>i/n*W, Y = v=>H-22-v/e*(H-30), ar = (f, c, a)=>{ g.beginPath(); g.moveTo(0, H-22); z.forEach((_, i)=>g.lineTo(X(i), Y(f(i)))); g.lineTo(W, H-22); g.globalAlpha = a; g.fillStyle = c; g.fill(); g.globalAlpha = 1; };
+  ixQ("#ix-o1").textContent = ixE(S.m); ixQ("#ix-o2").textContent = S.y+(S.y>1 ? " ans" : " an"); ixQ("#ix-o3").textContent = ixN(S.r, S.r%1 ? 1 : 0)+"\u00a0% par an"; ixQ("#ix-p1").textContent = ixE(e); ixQ("#ix-p2").textContent = "Dont "+ixE(put)+" versés et "+ixE(Math.max(0, e-T-put))+" de gains supposés. Rien n'est garanti.";
+  ar(i=>z[i], P.long, .6); ar(i=>T+S.m*i, P.panel, 1); ar(i=>T+S.m*i, P.text_faint, .75); ar(()=>T, P.panel, 1); ar(()=>T, P.text_faint, .4); g.fillStyle = P.text_faint; g.textAlign = "left"; const y0 = new Date().getFullYear(); g.fillText(y0, 0, H-4); g.textAlign = "right"; g.fillText(y0+S.y, W, H-4);
+}
+function ixDrawDivs(){
+  const cv = ixQ("#ix-dv"); if (!cv || !cv.clientWidth) return; const P = ixPal(), [g, W, H] = ixCx(cv), now = new Date(), Q = ixDivQuarter(), B = []; for (let i=0; i<12; i++){ const a = new Date(now.getFullYear(), now.getMonth()+i, 1), z = new Date(now.getFullYear(), now.getMonth()+i+1, 1), from = i ? a : now, div = [2, 5, 8, 11].includes(a.getMonth()) && new Date(a.getFullYear(), a.getMonth(), 15, 10)>now ? Q : 0; B.push({m:a, div, cp:ixCoupons(from, z).reduce((s, c)=>s+c.v, 0)}); }
+  const mx = Math.max(1, ...B.map(b=>b.div+b.cp)), s = W/12, bw = Math.min(64, s-8); B.forEach((b, i)=>{ const x = i*s+(s-bw)/2, y0 = H-30, h1 = b.div/mx*(H-70), h2 = b.cp/mx*(H-70); if (b.div+b.cp<.5){ g.fillStyle = P.border; g.fillRect(x, y0-3, bw, 3); } else { g.fillStyle = P.long; g.fillRect(x, y0-h1, bw, h1); g.fillStyle = "#4f8fb0"; g.fillRect(x, y0-h1-h2, bw, h2); g.textAlign = "center"; g.fillStyle = P.text; g.font = "600 "+(ixPhone() ? 12.5 : 15)+"px Geist,system-ui,sans-serif"; g.fillText(ixPhone() ? ixN(b.div+b.cp) : ixE(b.div+b.cp), (i+.5)*s, y0-h1-h2-9); g.font = "500 13px Geist,system-ui,sans-serif"; } g.textAlign = "center"; g.fillStyle = P.text_faint; const l = b.m.toLocaleDateString("fr-FR", {month:"short"}); g.fillText(ixPhone() ? l[0].toUpperCase() : l, (i+.5)*s, H-8); });
+}
+// ---- Pages ----
+function ixShell(inner){
+  const inv = state.invest, T = [["home", "Vue d'ensemble"], ["lines", "Portefeuille"], ["charts", "Marché"], ["tax", "Revenus et impôts"]];
+  return '<div class="ix"><div class="ix-top"><nav role="tablist" aria-label="Investissement">'+T.map(([k, l])=>'<button type="button" role="tab" aria-selected="'+(investTab===k)+'" data-inv-act="tab" data-tab="'+k+'">'+l+"</button>").join("")+"</nav>"+(inv.reserve>.5 ? '<button type="button" class="ix-b x s" data-inv-act="transfer">Verser '+ixE(inv.reserve)+"</button>" : "")+(investTab==="charts" ? "" : '<button type="button" class="ix-b" data-inv-act="tab" data-tab="charts">Investir</button>')+"</div>"+inner+"</div>";
+}
+const ixSeg = (id, L, cur, lab)=>'<div class="ix-sg" id="'+id+'" role="group" aria-label="'+lab+'">'+L.map(([k, l])=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===cur)+'">'+l+"</button>").join("")+"</div>";
+const ixRg = (k, l, a, b, st)=>'<label class="ix-rg"><span>'+l+'<output id="ix-o'+k+'"></output></span><input type="range" data-sim="'+({1:"m", 2:"y", 3:"r", k:"k"})[k]+'" min="'+a+'" max="'+b+'" step="'+(st||1)+'" value="'+ixSim[({1:"m", 2:"y", 3:"r", k:"k"})[k]]+'"></label>';
+function ixProjHtml(sub){ return "<h2>Et si tu continuais ?</h2><p>"+sub+'</p><div class="ix-res" id="ix-p1"></div><p id="ix-p2"></p><canvas id="ix-pc"></canvas>'+ixRg(1, "Chaque mois ", 0, 1000, 25)+ixRg(2, "Pendant ", 1, 40)+ixRg(3, "Rendement supposé ", 0, 10, .5); }
+function ixList(L){ return L.length ? '<ul class="ix-ag">'+L.map(r=>'<li><div class="dt">'+(r.y ? r.d.getFullYear() : r.d.getDate())+"<small>"+r.d.toLocaleDateString("fr-FR", {month:"short"})+"</small></div><div><b>"+escapeHtml(r.t)+"</b><small>"+escapeHtml(r.s)+'</small></div><div class="n '+(r.c||"")+'">'+r.v+"</div></li>").join("")+"</ul>" : ""; }
+function ixHomeHtml(){
+  const l = ixMerged(), t = investTotals(), R = ixRisk(), td = investToday(), dv = investDivEstimate(null), top = l[0], pd = state.invest.pending||[];
+  const kp = [["Aujourd'hui", '<b class="'+ixC(td)+'" id="ix-td">'+ixS(td)+"</b>", ivPct(td/(t.total-td||1)*100)], ["Disponible", "<b>"+ixE(ixCash())+"</b>", "pour acheter"], ["Dividendes par an", "<b>"+ixE(dv)+"</b>", "estimés, avant impôt"], ["Pire baisse", "<b>"+(R.dd==null ? "Pas encore" : R.dd>-.05 ? "Aucune" : ivPct(R.dd))+"</b>", "depuis un plus haut"], ["Volatilité", "<b>"+(R.vol==null ? "Pas encore" : ixN(R.vol, 1)+"\u00a0%")+"</b>", R.vol==null ? "il faut 20 jours" : "par an"], ["Plus grosse ligne", "<b>"+(top ? ixN(top.v/t.total*100)+"\u00a0%" : "Aucune")+"</b>", top ? escapeHtml(top.a.name) : "à toi de jouer"]];
+  const G = l.slice().sort((x, y)=>y.gain-x.gain), mx = Math.max(1, ...G.map(x=>x.gain)), mn = Math.min(0, ...G.map(x=>x.gain)), sp = mx-mn, z = -mn/sp*100, ag = ixAgenda();
+  return ixShell('<div class="ix-w"><div class="ix-hero"><div class="ix-tot" id="ix-tot"></div><p id="ix-perf"></p></div></div>'+
+    '<div class="ix-cvb"><canvas id="ix-cv"></canvas><div id="ix-cv-empty" hidden><b>Ta courbe commence aujourd\'hui.</b><span>Un point s\'ajoute chaque jour où tu te connectes, comparé au S&amp;P 500.</span></div></div>'+
+    '<div class="ix-w"><div class="ix-lg"><span><i style="background:var(--long)"></i>Ton patrimoine</span><span><i style="background:var(--text-faint)"></i>S&amp;P 500, même mise</span><span><i class="d"></i>Achat</span>'+ixSeg("ix-rg", [["1m", "1 M"], ["3m", "3 M"], ["6m", "6 M"], ["all", "Tout"]], investRange, "Période")+"</div>"+
+    '<div class="ix-kp">'+kp.map(k=>"<div><span>"+k[0]+"</span>"+k[1]+"<em>"+k[2]+"</em></div>").join("")+"</div>"+(pd.length ? '<div class="ix-hd"><h2>En attente de l\'ouverture</h2></div>'+ixPendHtml(null) : "")+
+    (l.length ? '<div class="ix-hd"><div><h2>Où est ton argent</h2><p>La taille, c\'est le poids. La couleur, c\'est ce que la ligne a gagné ou perdu.</p></div>'+ixSeg("ix-mg", [["line", "Lignes"], ["cat", "Catégories"], ["sec", "Secteurs"]], ixMap, "Regrouper")+'</div><div id="ix-map"></div>'+
+      '<div class="ix-two"><div><div class="ix-hd"><h2>Ce qui a fait la différence</h2></div><ul class="ix-ct">'+G.map(x=>'<li><b>'+escapeHtml(x.a.name)+'</b><div class="tr" style="--z:'+z.toFixed(1)+'%"><i style="left:'+(x.gain>=0 ? z : z+x.gain/sp*100).toFixed(1)+"%;width:"+Math.max(.6, Math.abs(x.gain)/sp*100).toFixed(1)+"%;background:var(--"+(x.gain>=0 ? "long" : "short")+')"></i></div><span class="'+ixC(x.gain)+'">'+ixS(x.gain)+"</span></li>").join("")+'</ul></div><div><div class="ix-hd"><h2>À venir</h2></div>'+ixList(ag)+"</div></div>"
+    : '<div class="ix-first"><h2>Tu as '+ixE(ixCash())+' à placer.</h2><p>Trois façons de commencer. Tu pourras tout changer après.</p><div>'+[["CW8", "Le monde entier d'un coup", "1 400 entreprises dans un seul ETF, sur ton PEA."], ["MC", "Une entreprise que tu connais", "LVMH, Airbus, Nvidia : choisis, et lis son graphique."], ["GOLDETC", "Quelque chose qui protège", "L'or bouge rarement comme les actions."]].map(q=>'<button type="button" data-ix="open" data-id="'+q[0]+'"><b>'+q[1]+"</b><span>"+q[2]+"</span></button>").join("")+"</div></div>")+"</div>"+
+    '<div class="ix-lab"><div><h2>Et si la Bourse chutait ?</h2><p>Seules tes actions et tes ETF bougent, le reste est figé.</p><div class="ix-res" id="ix-k1"></div><p id="ix-k2"></p><canvas id="ix-kc"></canvas>'+ixRg("k", "Baisse des actions ", 0, 60)+'<div class="ix-tk0">'+[[25, "2022, −25 %"], [34, "2020, −34 %"], [57, "2008, −57 %"]].map(q=>'<button type="button" class="ix-b x s" data-ix="shock" data-v="'+q[0]+'">'+q[1]+"</button>").join("")+"</div></div><div>"+ixProjHtml("Ton patrimoine d'aujourd'hui, plus un versement chaque mois.")+"</div></div>");
+}
+function ixPendHtml(env){ const L = (state.invest.pending||[]).filter(p=>!env || p.env===env); return '<ul class="ix-ag">'+L.map(p=>{ const a = investAssetById(p.aid) || {name:p.aid, short:p.aid}; return '<li><div class="dt">'+investFmtQty(a, p.qty)+"<small>part"+(p.qty>1 ? "s" : "")+"</small></div><div><b>"+(p.side==="buy" ? "Achat" : "Vente")+", "+escapeHtml(a.name)+"</b><small>"+(p.env==="pea" ? "PEA" : "Compte-titres")+", environ "+ixE(p.qty*p.estPx)+(a.venue ? ". "+escapeHtml(investVenueStatus(a).label) : "")+'</small></div><button type="button" class="ix-b x s" data-inv-act="pending-del" data-pd="'+p.id+'">Annuler</button></li>'; }).join("")+"</ul>"; }
+function ixLinesHtml(){
+  const t = investTotals(), card = (e, n, s)=>{ const m = {}, x = t[e]; ixLines(e).forEach(l=>{ m[l.a.cat] = (m[l.a.cat]||0)+l.v; }); return '<div><span class="m">'+n+". "+s+'</span><b class="v" data-ixl="'+e+'">'+ixE(x.value)+'</b><div class="ix-sp">'+Object.entries(m).sort((a, b)=>b[1]-a[1]).map(([k, v])=>'<i title="'+escapeHtml(INVEST_CAT_LABEL[k]||k)+'" style="flex:'+v.toFixed(0)+";background:"+(IX_CAT[k]||"var(--text-dim)")+'"></i>').join("")+'<i title="Disponible" style="flex:'+Math.max(1, x.cash).toFixed(0)+';background:var(--border)"></i></div><dl><div><dt>Gain </dt><dd class="'+ixC(x.value-x.deposits)+'">'+ixS(x.value-x.deposits)+"</dd></div><div><dt>Investi </dt><dd>"+ixE(x.holdings)+"</dd></div><div><dt>Disponible </dt><dd>"+ixE(x.cash)+"</dd></div></dl></div>"; };
+  const L = ixLines(ixEnv), env = ixEnv==="all" ? null : ixEnv;
+  return ixShell('<div class="ix-w"><div class="ix-env">'+card("pea", "PEA", "Actions européennes et ETF éligibles")+card("cto", "Compte-titres", "Tout le reste, sans plafond")+'</div><div class="ix-hd t"><h2>Tes lignes</h2><div class="ix-row"><button type="button" class="ix-b x s" data-inv-act="move">Déplacer des fonds</button>'+ixSeg("ix-eg", [["all", "Tout"], ["pea", "PEA"], ["cto", "Compte-titres"]], ixEnv, "Compte")+"</div></div>"+
+    (L.length ? '<table class="ix-tb"><thead><tr><th>Placement</th><th class="h1">Quantité</th><th class="h2" title="Prix de revient unitaire, frais inclus">Prix de revient</th><th class="h1">Cours</th><th class="h2">1 an</th><th>Valeur</th><th>Gain</th><th class="h1">Poids</th></tr></thead><tbody>'+L.map(l=>{ const k = "h."+l.env+"."+l.id; return '<tr data-ix="open" data-id="'+l.id+'" data-env="'+l.env+'" tabindex="0"><td><div class="ix-as">'+investMonogram(l.a)+"<div><b>"+escapeHtml(l.a.name)+"</b><small>"+(l.env==="pea" ? "PEA" : "Compte-titres")+'</small></div></div></td><td class="h1">'+investFmtQty(l.a, l.h.qty)+'</td><td class="h2">'+investFmtPx(investPru(l.h))+'</td><td class="h1"><span data-live="'+k+'.px"></span><small data-live="'+k+'.vs"></small></td><td class="h2"><canvas data-spark="'+l.id+'"></canvas></td><td><b data-live="'+k+'.value"></b></td><td><span class="'+ixC(l.gain)+'">'+ixS(l.gain)+'</span><small class="'+ixC(l.gain)+'">'+ivPct(l.g)+'</small></td><td class="h1"><span class="ix-wg"><i style="width:'+Math.min(100, l.v/t.total*100/.3).toFixed(0)+'%"></i></span>'+ixN(l.v/t.total*100, 1)+"\u00a0%</td></tr>"; }).join("")+"</tbody></table>" : '<div class="ix-none"><b>Aucune ligne ici.</b><span>Choisis un placement dans Marché, il apparaîtra dans ce tableau.</span></div>')+
+    ((state.invest.pending||[]).some(p=>!env || p.env===env) ? '<div class="ix-hd"><h2>En attente de l\'ouverture</h2></div>'+ixPendHtml(env) : "")+
+    '<div class="ix-two"><div><div class="ix-hd"><h2>Investissements programmés</h2><button type="button" class="ix-b x s" data-inv-act="plan"'+(env ? ' data-env="'+env+'"' : "")+">Programmer</button></div>"+investPlansHtml(env)+'</div><div><div class="ix-hd"><h2>Opérations</h2></div><div id="inv-history-body" class="ix-his">'+investHistoryHtml()+"</div></div></div></div>");
+}
+function ixTaxHtml(){
+  const inv = state.invest, t = investTotals(), dv = investDivEstimate(null), held = t.pea.holdings+t.cto.holdings, y = String(new Date().getFullYear()), ag = investPeaAge(), gp = t.pea.value-t.pea.deposits, rp = ag.mature ? INVEST_PS_RATE : INVEST_PFU_RATE, rz = inv.cto.realized[y]||0, gc = rz+t.cto.gain, tp = Math.max(0, gp)*rp, tc = Math.max(0, gc)*INVEST_PFU_RATE, recv = (inv.pea.divs||0)+(inv.cto.divs||0), last = inv.history.filter(h=>h.type==="div").slice(0, 5), pc = v=>ixN(v*100, 1)+"\u00a0%", cap = Math.max(0, INVEST_PEA_CAP-t.pea.deposits);
+  const row = (n, a, b, f)=>"<tr><td>"+n+"</td>"+[a, b, a+b].map(v=>"<td>"+f(v)+"</td>").join("")+"</tr>";
+  return ixShell('<div class="ix-w"><div class="ix-hero"><div class="ix-tot">'+ixN(dv)+"<small>\u00a0$ par an</small></div><p>"+(dv>1 ? "Ce que tes lignes devraient te verser, avant impôt. Environ "+ixE(dv/12)+" par mois, soit "+ixN(held ? dv/held*100 : 0, 2)+"\u00a0% de ce que tu détiens." : "Tes lignes ne versent rien pour l'instant. Une action comme TotalEnergies ou une obligation remplirait ce graphique.")+'</p></div><canvas id="ix-dv"></canvas><div class="ix-lg"><span><i style="background:var(--long)"></i>Dividendes</span><span><i style="background:#4f8fb0"></i>Coupons d\'obligations</span><span>Douze prochains mois, estimation nette</span></div>'+
+    '<div class="ix-two"><div><div class="ix-hd"><div><h2>Si tu vendais tout aujourd\'hui</h2><p>L\'impôt se paie sur le gain, jamais sur la somme de départ.</p></div></div><table class="ix-tb ix-tx"><thead><tr><th></th><th>PEA</th><th>Compte-titres</th><th>Total</th></tr></thead><tbody>'+row("Gain", gp, gc, ixS)+row("Impôt", -tp, -tc, v=>v ? ixE(v) : ixE(0))+row("Il te reste", t.pea.value-tp, t.cto.value-tc, ixE)+'</tbody></table><p class="ix-nt">PEA : '+pc(rp)+" du gain"+(ag.mature ? "" : ", car il a moins de 5 ans")+". Compte-titres : 31,4 %"+(rz ? ", en comptant les "+ixS(rz)+" déjà réalisés en "+y : "")+(gc<0 ? ". En perte, tu ne paies rien, et elle se reporte sur tes gains pendant 10 ans" : "")+'. Calcul simplifié, à titre pédagogique.</p></div><div><div class="ix-hd"><div><h2>'+(ag.mature ? "Ton PEA a plus de 5 ans" : "Ton PEA prend de l'âge")+"</h2><p>"+(ag.mature ? "Tu ne paies plus que les prélèvements sociaux, 18,6 % du gain." : "Après 5 ans, tu ne paies plus que les prélèvements sociaux : 18,6 % du gain au lieu de 31,4 %."+(gp>1 ? " Sur ton gain d'aujourd'hui, "+ixE(gp*(INVEST_PFU_RATE-INVEST_PS_RATE))+" de moins." : ""))+'</p></div></div><div class="ix-ck"><i style="width:'+(ag.progress*100).toFixed(1)+'%"></i></div><p class="ix-bt"><span>Ouvert le '+investFmtDate(inv.pea.openedAt)+"</span><span>"+investFmtDate(ag.matures.toISOString())+'</span></p><div class="ix-hd t"><h2>Il te reste '+ixE(cap)+' de place</h2></div><div class="ix-ck"><i style="background:var(--text);width:'+Math.min(100, t.pea.deposits/INVEST_PEA_CAP*100).toFixed(1)+'%"></i></div><p class="ix-bt"><span>'+ixE(t.pea.deposits)+" versés</span><span>Plafond "+ixE(INVEST_PEA_CAP)+"</span></p></div></div>"+
+    '<div class="ix-hd"><div><h2>Déjà reçu : '+ixE(recv, 2)+"</h2><p>Dividendes simulés d'après un rendement estimé, versés chaque trimestre. Les ETF «\u00a0capitalisants\u00a0» ne versent rien : ils réinvestissent dans leur cours.</p></div></div>"+(last.length ? '<ul class="ix-ag">'+last.map(x=>{ const a = investAssetById(x.id)||{name:x.id}, d = new Date(x.t); return '<li><div class="dt">'+d.getDate()+"<small>"+d.toLocaleDateString("fr-FR", {month:"short"})+"</small></div><div><b>"+escapeHtml(a.name)+"</b><small>"+(x.coupon ? "Coupon" : "Dividende")+", "+(x.env==="pea" ? "PEA" : "compte-titres")+'</small></div><div class="n up">+'+ixE(x.amount, 2)+"</div></li>"; }).join("")+"</ul>" : "")+"</div>");
+}
+function ixIntroHtml(){
+  return '<div class="ix"><div class="ix-in"><div><h1>100\u00a0000\u00a0$ pour apprendre à investir.</h1><p>Moitié sur un PEA, moitié sur un compte-titres. De vrais cours, de vrais frais, de vrais impôts. Seul l\'argent est faux.</p><button type="button" class="ix-b l" data-inv-act="start">Ouvrir mon espace</button></div><ul><li><b>'+INVEST_ASSETS.length+' placements</b><span>ETF, actions d\'Europe et des États-Unis, obligations, or, crypto.</span></li><li><b>Comme en vrai</b><span>0,5 % de frais, la Bourse ouvre et ferme, les dividendes tombent.</span></li><li><b>Face au marché</b><span>Chaque jour, ta courbe est comparée au S&amp;P 500.</span></li></ul></div><div class="ix-lab one"><div>'+ixProjHtml("Avec tes 100 000 $ de départ, plus un versement chaque mois.").replace("Et si tu continuais ?", "Ce que le temps change")+"</div></div></div>";
+}
+// ---- Marché : liste, graphique, ticket ----
+function ixMktHtml(){
+  const T = ixW.tools, tl = [["candle", "Bougies"], ["m50", "Moyenne 50 j"], ["m200", "Moyenne 200 j"], ["spx", "Comparer au S&amp;P 500"], ["buys", "Mes achats"]];
+  return ixShell('<div class="ix-ws"><div class="li"><input id="ivc-search" type="search" placeholder="Chercher un placement" aria-label="Chercher un placement" value="'+escapeHtml(ivcSearch)+'"><div class="fl" id="ix-fl">'+[["all", "Tout"], ["held", "Mes lignes"], ["etf", "ETF"], ["eu", "Europe"], ["stock", "US"], ["semi", "Puces"], ["bond", "Taux"], ["commodity", "Matières"], ["crypto", "Crypto"]].map(([k, l])=>'<button type="button" data-v="'+k+'" aria-pressed="'+(ivcFilter===k)+'">'+l+'</button>').join("")+'</div><div class="ls" id="ix-li"></div></div>'+
+    '<div class="ch"><div class="hh"><div id="ix-ci"></div>'+ixSeg("ix-cr", [["1M", "1 M"], ["6M", "6 M"], ["1A", "1 A"], ["MAX", "Tout"]], ixW.range, "Période")+'</div><div class="tl" id="ix-tl">'+tl.map(([k, l])=>'<button type="button" data-v="'+k+'" aria-pressed="'+!!T[k]+'">'+l+"</button>").join("")+'<button type="button" data-v="tv" aria-pressed="'+ixW.tv+'">TradingView</button></div><div class="bx"><canvas id="ix-cc"></canvas><div class="msg" id="ix-msg" hidden></div><div id="ix-tvb" hidden><div id="ivc-head" hidden></div><div class="ivc-chart" id="ivc-chart"></div></div></div><p class="ix-nt" id="ivc-note" hidden></p><dl class="st" id="ix-cs"></dl></div><div class="or" id="ix-or"></div></div>');
+}
+function ixListDraw(){ const b = ixQ("#ix-li"); if (!b) return; const held = id=>["pea", "cto"].reduce((s, e)=>{ const h = state.invest[e].holdings[id]; return s+(h ? h.qty*investHoldingPx(id, h) : 0); }, 0), L = ivcList(); b.innerHTML = L.length ? L.map(a=>{ const h = held(a.id); return '<button type="button" data-ix="pick" data-id="'+a.id+'"'+(a.id===ivcAsset ? ' aria-current="true"' : "")+"><b>"+escapeHtml(a.name)+'</b><span class="r" data-live="px.'+a.id+'"></span><small>'+(h>0 ? "Tu en as "+ixE(h) : escapeHtml(investMeta(a.id).sec||a.short))+'</small><small class="r" data-live="chg.'+a.id+'"></small></button>'; }).join("") : '<p class="ix-nt">Rien à ce nom. Essaie « Nasdaq » ou « luxe ».</p>'; }
+const ixCandleC = new Map();
+async function ixCandles(a, tf){
+  const key = a.id+tf, c0 = ixCandleC.get(key); if (c0 && Date.now()-c0.at<180000) return c0.v; const now = Date.now(); let v = null;
+  if (a.src.bond || a.src.eu){ const d = await investAssetCandles(a, "1y"); v = (d||[]).filter(x=>x.c>0).map(x=>({t:x.t, o:x.c, h:x.c, l:x.c, c:x.c, v:0})); v.line = true; }
+  else { const s = a.src.xyz ? {hyperliquid:{dex:"xyz", coin:a.src.xyz}} : ASSETS.find(x=>x.symbol===a.src.symbol), k = a.src.ratio||1; const r = s ? await fetchCandlesRange(s, tf, now-(tf==="4h" ? 32 : 995)*864e5, now).catch(()=>null) : null; v = (r||[]).map(x=>({t:x.t, o:x.o*k, h:x.h*k, l:x.l*k, c:x.c*k, v:x.v})); }
+  if (v.length) ixCandleC.set(key, {at:now, v}); return v;
+}
+const ixNow = a=>{ const q = investQuote(a); return q.bond ? q.bond.clean : q.native!=null ? q.native : q.px; }, ixFmt = a=>a.src.bond ? investFmtPctNom : a.src.eu ? investFmtEur : investFmtPx, ixUnit = a=>{ const q = investQuote(a); return q.native!=null && !q.bond && q.fx ? 1/q.fx : 1; };
+function ixPick(id){
+  ivcAsset = id; try{ localStorage.setItem(IVC_KEY, id); }catch(e){} const a = investAssetById(id); if (!a) return; const h = e=>state.invest[e].holdings[id]; ixW.id = id; ixW.day = ixW.bars = null; ixW.x = null; if (ixW.auto){ ixW.tv = false; ixW.auto = false; } ixO = {side:"buy", env:h("pea") ? "pea" : h("cto") ? "cto" : a.pea ? "pea" : "cto", mode:"usd", val:""}; ixAssetDraw(); ixLoad();
+}
+function ixAssetDraw(){
+  const a = investAssetById(ivcAsset), ci = ixQ("#ix-ci"); if (!a || !ci) return; const st = investVenueStatus(a); ci.innerHTML = '<div class="ix-as">'+investMonogram(a)+"<div><b>"+escapeHtml(a.name)+"</b><small>"+(st.always ? "Crypto, ouvert jour et nuit" : escapeHtml(INVEST_VENUES[a.venue].label)+", "+escapeHtml(st.label.replace(" · ", ", ").toLowerCase()))+'</small></div></div><div class="pp"><span data-live="px.'+a.id+'"></span><small data-live="chg.'+a.id+'"></small></div>';
+  const line = !!(a.src.eu || a.src.bond), mb = ixQ('#ix-cr [data-v="MAX"]'), cb = ixQ('#ix-tl [data-v="candle"]'); if (mb) mb.hidden = line; if (cb) cb.hidden = line; if (line && ixW.range==="MAX") ixW.range = "1A"; ixQ("#ix-cr").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===ixW.range)); ixTicket(); ixTvShow(); ixStats(); ixChart(); renderInvestLive();
+}
+async function ixLoad(){
+  const id = ivcAsset, a = investAssetById(id), rg = ixW.range; ixMsg("Chargement du graphique"); const day = await ixCandles(a, "1d").catch(()=>[]), bars = rg==="1M" && !day.line ? await ixCandles(a, "4h").catch(()=>[]) : day; if (ivcAsset!==id || !ixQ("#ix-cc")) return; ixW.day = day; ixW.bars = bars;
+  if ((day||[]).length<20 && !ixW.tv && INVEST_TV[id]){ ixW.tv = true; ixW.auto = true; ixTvShow(); } ixMsg((bars||[]).length<2 && !ixW.tv ? "Pas encore d'historique pour ce placement." : ""); ixStats(); ixChart(); if (ixW.tools.spx) ixSpx();
+}
+async function ixSpx(){ if (ixW.spx) return; const s = await ixCandles(investAssetById("SP500"), "1d").catch(()=>[]); const m = {}; (s||[]).forEach(k=>{ m[ixDay(k.t)] = k.c; }); ixW.spx = m; ixChart(); }
+function ixMsg(t){ const m = ixQ("#ix-msg"); if (m){ m.hidden = !t; m.textContent = t; } }
+function ixTvShow(){ const b = ixQ("#ix-tvb"); if (!b) return; b.hidden = !ixW.tv; ixQ("#ix-cc").hidden = ixW.tv; const n = ixQ("#ivc-note"); n.hidden = !ixW.tv; ixQ('#ix-tl [data-v="tv"]').setAttribute("aria-pressed", ixW.tv); ixQ("#ix-tl").classList.toggle("off", ixW.tv); ixQ("#ix-cr").classList.toggle("off", ixW.tv); if (ixW.tv){ ixMsg(""); ivcMount(); } else { ivcLoaded = ""; ixQ("#ivc-chart").innerHTML = ""; } }
+function ixStats(){
+  const b = ixQ("#ix-cs"), a = investAssetById(ivcAsset); if (!b || !a) return; const D = (ixW.day||[]).slice(-(a.src.eu || a.src.bond ? 260 : 366)), f = ixFmt(a), m = investMeta(a.id), q = investQuote(a); let o = [["Sur 1 an", "—"], ["Plus haut 1 an", "—"], ["Plus bas 1 an", "—"], ["Pire baisse", "—"], ["Volatilité", "—"]];
+  if (D.length>20){ const c = D.map(k=>k.c), pf = (c[c.length-1]/c[0]-1)*100; let pk = 0, dd = 0; c.forEach(v=>{ pk = Math.max(pk, v); dd = Math.min(dd, v/pk-1); }); const r = c.slice(1).map((v, i)=>v/c[i]-1), mu = r.reduce((s, v)=>s+v, 0)/r.length, yr = Math.max(1, (D[D.length-1].t-D[0].t)/864e5/365), vol = Math.sqrt(r.reduce((s, v)=>s+(v-mu)*(v-mu), 0)/r.length)*Math.sqrt(r.length/yr/(yr>1 ? 1 : Math.max(.05, (D[D.length-1].t-D[0].t)/864e5/365)))*100, full = D[D.length-1].t-D[0].t>300*864e5, l = full ? "1 an" : "période"; o = [[full ? "Sur 1 an" : "Sur la période", '<span class="'+ixC(pf)+'">'+ivPct(pf)+"</span>"], ["Plus haut "+l, f(Math.max(...D.map(k=>k.h)))], ["Plus bas "+l, f(Math.min(...D.map(k=>k.l)))], ["Pire baisse", ivPct(dd*100)], ["Volatilité", ixN(vol)+"\u00a0%"]]; }
+  o.push(["Rendement", q.bond ? investFmtPctNom(q.bond.ytm) : m.cap ? "Réinvesti" : m.y>0 ? ixN(m.y, 1)+"\u00a0%" : "Aucun"]); b.innerHTML = o.map(x=>"<div><dt>"+x[0]+"</dt><dd>"+x[1]+"</dd></div>").join("");
+}
+function ixChart(){
+  const cv = ixQ("#ix-cc"); if (!cv || cv.hidden || !cv.clientWidth) return; const a = investAssetById(ivcAsset), P = ixPal(), [g, W, H] = ixCx(cv), full = ixW.bars, tl = ixW.tools; if (!a || !full || full.length<2) return; const f = ixFmt(a), line = full.line, now = ixNow(a), n = {"1M":line ? 23 : 1e9, "6M":line ? 128 : 183, "1A":line ? 260 : 366, MAX:1e9}[ixW.range], K = full.slice(-Math.min(n, full.length)).map(k=>Object.assign({}, k)); { const l = K[K.length-1]; if (now>0 && Math.abs(now/l.c-1)<.25){ if (line && ixDay(l.t)!==ixDay(Date.now())) K.push({t:Date.now(), o:now, h:now, l:now, c:now, v:0}); else { l.c = now; l.h = Math.max(l.h, now); l.l = Math.min(l.l, now); } } }
+  const N = K.length, day = ixW.day||[], ma = w=>{ const m = {}; let s = 0; day.forEach((k, i)=>{ s += k.c; if (i>=w) s -= day[i-w].c; if (i>=w-1) m[ixDay(k.t)] = s/w; }); let last = null; return K.map(k=>{ const v = m[ixDay(k.t)]; if (v!=null) last = v; return v!=null ? v : last; }); }, M5 = tl.m50 ? ma(50) : null, M2 = tl.m200 ? ma(200) : null; let sp = null; if (tl.spx && ixW.spx && a.id!=="SP500"){ let b0 = null, last = null; sp = K.map(k=>{ const v = ixW.spx[ixDay(k.t)]; if (v!=null) last = v; if (last==null) return null; if (b0==null) b0 = last/k.c; return last/b0; }); }
+  let lo = Math.min(...K.map(k=>k.l)), hi = Math.max(...K.map(k=>k.h)); if (sp){ const z = sp.filter(x=>x!=null); lo = Math.min(lo, ...z); hi = Math.max(hi, ...z); } const pd = (hi-lo)*.06||hi*.01; lo -= pd; hi += pd; const ph = ixPhone(), R0 = ph ? 68 : 78, L0 = ph ? 10 : 18, vol = !line && K.some(k=>k.v>0), vh = vol ? H*.14 : 0, B0 = H-26, X = i=>L0+(i+.5)*(W-L0-R0)/N, bw = Math.max(1, (W-L0-R0)/N*.64), Y = v=>6+(hi-v)/(hi-lo)*(B0-vh-12), st = ixStep((hi-lo)/6), dc = st<.1 ? 3 : st<1 ? 2 : 0, nf = v=>ixN(v, dc);
+  for (let v=Math.ceil(lo/st)*st; v<hi; v+=st){ g.globalAlpha = .5; g.fillStyle = P.border; g.fillRect(L0, Y(v), W-L0-R0+4, 1); g.globalAlpha = 1; g.fillStyle = P.text_faint; g.textAlign = "left"; g.fillText(nf(v), W-R0+12, Y(v)+4.5); }
+  const cc = typeof candleColors==="function" ? candleColors() : {up:P.long, down:P.short}; if (vol){ const mv = Math.max(...K.map(k=>k.v)); g.globalAlpha = .28; K.forEach((k, i)=>{ g.fillStyle = k.c>=k.o ? cc.up : cc.down; const h = k.v/mv*vh; g.fillRect(X(i)-bw/2, B0-h, bw, h); }); g.globalAlpha = 1; }
+  const LN = (v, s, w, d)=>{ g.beginPath(); let on = false; v.forEach((q, i)=>{ if (q==null || q<lo || q>hi){ on = false; return; } g[on ? "lineTo" : "moveTo"](X(i), Y(q)); on = true; }); g.strokeStyle = s; g.lineWidth = w; if (d) g.setLineDash(d); g.stroke(); g.setLineDash([]); };
+  if (tl.candle && !line) K.forEach((k, i)=>{ g.fillStyle = k.c>=k.o ? cc.up : cc.down; g.fillRect(X(i)-.5, Y(k.h), 1, Math.max(1, Y(k.l)-Y(k.h))); const t = Y(Math.max(k.o, k.c)); g.fillRect(X(i)-bw/2, t, bw, Math.max(1, Y(Math.min(k.o, k.c))-t)); }); else { const v = K.map(k=>k.c), col = v[N-1]>=v[0] ? P.long : P.short; g.beginPath(); v.forEach((q, i)=>g[i ? "lineTo" : "moveTo"](X(i), Y(q))); g.lineTo(X(N-1), B0); g.lineTo(X(0), B0); const gr = g.createLinearGradient(0, 0, 0, B0); gr.addColorStop(0, col); gr.addColorStop(1, "transparent"); g.globalAlpha = .18; g.fillStyle = gr; g.fill(); g.globalAlpha = 1; LN(v, col, 2.2); }
+  if (sp) LN(sp, P.text_dim, 1.6, [3, 4]); if (M5) LN(M5, P.accent_light, 1.7); if (M2) LN(M2, "#5f9fd6", 1.7);
+  if (tl.buys && !a.src.bond){ const u = ixUnit(a); ["pea", "cto"].forEach((e, j)=>{ const h = state.invest[e].holdings[a.id]; if (!h) return; const p = investPru(h)*u; if (!(p>lo && p<hi)) return; g.setLineDash([5, 5]); g.strokeStyle = P.accent_light; g.lineWidth = 1; g.beginPath(); g.moveTo(L0, Y(p)); g.lineTo(W-R0, Y(p)); g.stroke(); g.setLineDash([]); g.fillStyle = P.accent_light; g.textAlign = "left"; g.fillText("Ton prix de revient"+(state.invest.pea.holdings[a.id] && state.invest.cto.holdings[a.id] ? e==="pea" ? ", PEA" : ", compte-titres" : ""), L0+4, Y(p)+(j ? 16 : -7)); });
+    state.invest.history.forEach(h=>{ if (h.id!==a.id || (h.type!=="buy" && h.type!=="sell")) return; const t = Date.parse(h.t); if (t<K[0].t-864e5) return; let i = K.findIndex((k, j)=>j===N-1 || K[j+1].t>t); if (i<0) i = N-1; const up = h.type==="buy", y = up ? Y(K[i].l)+12 : Y(K[i].h)-12, s = up ? 1 : -1; g.beginPath(); g.moveTo(X(i), y-7*s); g.lineTo(X(i)-6, y+5*s); g.lineTo(X(i)+6, y+5*s); g.closePath(); g.fillStyle = up ? P.accent_light : P.text; g.fill(); }); }
+  const nt = ph ? 3 : 6, sd = K[N-1].t-K[0].t; g.fillStyle = P.text_faint; g.textAlign = "center"; for (let j=0; j<nt; j++){ const i = Math.round((j+.4)/nt*(N-1)); g.fillText(new Date(K[i].t).toLocaleDateString("fr-FR", sd>200*864e5 ? {month:"short", year:"2-digit"} : {day:"numeric", month:"short"}), X(i), H-7); }
+  const tag = (v, b, k)=>{ g.fillStyle = b; g.beginPath(); if (g.roundRect) g.roundRect(W-R0+5, Y(v)-11, R0-8, 22, 5); else g.rect(W-R0+5, Y(v)-11, R0-8, 22); g.fill(); g.fillStyle = k; g.textAlign = "left"; g.font = "600 12.5px Geist,system-ui,sans-serif"; g.fillText(ixN(v, v>=10000 ? 0 : 2), W-R0+11, Y(v)+4.5); g.font = "500 13px Geist,system-ui,sans-serif"; }, L = K[N-1]; tag(L.c, (line ? L.c>=K[0].c : L.c>=L.o) ? P.long : P.short, "#0b0c0e");
+  if (ixW.x!=null){ const i = Math.max(0, Math.min(N-1, Math.floor((ixW.x-L0)/(W-L0-R0)*N))), k = K[i], v = hi-(ixW.y-6)/(B0-vh-12)*(hi-lo); g.setLineDash([3, 4]); g.strokeStyle = P.text_faint; g.lineWidth = 1; g.beginPath(); g.moveTo(X(i), 0); g.lineTo(X(i), B0); if (v>lo && v<hi){ g.moveTo(L0, ixW.y); g.lineTo(W-R0, ixW.y); } g.stroke(); g.setLineDash([]); if (v>lo && v<hi) tag(v, P.text, P.bg); const tx = new Date(k.t).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"2-digit"}), S = line ? [["", k.c]] : [["O", k.o], ["H", k.h], ["B", k.l], ["C", k.c]]; g.textAlign = "left"; let x = L0; const w = g.measureText(tx).width+S.length*(ph ? 74 : 82); g.globalAlpha = .88; g.fillStyle = P.bg; g.fillRect(L0-4, 0, Math.min(W-R0, w+10), 22); g.globalAlpha = 1; g.fillStyle = P.text_dim; g.fillText(tx, x, 15); x += g.measureText(tx).width+12; S.forEach(([l, q])=>{ if (l){ g.fillStyle = P.text_faint; g.fillText(l, x, 15); x += 13; } g.fillStyle = k.c>=k.o ? P.long : P.short; const t = ixN(q, q>=10000 ? 0 : 2); g.fillText(t, x, 15); x += g.measureText(t).width+10; }); }
+}
+function ixQty(){ const a = investAssetById(ivcAsset), px = investQuote(a).px, v = parseFloat(String(ixO.val).replace(/[\s\u00a0]/g, "").replace(",", "."))||0; if (ixO.mode==="qty") return v; if (!(px>0)) return 0; return ixO.side==="buy" ? investMaxBuyQty(a, v, px) : a.fractional ? Math.floor(v/px*1e6)/1e6 : Math.floor(v/px); }
+function ixTicket(){
+  const b = ixQ("#ix-or"), a = investAssetById(ivcAsset); if (!b || !a) return; const h = e=>state.invest[e].holdings[a.id], m = investMeta(a.id), q = investQuote(a); if (ixO.env==="pea" && !a.pea) ixO.env = "cto"; if (ixO.side==="sell" && !h(ixO.env)){ if (h("pea")) ixO.env = "pea"; else if (h("cto")) ixO.env = "cto"; else ixO.side = "buy"; }
+  const sell = ixO.side==="sell", any = h("pea")||h("cto");
+  b.innerHTML = '<div class="tk">'+'<div class="ix-sg w" id="ix-os"><button type="button" data-v="buy" aria-pressed="'+!sell+'">Acheter</button><button type="button" data-v="sell" aria-pressed="'+sell+'"'+(any ? "" : " disabled")+">Vendre</button></div>"+
+    '<div class="ix-sg w" id="ix-oe"><button type="button" data-v="pea" aria-pressed="'+(ixO.env==="pea")+'"'+(a.pea && (!sell || h("pea")) ? "" : " disabled")+'>PEA</button><button type="button" data-v="cto" aria-pressed="'+(ixO.env==="cto")+'"'+(!sell || h("cto") ? "" : " disabled")+">Compte-titres</button></div>"+
+    '<div class="am"><input id="ix-am" inputmode="decimal" autocomplete="off" placeholder="0" value="'+escapeHtml(String(ixO.val))+'" aria-label="'+(ixO.mode==="usd" ? "Montant" : "Nombre de parts")+'"><button type="button" id="ix-om" title="Changer d\'unité">'+(ixO.mode==="usd" ? "$" : a.fractional ? escapeHtml(a.short) : "parts")+'</button></div><div class="cp" id="ix-cp">'+(sell ? [[.25, "25 %"], [.5, "50 %"], [1, "Tout"]] : [["500", "500"], ["2000", "2 000"], ["5000", "5 000"], ["max", "Max"]]).map(x=>'<button type="button" data-v="'+x[0]+'">'+x[1]+"</button>").join("")+'</div><div id="ix-sum"></div><p class="err" id="ix-err" role="alert" hidden></p><button type="button" class="ix-b l" id="ix-go"></button><button type="button" class="ix-b x" id="ix-plan">Programmer tous les mois</button></div>'+
+    (any ? "<h3>Ta position</h3>"+["pea", "cto"].map(e=>{ const x = h(e); if (!x) return ""; const v = x.qty*investHoldingPx(a.id, x), g = v-x.cost; return '<div class="po"><p>'+(e==="pea" ? "PEA" : "Compte-titres")+"<b>"+investFmtQty(a, x.qty)+(a.fractional ? "" : " part"+(x.qty>1 ? "s" : ""))+"</b></p><p>Valeur<b>"+ixE(v)+'</b></p><p>Gain<b class="'+ixC(g)+'">'+ixS(g)+", "+ivPct(x.cost ? g/x.cost*100 : 0)+"</b></p><p>Prix de revient<b>"+investFmtPx(investPru(x))+"</b></p></div>"; }).join("") : "")+
+    "<h3>"+escapeHtml(m.sec||INVEST_CAT_LABEL[a.cat]||a.cat)+'</h3><p class="ab">'+escapeHtml(a.desc||IX_ABOUT[a.cat]||"")+"</p>"+(a.src.bond ? '<div class="ix-bf">'+investBondFactsHtml(a, q)+"</div>" : "")+(a.pea ? "" : '<p class="ab">Pas éligible au PEA, il va sur ton compte-titres.</p>');
+  ixPreview();
+}
+function ixPreview(){
+  const s = ixQ("#ix-sum"), a = investAssetById(ivcAsset); if (!s || !a) return; const o = ixO, q = investQuote(a), px = q.px||0, n = ixQty(), typed = !!parseFloat(String(o.val).replace(",", ".")), gr = n*px, fee = gr*INVEST_FEE_RATE, sell = o.side==="sell", T = investTotals().total||1, e = state.invest[o.env], h = e.holdings[a.id], ln = h ? h.qty*px : 0, chk = investCheckOrder(a.id, o.env, o.side, n), op = chk.closed ? investCheckOrder(a.id, o.env, o.side, n, true) : null, w = Math.max(0, ln+(sell ? -gr : gr))/T*100; o.atOpen = !!(op && op.ok);
+  const R = [[a.fractional ? "Quantité" : "Parts entières", investFmtQty(a, n)], ["Frais, 0,5 %", ixE(fee, 2)], [sell ? "Tu reçois" : "Total", ixE(sell ? gr-fee : gr+fee, 2)]]; if (sell && h && n>0) R.push([o.env==="cto" ? "Gain imposable" : "Gain, non imposé", '<span class="'+ixC(gr-fee-h.cost*n/h.qty)+'">'+ixS(gr-fee-h.cost*Math.min(1, n/h.qty), 2)+"</span>"]); R.push(["Poids après", ixN(w, 1)+"\u00a0%"], [sell ? "Tu en as" : "Disponible", sell ? (h ? ixE(ln) : ixE(0)) : ixE(e.cash-investPendingReserve(o.env))]); s.innerHTML = R.map(r=>"<p>"+r[0]+"<b>"+r[1]+"</b></p>").join("")+(!sell && n>0 && w>25 ? '<p class="wn">Plus de 25 % sur une seule ligne, c\'est beaucoup.</p>' : "")+(chk.closed ? '<p class="wn">Bourse fermée. Ton ordre partira à l\'ouverture, au premier cours.</p>' : "");
+  let er = ""; if (typed && !(n>0) && px>0) er = sell ? "C'est moins qu'une part ("+investFmtPx(px)+")." : "Une part coûte "+investFmtPx(px*(1+INVEST_FEE_RATE))+", frais compris."; else if (!(px>0)) er = chk.err; else if (n>0) er = chk.closed ? (op.ok ? "" : op.err) : (chk.ok ? "" : chk.err); const x = ixQ("#ix-err"); x.hidden = !er; x.textContent = er||""; const go = ixQ("#ix-go"); go.disabled = chk.closed ? !o.atOpen : !chk.ok; go.textContent = (sell ? "Vendre" : "Acheter")+(chk.closed ? " à l'ouverture" : "")+(n>0 ? " "+ixE(gr) : "");
+}
+function ixOrder(){ const a = investAssetById(ivcAsset), n = ixQty(), sd = ixO.side; if (ixO.atOpen){ const r = investPlacePending(a.id, ixO.env, sd, n); if (!r.ok){ ixPreview(); return; } investToast((sd==="buy" ? "Achat" : "Vente")+" prévu à l'ouverture : "+investFmtQty(a, n)+" "+a.short); } else { const r = investExecute(a.id, ixO.env, sd, n); if (!r.ok){ ixPreview(); return; } investToast((sd==="buy" ? "Achat exécuté : " : "Vente exécutée : ")+investFmtQty(a, n)+" "+a.short+(sd==="sell" ? ", "+ixS(r.pnl, 2) : "")); } ixO.val = ""; ixListDraw(); ixTicket(); ixChart(); renderInvestLive(); }
+// ---- Petites courbes du tableau, deux à la fois ----
+async function ixSparks(){ const L = [...document.querySelectorAll("#invest-root [data-spark]")]; const one = async()=>{ for (let c; c = L.shift();){ if (!c.isConnected || !c.clientWidth) continue; const a = investAssetById(c.dataset.spark); if (!a) continue; const d = (await ixCandles(a, "1d").catch(()=>[]))||[], v = d.slice(-(d.line ? 260 : 366)).map(k=>k.c); if (v.length<3 || !c.isConnected || !c.clientWidth) continue; const P = ixPal(), [g, W, H] = ixCx(c), lo = Math.min(...v), hi = Math.max(...v); g.beginPath(); v.forEach((q, i)=>g[i ? "lineTo" : "moveTo"](1+i/(v.length-1)*(W-2), 2+(hi-q)/(hi-lo||1)*(H-4))); g.strokeStyle = v[v.length-1]>=v[0] ? P.long : P.short; g.lineWidth = 1.6; g.stroke(); } }; await Promise.all([one(), one()]); }
+// ---- Vie de la page ----
+function ixDraw(){ if (investTab==="home"){ ixDrawCurve(); ixDrawMap(); ixDrawShock(); ixDrawProj(); } else if (investTab==="tax") ixDrawDivs(); else if (investTab==="charts") ixChart(); }
+function ixLive(){ const n = Date.now(); if (n-ixAt<900) return; ixAt = n; if (investTab==="home"){ if (ixHover==null) ixDrawCurve(); const td = investToday(), e = ixQ("#ix-td"); if (e){ e.textContent = ixS(td); e.className = ixC(td); } } else if (investTab==="lines"){ const t = investTotals(); document.querySelectorAll("#invest-root [data-ixl]").forEach(e=>{ e.textContent = ixE(t[e.dataset.ixl].value); }); } else if (investTab==="charts"){ if (ixW.x==null) ixChart(); ixPreview(); } }
+function renderInvest(){
+  const root = document.getElementById("invest-root"); if (!root) return; root.classList.remove("iv-landing"); if (!state.invest){ root.innerHTML = ixIntroHtml(); ixDrawProj(); return; } investRunEngines();
+  if (investTab==="pea" || investTab==="cto"){ ixEnv = investTab; investTab = "lines"; } if (investTab==="charts"){ if (!investAssetById(ivcAsset)) ivcAsset = "CW8"; if (root.querySelector(".ix-ws")){ ixListDraw(); if (ixW.id!==ivcAsset) ixPick(ivcAsset); else if (document.activeElement!==ixQ("#ix-am")) ixTicket(); renderInvestLive(); return; } ivcLoaded = ""; root.innerHTML = ixMktHtml(); ixListDraw(); ixPick(ivcAsset); const c = ixQ('#ix-li [aria-current]'); if (c && !ixPhone()) c.parentNode.scrollTop = c.offsetTop-c.parentNode.offsetTop-120; return; }
+  ixHover = null; root.innerHTML = investTab==="lines" ? ixLinesHtml() : investTab==="tax" ? ixTaxHtml() : ixHomeHtml(); investDrawSig = ""; renderInvestLive(); ixDraw(); if (investTab==="lines") ixSparks();
+}
+function ixOpen(id, env){ ivcFilter = "all"; ivcSearch = ""; ivcAsset = id; ixW.id = ""; investTab = "charts"; renderInvest(); if (env && state.invest[env].holdings[id]){ ixO.env = env; ixTicket(); } window.scrollTo(0, 0); }
+function ixInit(){
+  const root = document.getElementById("invest-root"); if (!root) return; const press = b=>[...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed", x===b));
+  root.addEventListener("click", e=>{
+    const b = e.target.closest("button,[data-ix]"); if (!b || b.disabled) return; const d = b.dataset, g = b.parentNode && b.parentNode.id;
+    if (d.ix==="open") return ixOpen(d.id, d.env); if (d.ix==="pick"){ root.querySelectorAll("#ix-li [aria-current]").forEach(x=>x.removeAttribute("aria-current")); b.setAttribute("aria-current", "true"); ixPick(d.id); if (ixPhone()) window.scrollTo({top:0, behavior:"smooth"}); return; } if (d.ix==="shock"){ ixSim.k = +d.v; const r = ixQ('[data-sim="k"]'); if (r) r.value = d.v; return ixDrawShock(); }
+    if (g==="ix-rg"){ investRange = d.v; press(b); ixDrawCurve(); } else if (g==="ix-mg"){ ixMap = d.v; press(b); ixDrawMap(); } else if (g==="ix-eg"){ ixEnv = d.v; renderInvest(); } else if (g==="ix-fl"){ ivcFilter = d.v; press(b); ixListDraw(); renderInvestLive(); } else if (g==="ix-cr"){ if (ixW.tv) return; ixW.range = d.v; press(b); ixLoad(); }
+    else if (g==="ix-tl"){ if (d.v==="tv"){ ixW.tv = !ixW.tv; ixW.auto = false; ixTvShow(); if (!ixW.tv){ ixChart(); if ((ixW.bars||[]).length<2) ixMsg("Pas encore d'historique pour ce placement."); } return; } if (ixW.tv) return; ixW.tools[d.v] = ixW.tools[d.v] ? 0 : 1; b.setAttribute("aria-pressed", !!ixW.tools[d.v]); if (d.v==="spx" && ixW.tools.spx) ixSpx(); ixChart(); }
+    else if (g==="ix-os"){ ixO.side = d.v; ixO.val = ""; ixTicket(); } else if (g==="ix-oe"){ ixO.env = d.v; ixTicket(); } else if (g==="ix-cp"){ const a = investAssetById(ivcAsset); if (ixO.side==="sell"){ const h = state.invest[ixO.env].holdings[a.id], q = Math.max(0, h.qty-investPendingSellQty(ixO.env, a.id)); ixO.mode = "qty"; ixO.val = String(a.fractional ? Math.floor(q*d.v*1e6)/1e6 : +d.v>=1 ? q : Math.max(1, Math.floor(q*d.v))).replace(".", ","); } else { ixO.mode = "usd"; ixO.val = d.v==="max" ? String(Math.floor(Math.max(0, state.invest[ixO.env].cash-investPendingReserve(ixO.env)))) : d.v; } ixTicket(); }
+    else if (b.id==="ix-om"){ const n = ixQty(), px = investQuote(investAssetById(ivcAsset)).px||0; ixO.val = n>0 ? String(ixO.mode==="usd" ? n : Math.round(n*px)).replace(".", ",") : ""; ixO.mode = ixO.mode==="usd" ? "qty" : "usd"; ixTicket(); } else if (b.id==="ix-go") ixOrder(); else if (b.id==="ix-plan") openInvestPlan(ivcAsset, ixO.env);
+  });
+  root.addEventListener("input", e=>{ const s = e.target.dataset && e.target.dataset.sim; if (s){ ixSim[s] = +e.target.value; if (s==="k") ixDrawShock(); else ixDrawProj(); } else if (e.target.id==="ix-am"){ ixO.val = e.target.value; ixPreview(); } });
+  root.addEventListener("keydown", e=>{ if (e.key==="Enter" && e.target.id==="ix-am"){ const g = ixQ("#ix-go"); if (g && !g.disabled) g.focus(); } else if ((e.key==="Enter" || e.key===" ") && e.target.tagName==="TR" && e.target.dataset.ix){ e.preventDefault(); ixOpen(e.target.dataset.id, e.target.dataset.env); } });
+  root.addEventListener("pointermove", e=>{ if (e.target.id==="ix-cv"){ ixHover = e.offsetX; ixDrawCurve(); } else if (e.target.id==="ix-cc"){ ixW.x = e.offsetX; ixW.y = e.offsetY; ixChart(); } });
+  const out = e=>{ if (e.target.id==="ix-cv"){ ixHover = null; ixDrawCurve(); } else if (e.target.id==="ix-cc"){ ixW.x = null; ixChart(); } }; root.addEventListener("pointerout", out); root.addEventListener("pointercancel", out);
+  let w = innerWidth, tm = null; window.addEventListener("resize", ()=>{ clearTimeout(tm); tm = setTimeout(()=>{ if (document.body.dataset.view!=="invest" || (innerWidth===w && ixPhone())) return; w = innerWidth; if (state.invest) ixDraw(); else ixDrawProj(); }, 120); }); new MutationObserver(()=>{ if (document.body.dataset.view==="invest") setTimeout(()=>state.invest ? ixDraw() : ixDrawProj(), 60); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
 }
 
 /* ---- leaderboard ---- */
