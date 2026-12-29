@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4530">
+<meta name="pt-build" content="4540">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -7878,6 +7878,14 @@
     .rf-h{padding:28px 20px;border-radius:20px;gap:22px;} .rf-h canvas{height:190px;} .rf-s{grid-template-columns:1fr 1fr;gap:20px 0;} .rf-s > div{padding:0 14px;} .rf-s > div:nth-child(3){border-left:0;} .rf-2 > section{padding:24px 18px;border-radius:20px;} .rf-a button{flex:1 1 100%;} }
   @media (prefers-reduced-motion:reduce){ .rh-m{transition:none;} .rh-m:hover{transform:none;} }
 
+  /* ============ Profil de volume ancré : réglages (v4540) */
+  .vpe{width:350px;} .vpe section{margin-top:16px;padding-top:15px;border-top:1px solid var(--border-soft);} .vpe h4{margin:0 0 9px;font:640 14px var(--sans);color:var(--text);} .vpe .vpe-g+h4{margin-top:15px;} .vpe .ced-g{margin-top:0;} .vpe section > .ced-s:first-child{margin-top:0;} .vpe-n{margin:9px 0 0;font-size:13px;line-height:1.45;color:var(--text-dim);} .vpe-n:empty{display:none;}
+  .vpe-l{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;} .vpe-l button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 2px 8px;border:0;border-radius:12px;background:var(--panel-2);color:var(--text-dim);font:600 11.5px/1.15 var(--sans);cursor:pointer;} .vpe-l button.on{color:var(--text);box-shadow:0 0 0 2px var(--accent);} .vpe-l svg{width:44px;height:48px;} .vpe-l .u{fill:var(--vu);} .vpe-l .d{fill:var(--vd);} .vpe-l .o{fill:var(--vo);}
+  .vpe-x{display:flex;flex-wrap:wrap;gap:6px;} .vpe-x button,.vpe-g button{min-height:38px;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:none;color:var(--text-dim);font:600 13.5px var(--sans);cursor:pointer;} :is(.vpe-x,.vpe-g) button:hover{color:var(--text);} :is(.vpe-x,.vpe-g) button.on{border-color:transparent;background:var(--text);color:var(--bg);} .vpe-x button.ko{background:color-mix(in srgb,var(--warn) 24%,var(--panel));color:var(--text);} .vpe-x .all{border-color:transparent;color:var(--accent);} .vpe-g{display:flex;gap:6px;} .vpe-g button{flex:1;padding:0 6px;}
+  .vpe-r{display:block;} .vpe-r+.vpe-r{margin-top:12px;} .vpe-r span{display:flex;justify-content:space-between;gap:10px;margin-bottom:3px;font-size:14px;color:var(--text);} .vpe-r output{color:var(--text-dim);font-variant-numeric:tabular-nums;} .vpe-r input{width:100%;margin:0;accent-color:var(--accent);height:26px;}
+  .draw-props .dp-vp{height:28px;padding:0 11px;border:0;border-radius:7px;background:var(--accent);color:var(--on-accent,#fff);font:650 12.5px var(--sans);cursor:pointer;white-space:nowrap;} .draw-props .dp-vp.open{background:var(--text);color:var(--bg);}
+  @media (max-width:720px){ .vpe{width:auto;max-height:62dvh;} :is(.vpe-x,.vpe-g) button{min-height:44px;} .draw-props .dp-vp{height:36px;} }
+
   /* ============ Investissement : première visite (v4460) ============ */
   .nv{display:flex;flex-direction:column;min-height:calc(100dvh - var(--topbar-h,64px));} .nv button{cursor:pointer;} .nv-st{position:relative;flex:1;min-height:520px;overflow:hidden;} #nv-cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y;}
   .nv-tx{position:absolute;left:28px;top:26px;width:max-content;max-width:58%;pointer-events:none;} .nv-am{display:flex;align-items:center;gap:4px;margin-bottom:12px;pointer-events:auto;width:max-content;} .nv-am span{font-size:17px;margin-right:8px;} .nv-am button{text-align:center;min-height:34px;padding:0 12px;border-radius:9px;font-weight:600;font-size:15px;color:var(--text-dim);background:var(--panel-2);white-space:nowrap;} .nv-am button:hover{color:var(--text);} .nv-am button[aria-pressed=true]{background:var(--text);color:var(--bg);}
@@ -8979,7 +8987,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4530 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4540 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -20189,26 +20197,7 @@ function chartDrawingsHtml(g){
         (sel && d.id!=="__pending" ? handle(d, 0, xa, ya+8) : '')+'</g>';
       if (last!=null) tags += '<g pointer-events="none">'+chartAxisLabel(g, g.y(last), "AVWAP", chartNum(last, g.dec), C)+'</g>';
     } else if (d.type==="avp"){
-      // Profil de volume ancré : volume par prix entre deux bougies choisies.
-      const all = g.all, nA = all.length;
-      const ia = Math.round(drawIdxOfT(g, d.p[0].t)), ib = Math.round(drawIdxOfT(g, d.p[1].t));
-      const i0 = Math.max(0, Math.min(nA-1, Math.min(ia, ib))), i1 = Math.max(0, Math.min(nA-1, Math.max(ia, ib)));
-      const cands = all.slice(i0, i1+1);
-      let lo = Infinity, hi = -Infinity; cands.forEach(c=>{ if (c.l<lo) lo = c.l; if (c.h>hi) hi = c.h; });
-      if (cands.length && hi>lo){
-        const x1 = drawX(g, all[i0].ms)-g.slotW/2, x2 = drawX(g, all[i1].ms)+g.slotW/2;
-        const bins = Math.max(10, Math.min(70, Math.round((g.y(lo)-g.y(hi))/5)));
-        const pr = chartVolProfile(cands, g.tfMs, lo, hi, bins);
-        const yP = g.y(pr.lo+(pr.poc+0.5)*pr.stp), yH = g.y(pr.lo+(pr.b+1)*pr.stp), yL = g.y(pr.lo+pr.a*pr.stp), yT = g.y(hi), yB = g.y(lo);
-        let s2 = '<g'+attr+'><rect x="'+f(x1)+'" y="'+f(yT)+'" width="'+f(Math.max(2, x2-x1))+'" height="'+f(Math.max(2, yB-yT))+'" fill="'+C+'" fill-opacity="0" stroke="'+C+'" stroke-opacity="'+(sel ? 0.8 : 0)+'" stroke-dasharray="4 3" pointer-events="all"/>'; // pas de fond ni de cadre (cadre en tirets seulement quand il est sélectionné)
-        s2 += chartProfileBars(g, pr, x1, Math.max(30, (x2-x1)*0.6), 0.4, 0.17);
-        s2 += '<line x1="'+f(x1)+'" x2="'+f(x2)+'" y1="'+f(yP)+'" y2="'+f(yP)+'" stroke="'+C+'" stroke-width="1.4"/>';
-        [yH, yL].forEach(yy=>{ s2 += '<line x1="'+f(x1)+'" x2="'+f(x2)+'" y1="'+f(yy)+'" y2="'+f(yy)+'" stroke="'+C+'" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>'; });
-        if (sel && d.id!=="__pending") s2 += handle(d, 0, x1, yT) + handle(d, 1, x2, yT);
-        lines += s2+'</g>';
-        const pP = pr.lo+(pr.poc+0.5)*pr.stp;
-        tags += '<g pointer-events="none">'+chartAxisLabel(g, yP, "POC", chartNum(pP, g.dec), C)+'</g>';
-      }
+      const q = apvSvg(d, g, sel, attr, handle); lines += q.s; tags += q.t;
     } else if (d.type==="fib"){
       const xa = drawX(g, d.p[0].t), xb = drawX(g, d.p[1].t);
       let x1 = Math.min(xa, xb), x2 = Math.max(xa, xb);
@@ -20280,6 +20269,144 @@ function mcToolReport(){
   if (E && window.parent!==window){ try{ window.parent.postMessage({pt:"pane", pane:E.pane, tool:drawTool||""}, location.protocol==="file:" ? "*" : location.origin); }catch(e){} return; }
   if (typeof MC!=="undefined" && MC.on){ MC.tools.main = drawTool||""; mcRailSync(); }
 }
+// ===================== PROFIL DE VOLUME ANCRÉ (v4540) =====================
+// Un réglage par profil (d.vp). Le volume vient de bougies fines : Binance donne les achats exacts
+// (« taker buy »), les autres Bourses donnent le total, partagé selon la clôture dans la bougie.
+const APV_DEF = {look:"split", n:0, w:62, side:"l", va:70, op:85, poc:true, val:true, ext:"no", tags:true, sum:true, box:true, up:"", dn:"", one:"", line:"", ex:null};
+const APV_EX = {binf:"Binance perp", bins:"Binance spot", okx:"OKX", bitget:"Bitget", coinbase:"Coinbase", hyperliquid:"Hyperliquid"};
+const APV = new Map(); // id du dessin → {key, rows, src, busy, at}
+function apvOf(d){ const v = Object.assign({}, APV_DEF, d.vp && typeof d.vp==="object" ? d.vp : {}); if (!/^(split|one|delta|mirror|area)$/.test(v.look)) v.look = "split"; return v; }
+function apvAsset(){ return ASSETS.find(x=>x.symbol===selectedSymbol) || null; }
+// Bourses possibles pour ce marché ; la première est celle utilisée quand on n'agrège pas.
+function apvExs(a){
+  if (!a || RPV) return []; const hl = a.hyperliquid || a.hlFallback, k = chartSrcKindOf(a), L = [];
+  if (a.binanceFutures) L.push("binf"); if (a.binanceSymbol) L.push("bins"); if (a.cat==="crypto"){ L.push("okx", "bitget", "coinbase", "hyperliquid"); } else if (hl) L.push("hyperliquid");
+  const first = k==="hl" ? "hyperliquid" : k==="bn" ? "bins" : "binf"; return L.includes(first) ? [first].concat(L.filter(x=>x!==first)) : L;
+}
+async function apvFetch(ex, a, s, e){
+  const T = VPA_IV[ex], page = {binf:1000, bins:1000, okx:300, coinbase:300, bitget:1000, hyperliquid:5000}[ex], max = {binf:4, bins:4, okx:9, coinbase:5, bitget:3, hyperliquid:1}[ex], iv = T.slice().reverse().find(x=>(e-s)/x[0] <= (ex==="okx" ? 1300 : page*max*.98)) || T[0], out = [], B = String(a.symbol).toUpperCase(), ct = !!OKX_CTVAL[B], okx = ct ? B+"-USDT-SWAP" : B+"-USDT", hl = a.hyperliquid || a.hlFallback;
+  const sh = (o, h, l, c, v)=>{ const r = h>l ? (c-l)/(h-l) : .5; return [v*r, v*(1-r)]; };
+  for (let k=0, end=e; k<max && end>s; k++){
+    const from = Math.max(s, end-page*iv[0]); let j = null, R = null;
+    if (ex==="binf" || ex==="bins"){ j = await binJ({kind:ex==="binf" ? "bf" : "bn"}, "/klines?symbol="+(ex==="binf" ? a.binanceFutures : a.binanceSymbol)+"&interval="+iv[1]+"&limit=1000&startTime="+from+"&endTime="+end, 5); R = Array.isArray(j) ? j.map(r=>[+r[0], +r[2], +r[3], +r[9]||0, Math.max(0, +r[5]-(+r[9]||0)), +r[4]]) : null; }
+    else if (ex==="okx"){ const u = "candles?instId="+okx+"&bar="+iv[1]+"&after="+(end+1)+"&limit="; j = await aggJson("https://www.okx.com/api/v5/market/"+u+"300"); if (!j || !Array.isArray(j.data) || !j.data.length) j = await aggJson("https://www.okx.com/api/v5/market/history-"+u+"100"); R = j && Array.isArray(j.data) ? j.data.map(r=>[+r[0], +r[2], +r[3], ...sh(+r[1], +r[2], +r[3], +r[4], ct ? +r[6] : +r[5]), +r[4]]) : null; }
+    else if (ex==="bitget"){ j = await aggJson("https://api.bitget.com/api/v2/mix/market/candles?symbol="+B+"USDT&productType=USDT-FUTURES&granularity="+iv[1]+"&limit=1000&startTime="+from+"&endTime="+end); R = j && Array.isArray(j.data) ? j.data.map(r=>[+r[0], +r[2], +r[3], ...sh(+r[1], +r[2], +r[3], +r[4], +r[5]), +r[4]]) : null; }
+    else if (ex==="coinbase"){ j = await aggJson("https://api.exchange.coinbase.com/products/"+B+"-USD/candles?granularity="+iv[1]+"&start="+new Date(from).toISOString()+"&end="+new Date(end).toISOString()); R = Array.isArray(j) ? j.map(r=>[r[0]*1000, +r[2], +r[1], ...sh(+r[3], +r[2], +r[1], +r[4], +r[5]), +r[4]]) : null; }
+    else { j = await aggJson("https://api.hyperliquid.xyz/info", {type:"candleSnapshot", req:{coin:hl ? hlCoinName(hl) : B, interval:iv[1], startTime:from, endTime:end}}); R = Array.isArray(j) ? j.map(r=>[+r.t, +r.h, +r.l, ...sh(+r.o, +r.h, +r.l, +r.c, +r.v), +r.c]) : null; }
+    if (!R) return k ? out : null; R.forEach(r=>{ if (r[0]>=s && r[0]<=e && r[1]>=r[2] && r[2]>0 && r[3]+r[4]>0) out.push(r); }); if (!R.length) break; end = ex==="okx" ? Math.min(...R.map(r=>r[0]))-1 : from-1; await aggSleep(110);
+  }
+  return out.length ? out : null;
+}
+// Lignes fines d'un profil. Tant qu'elles chargent, on dessine avec les bougies du graphique.
+function apvUse(A, v){ const L = v.ex && v.ex.length ? A.filter(x=>v.ex.includes(x)) : []; return L.length ? L : A.slice(0, 1); }
+function apvData(d, v, cands, tfMs){
+  const coarse = L=>L.map(c=>{ const V = c.v||0, b = typeof c.bv==="number" ? Math.min(V, c.bv) : c.h>c.l ? V*(c.c-c.l)/(c.h-c.l) : V/2; return [c.ms, c.h, c.l, b, V-b]; }), s = cands[0].ms, e = Math.min(Date.now(), cands[cands.length-1].ms+tfMs-1);
+  if (RPV && rp){ // Replay : les bougies d'une minute déjà révélées, jamais la suite
+    const t0 = rpT(rp.candles[0].t), now = rpT(rp.candles[rp.i].t), old = cands.filter(c=>c.ms+tfMs<=t0), R = coarse(old); for (let i=0; i<=rp.i; i++){ const c = rp.candles[i], t = rpT(c.t); if (t>=s && t<=e && t<=now) R.push([t, c.h, c.l, Math.min(c.v, c.bv||c.v/2), Math.max(0, c.v-(c.bv||c.v/2))]); } return {rows:R, src:["Séance Replay"], state:"ok", ver:rp.i};
+  }
+  const a = apvAsset(), all = apvExs(a), use = apvUse(all, v); if (!use.length) return {rows:coarse(cands), src:[], state:"none", ver:0};
+  const live = Date.now()-e < tfMs, key = a.symbol+"|"+s+"|"+(live ? "live" : e)+"|"+use.join(","); let q = APV.get(d.id);
+  if (!q || q.key!==key){ q = {key, rows:null, src:[], miss:[], busy:false, at:0, to:0, ver:0}; APV.set(d.id, q); }
+  if (!q.busy && d.id!=="__pending" && !(drawDrag && drawDrag.id===d.id) && (!q.at || (live && Date.now()-q.at>90000) || (!q.rows && Date.now()-q.at>45000))){
+    q.busy = true; Promise.all(use.map(ex=>apvFetch(ex, a, s, e).catch(()=>null))).then(P=>{
+      const ref = P.find(Boolean), R = []; q.src = []; q.miss = [];
+      P.forEach((L, i)=>{ if (!L){ q.miss.push(use[i]); return; } q.src.push(use[i]); let k = 1; if (L!==ref){ const x = L[0].length, md = A=>{ const z = A.map(r=>r[x-1]).sort((m, n)=>m-n); return z[z.length>>1]; }; const u = md(ref), w = md(L); if (u>0 && w>0 && Math.abs(u/w-1)<.03) k = u/w; } L.forEach(r=>R.push([r[0], r[1]*k, r[2]*k, r[3], r[4]])); });
+      if (R.length){ q.rows = R; q.to = e; } q.at = Date.now(); q.busy = false; q.ver++; chartDrawPatch(); apvEdPaint();
+    }).catch(()=>{ q.busy = false; q.at = Date.now(); });
+  }
+  if (!q.rows) return {rows:coarse(cands), src:[], state:q.busy ? "load" : q.at ? "miss" : "wait", ver:-1, q};
+  return {rows:live ? q.rows.concat(coarse(cands.filter(c=>c.ms>q.to))) : q.rows, src:q.src, state:"ok", ver:q.ver, q};
+}
+function apvBuild(rows, lo, hi, n, va){
+  const st = (hi-lo)/n, B = new Float64Array(n), S = new Float64Array(n), at = p=>Math.max(0, Math.min(n-1, Math.floor((p-lo)/st)));
+  rows.forEach(r=>{ const h = Math.min(hi, r[1]), l = Math.max(lo, r[2]); if (h<l) return; const a = at(l), b = at(h); if (a===b){ B[a] += r[3]; S[a] += r[4]; return; } const w = h-l; for (let i=a; i<=b; i++){ const p = Math.max(0, Math.min(h, lo+(i+1)*st)-Math.max(l, lo+i*st))/w; B[i] += r[3]*p; S[i] += r[4]*p; } });
+  const T = Array.from(B, (x, i)=>x+S[i]), sum = T.reduce((x, y)=>x+y, 0), mx = Math.max(...T, 1e-12); let poc = 0; T.forEach((x, i)=>{ if (x>T[poc]) poc = i; }); let a = poc, b = poc, acc = T[poc];
+  while (sum>0 && acc<sum*va/100 && (a>0 || b<n-1)){ const dn = a>0 ? T[a-1] : -1, up = b<n-1 ? T[b+1] : -1; if (up>=dn) acc += T[++b]; else acc += T[--a]; }
+  return {B, S, T, sum, mx, poc, a, b, st, lo, n, buy:B.reduce((x, y)=>x+y, 0), dmx:Math.max(...T.map((_, i)=>Math.abs(B[i]-S[i])), 1e-12), smx:Math.max(...B, ...S, 1e-12)};
+}
+function apvNum(x){ return x>=1e9 ? (x/1e9).toFixed(2).replace(".", ",")+" Md" : x>=1e6 ? (x/1e6).toFixed(2).replace(".", ",")+" M" : x>=1e4 ? (x/1e3).toFixed(1).replace(".", ",")+" k" : x>=100 ? Math.round(x).toLocaleString("fr-FR") : x.toFixed(x>=1 ? 1 : 3).replace(".", ","); }
+function apvCols(d, v){ const cc = candleColors(), hx = x=>/^#[0-9a-f]{6}$/i.test(x||"") ? x : "", same = cc.up===cc.down; return {up:hx(v.up) || (same ? "#31c882" : hx(cc.up)||"#31c882"), dn:hx(v.dn) || (same ? "#f0546a" : hx(cc.down)||"#f0546a"), one:hx(v.one)||"#5b8def", line:hx(v.line)||drawSafeCol(d.c)||"#f2b33d"}; }
+function apvSvg(d, g, sel, attr, handle){
+  const all = g.all, nA = all.length, v = apvOf(d), f = x=>x.toFixed(1), T = g.padT, B = g.H-g.padB, R = g.W-g.padR; if (!nA) return {s:"", t:""};
+  const ia = Math.round(drawIdxOfT(g, d.p[0].t)), ib = Math.round(drawIdxOfT(g, d.p[1].t)), i0 = Math.max(0, Math.min(nA-1, Math.min(ia, ib))), i1 = Math.max(0, Math.min(nA-1, Math.max(ia, ib))), C = all.slice(i0, i1+1); let lo = Infinity, hi = -Infinity; C.forEach(c=>{ if (c.l<lo) lo = c.l; if (c.h>hi) hi = c.h; }); if (!(hi>lo)) return {s:"", t:""};
+  const x1 = drawX(g, all[i0].ms)-g.slotW/2, x2 = drawX(g, all[i1].ms)+g.slotW/2, yT = g.y(hi), yB = g.y(lo), n = v.n>=10 ? Math.min(400, Math.round(v.n)) : Math.max(12, Math.min(140, Math.round((yB-yT)/4.5))), D = apvData(d, v, C, g.tfMs), K = apvCols(d, v);
+  const lc = C[C.length-1], ck = [i0, C[0].ms, lc.ms, lc.v, lo, hi, n, v.va, D.ver, D.state].join("|"); let q = APV.get(d.id+"#"); if (!q || q.ck!==ck){ q = {ck, pr:apvBuild(D.rows, lo, hi, n, v.va)}; APV.set(d.id+"#", q); } const P = q.pr;
+  const W = Math.max(36, (x2-x1)*v.w/100), dir = v.side==="r" ? -1 : 1, x0 = v.side==="r" ? x2 : x1, y = p=>g.y(p), yy = i=>y(lo+i*P.st), rowH = Math.abs(yy(0)-yy(1)), gap = rowH>=7 ? 1.4 : rowH>=3.4 ? .8 : 0, id = "apv"+String(d.id).replace(/[^\w-]/g, ""), op = v.op/100;
+  let s = '<g'+attr+'><rect x="'+f(x1)+'" y="'+f(yT)+'" width="'+f(Math.max(2, x2-x1))+'" height="'+f(Math.max(2, yB-yT))+'" fill="'+K.line+'" fill-opacity="'+(v.box ? .045 : 0)+'" stroke="'+K.line+'" stroke-opacity="'+(sel ? .85 : 0)+'" stroke-dasharray="4 3" pointer-events="all"/>';
+  const bar = (i, a, w)=>{ if (!(w>.35)) return ""; const t = yy(i+1)+gap/2, h = Math.max(.7, yy(i)-yy(i+1)-gap); return "M"+f(a)+" "+f(t)+"h"+f(w)+"v"+f(h)+"h"+f(-w)+"z"; }, inn = i=>i>=P.a && i<=P.b ? 0 : 1;
+  const grad = (k, c, xa, xb)=>'<linearGradient id="'+id+k+'" gradientUnits="userSpaceOnUse" x1="'+f(xa)+'" y1="0" x2="'+f(xb)+'" y2="0"><stop offset="0" stop-color="'+c+'" stop-opacity=".5"/><stop offset="1" stop-color="'+c+'"/></linearGradient>', put = (p, k, z)=>p ? '<path d="'+p+'" fill="url(#'+id+k+')" opacity="'+(op*(z ? .42 : 1)).toFixed(2)+'"/>' : "";
+  s += '<g pointer-events="none">';
+  if (v.look==="split"){ // achats puis ventes, bout à bout
+    const u = ["", ""], w = ["", ""]; for (let i=0; i<n; i++){ const a = P.B[i]/P.mx*W, b = P.S[i]/P.mx*W, z = inn(i); u[z] += bar(i, dir>0 ? x0 : x0-a, a); w[z] += bar(i, dir>0 ? x0+a : x0-a-b, b); }
+    s += '<defs>'+grad("u", K.up, x0, x0+dir*W*.6)+grad("d", K.dn, x0, x0+dir*W*.75)+'</defs>'+put(u[1], "u", 1)+put(w[1], "d", 1)+put(u[0], "u")+put(w[0], "d");
+  } else if (v.look==="one" || v.look==="area"){
+    if (v.look==="area"){ // silhouette lissée
+      const X = P.T.map((q, i)=>{ const a = P.T[Math.max(0, i-1)], b = P.T[Math.min(n-1, i+1)]; return x0+dir*(a+2*q+b)/4/P.mx*W; }); let p = "M"+f(x0)+" "+f(yy(0))+"L"+f(X[0])+" "+f(yy(.5)); for (let i=1; i<n; i++){ const m = (yy(i-.5)+yy(i+.5))/2; p += "C"+f(X[i-1])+" "+f(m)+" "+f(X[i])+" "+f(m)+" "+f(X[i])+" "+f(yy(i+.5)); } p += "L"+f(x0)+" "+f(yy(n))+"Z";
+      s += '<defs>'+grad("o", K.one, x0, x0+dir*W)+'<clipPath id="'+id+'c"><rect x="'+f(Math.min(x0, x0+dir*W)-2)+'" y="'+f(yy(P.b+1))+'" width="'+f(W+4)+'" height="'+f(Math.max(1, yy(P.a)-yy(P.b+1)))+'"/></clipPath></defs><path d="'+p+'" fill="url(#'+id+'o)" opacity="'+(op*.3).toFixed(2)+'"/><path d="'+p+'" fill="url(#'+id+'o)" opacity="'+(op*.75).toFixed(2)+'" clip-path="url(#'+id+'c)"/><path d="'+p+'" fill="none" stroke="'+K.one+'" stroke-width="1.6" opacity="'+op+'"/>';
+    } else { const o = ["", ""]; for (let i=0; i<n; i++){ const w = P.T[i]/P.mx*W; o[inn(i)] += bar(i, dir>0 ? x0 : x0-w, w); } s += '<defs>'+grad("o", K.one, x0, x0+dir*W)+'</defs>'+put(o[1], "o", 1)+put(o[0], "o"); }
+  } else if (v.look==="delta"){ // écart achats − ventes, sur le volume total en fond
+    const o = ["", ""]; let u = "", w = ""; for (let i=0; i<n; i++){ const t = P.T[i]/P.mx*W, e = P.B[i]-P.S[i], a = Math.abs(e)/P.dmx*W*.72; o[inn(i)] += bar(i, dir>0 ? x0 : x0-t, t); const z = bar(i, dir>0 ? x0 : x0-a, a); if (e>=0) u += z; else w += z; }
+    s += '<path d="'+o[1]+'" fill="'+K.one+'" opacity="'+(op*.1).toFixed(2)+'"/><path d="'+o[0]+'" fill="'+K.one+'" opacity="'+(op*.22).toFixed(2)+'"/><defs>'+grad("u", K.up, x0, x0+dir*W*.6)+grad("d", K.dn, x0, x0+dir*W*.6)+'</defs>'+put(u, "u")+put(w, "d");
+  } else { // miroir : ventes à gauche, achats à droite
+    const xm = (x1+x2)/2, h = W/2, u = ["", ""], w = ["", ""]; for (let i=0; i<n; i++){ const a = P.B[i]/P.smx*h, b = P.S[i]/P.smx*h, z = inn(i); u[z] += bar(i, xm+.6, a); w[z] += bar(i, xm-.6-b, b); }
+    s += '<defs>'+grad("u", K.up, xm, xm+h*.8)+grad("d", K.dn, xm, xm-h*.8)+'</defs>'+put(u[1], "u", 1)+put(w[1], "d", 1)+put(u[0], "u")+put(w[0], "d")+'<line x1="'+f(xm)+'" x2="'+f(xm)+'" y1="'+f(yT)+'" y2="'+f(yB)+'" stroke="'+K.line+'" stroke-width="1" opacity=".5"/>';
+  }
+  // Lignes : POC et bornes de la zone de valeur, prolongées si demandé.
+  const pP = lo+(P.poc+.5)*P.st, pH = lo+(P.b+1)*P.st, pL = lo+P.a*P.st, end = p=>{ if (v.ext==="no") return [x2, true]; if (v.ext==="end") return [R, false]; for (let i=i1+1; i<nA; i++) if (all[i].l<=p && all[i].h>=p) return [Math.min(R, drawX(g, all[i].ms)), true]; return [R, false]; };
+  const ln = (p, w, dash, o)=>{ const e = end(p); return '<line x1="'+f(x1)+'" x2="'+f(Math.max(x2, e[0]))+'" y1="'+f(y(p))+'" y2="'+f(y(p))+'" stroke="'+K.line+'" stroke-width="'+w+'"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+' opacity="'+o+'"/>'+(v.ext==="touch" && e[1] && e[0]>x2+2 ? '<circle cx="'+f(e[0])+'" cy="'+f(y(p))+'" r="3" fill="'+K.line+'"/>' : ''); };
+  if (v.poc) s += ln(pP, 2, "", 1); if (v.val) s += ln(pH, 1.2, "5 4", .9)+ln(pL, 1.2, "5 4", .9);
+  const halo = ' paint-order="stroke" stroke="'+g.pal.bg+'" stroke-width="3" stroke-linejoin="round"', wide = x2-x1;
+  if (v.tags && wide>=70){ const tx = v.side==="r" && v.look!=="mirror" ? x1+5 : x2-5, an = v.side==="r" && v.look!=="mirror" ? "start" : "end", t = (p, n, dy)=>'<text x="'+f(tx)+'" y="'+f(y(p)+dy)+'" text-anchor="'+an+'" font-size="11" font-weight="700" font-family="var(--sans, sans-serif)" fill="'+K.line+'"'+halo+'>'+n+(wide>=150 ? ' '+chartNum(p, g.dec) : '')+'</text>'; const close = (a, b)=>Math.abs(y(a)-y(b))<15; if (v.poc) s += t(pP, "POC", -5); if (v.val){ if (!v.poc || !close(pH, pP)) s += t(pH, "VAH", -5); if (!v.poc || !close(pL, pP)) s += t(pL, "VAL", 13); } }
+  if (v.sum && wide>=120){ const dl = P.sum ? (2*P.buy-P.sum)/P.sum*100 : 0, base = selectedSymbol.replace(/ · Replay$/, ""), wait = D.state==="load" || D.state==="wait"; s += '<text x="'+f((x1+x2)/2)+'" y="'+f(Math.max(T+12, yT-8))+'" text-anchor="middle" font-size="11.500" font-weight="640" font-family="var(--sans, sans-serif)" fill="'+(g.pal.strong||"#fff")+'"'+halo+'>'+apvNum(P.sum)+(RPV ? "" : " "+escapeHtml(base))+'<tspan fill="'+(dl>=0 ? K.up : K.dn)+'" dx="7">'+(dl>=0 ? "+" : "−")+Math.abs(dl).toFixed(1).replace(".", ",")+' %</tspan>'+(wide>=230 ? '<tspan dx="7" opacity=".65">'+(wait ? "chargement…" : D.src.length>1 ? D.src.length+" Bourses" : D.src.length ? escapeHtml(APV_EX[D.src[0]]||D.src[0]) : "")+'</tspan>' : '')+'</text>'; }
+  s += '</g>'; if (sel && d.id!=="__pending") s += handle(d, 0, x1, yT)+handle(d, 1, x2, yT);
+  return {s:s+'</g>', t:v.poc ? '<g pointer-events="none">'+chartAxisLabel(g, y(pP), "POC", chartNum(pP, g.dec), K.line)+'</g>' : ""};
+}
+// ---- Réglages du profil sélectionné ----
+function apvCur(){ const d = drawSel ? drawFind(drawSel) : null; return d && d.type==="avp" ? d : null; }
+function apvSet(k, val, live){ const d = apvCur(); if (!d) return; drawPropSet("vp", Object.assign({}, d.vp||{}, {[k]:val}), !!live); apvEdPaint(); }
+function apvIcon(k){ const W = [10,17,26,34,28,20,24,14,8]; let u = "", d = "", o = ""; W.forEach((w, i)=>{ const y = 4+i*5.200; if (k==="split"){ u += '<rect x="5" y="'+y+'" width="'+w*.56+'" height="3.800"/>'; d += '<rect x="'+(5+w*.56)+'" y="'+y+'" width="'+w*.44+'" height="3.800"/>'; } else if (k==="one") o += '<rect x="5" y="'+y+'" width="'+w+'" height="3.800"/>'; else if (k==="delta"){ o += '<rect x="5" y="'+y+'" width="'+w+'" height="3.800" opacity=".3"/>'; const z = '<rect x="5" y="'+y+'" width="'+(w*[.3,.5,.2,.6,.35,.55,.2,.5,.3][i])+'" height="3.800"/>'; if (i%3===1) d += z; else u += z; } else if (k==="mirror"){ u += '<rect x="24.500" y="'+y+'" width="'+w*.55+'" height="3.800"/>'; d += '<rect x="'+(23.5-w*.45)+'" y="'+y+'" width="'+w*.45+'" height="3.800"/>'; } }); if (k==="area") o = '<path d="M5 3C5 8 16 7 20 13S41 20 38 25 24 31 26 35 14 42 5 50Z"/>'; return '<svg viewBox="0 0 48 52" aria-hidden="true"><g class="u">'+u+'</g><g class="d">'+d+'</g><g class="o">'+o+'</g></svg>'; }
+function apvEdOpen(){
+  let el = document.getElementById("apv-ed");
+  if (!el){
+    el = document.createElement("div"); el.id = "apv-ed"; el.className = "ced vpe"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Profil de volume ancré");
+    const sl = (k, t, a, b, s)=>'<label class="vpe-r"><span>'+t+'<output data-vo="'+k+'"></output></span><input type="range" min="'+a+'" max="'+b+'" step="'+(s||1)+'" data-vr="'+k+'"></label>', sw = (k, t)=>'<label class="ced-s"><input type="checkbox" role="switch" data-vt="'+k+'"><i aria-hidden="true"></i><span>'+t+'</span></label>', sg = (k, L)=>'<div class="vpe-g" role="group">'+L.map(x=>'<button type="button" data-vk="'+k+'" data-vv="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>', co = (k, t)=>'<label class="ced-c"><input type="color" data-vc="'+k+'"><i></i><span>'+t+'</span><b data-vx="'+k+'"></b></label>';
+    el.innerHTML = '<header><h3>Profil de volume</h3><button type="button" data-va="close" aria-label="Fermer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button></header>'+
+      '<div class="vpe-l">'+[["split","Achats, ventes"],["one","Volume"],["area","Silhouette"],["delta","Delta"],["mirror","Miroir"]].map(x=>'<button type="button" data-vk="look" data-vv="'+x[0]+'">'+apvIcon(x[0])+'<span>'+x[1]+'</span></button>').join("")+'</div>'+
+      '<section data-vs="ex"><h4>Bourses additionnées</h4><div class="vpe-x"></div><p class="vpe-n"></p></section>'+
+      '<section>'+sl("n", "Lignes de prix", 0, 200, 2)+sl("w", "Largeur", 10, 100, 2)+sl("va", "Zone de valeur", 50, 95, 1)+sl("op", "Intensité", 20, 100, 5)+'</section>'+
+      '<section><h4>Côté</h4>'+sg("side", [["l","À gauche"],["r","À droite"]])+'<h4>Prolonger les lignes</h4>'+sg("ext", [["no","Non"],["touch","Jusqu\'au contact"],["end","Jusqu\'au bout"]])+'</section>'+
+      '<section>'+sw("poc", "Prix le plus échangé (POC)")+sw("val", "Bornes de la zone de valeur (VAH, VAL)")+sw("tags", "Noms et prix sur les lignes")+sw("sum", "Volume total et delta")+sw("box", "Fond teinté")+'</section>'+
+      '<section><h4>Couleurs</h4><div class="ced-g">'+co("up", "Achats")+co("dn", "Ventes")+co("one", "Volume")+co("line", "Lignes")+'</div></section>'+
+      '<div class="ced-b"><button type="button" data-va="reset">Remettre par défaut</button></div><p class="vpe-n">Tes prochains profils reprendront ces réglages.</p>';
+    el.addEventListener("input", e=>{ const t = e.target.dataset; if (t.vr) apvSet(t.vr, t.vr==="n" ? (+e.target.value<10 ? 0 : +e.target.value) : +e.target.value, true); else if (t.vt) apvSet(t.vt, e.target.checked); else if (t.vc) apvSet(t.vc, e.target.value.toLowerCase(), true); });
+    el.addEventListener("change", ()=>{ drawPropsEditing = false; });
+    el.addEventListener("click", e=>{
+      const b = e.target.closest("button"); if (!b) return; if (b.dataset.vk){ apvSet(b.dataset.vk, b.dataset.vv); return; }
+      if (b.dataset.ve){ const d = apvCur(); if (!d) return; const A = apvExs(apvAsset()), on = apvUse(A, apvOf(d)), k = b.dataset.ve; if (k==="*"){ apvSet("ex", on.length===A.length ? null : A.slice()); return; } const nx = on.includes(k) ? on.filter(x=>x!==k) : A.filter(x=>on.includes(x) || x===k); if (nx.length) apvSet("ex", nx); return; }
+      if (b.dataset.va==="close") apvEdClose(); else if (b.dataset.va==="reset"){ const d = apvCur(); if (d){ drawPropSet("vp", {}, false); apvEdPaint(); } }
+    });
+    el.addEventListener("keydown", e=>{ e.stopPropagation(); if (e.key==="Escape"){ e.preventDefault(); apvEdClose(); } });
+    ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(t=>el.addEventListener(t, e=>e.stopPropagation(), {passive:true}));
+    window.addEventListener("resize", ()=>{ if (!el.hidden) apvEdPlace(); });
+  }
+  if (!el.hidden){ apvEdClose(); return; } ptPopHost(el); el.hidden = false; apvEdPaint(); apvEdPlace(); const b = document.querySelector("#draw-props [data-dp-vp]"); if (b) b.classList.add("open");
+}
+function apvEdClose(){ const el = document.getElementById("apv-ed"); if (el) el.hidden = true; const b = document.querySelector("#draw-props [data-dp-vp]"); if (b) b.classList.remove("open"); }
+// À l'opposé du profil, pour le voir changer.
+function apvEdPlace(){
+  const el = document.getElementById("apv-ed"), sv = document.getElementById("chart-svg"), d = apvCur(); if (!el || !sv || !d) return; const W = innerWidth, H = innerHeight;
+  if (W<=720){ Object.assign(el.style, {left:"8px", right:"8px", top:"auto", bottom:"calc(8px + env(safe-area-inset-bottom))"}); return; }
+  const r = sv.getBoundingClientRect(), g = chartView, X = q=>g ? r.left+drawX(g, q.t)*r.width/g.W : r.left, a = Math.min(X(d.p[0]), X(d.p[1])), b = Math.max(X(d.p[0]), X(d.p[1])), w = el.offsetWidth, h = Math.min(el.scrollHeight+2, H-20); el.style.right = el.style.bottom = "auto"; el.style.left = (b+24<W-w-10 || a<w+34 ? W-w-10 : Math.max(10, Math.min(a-w-24, r.left)))+"px"; el.style.top = Math.max(10, Math.min(H-h-10, r.top+44))+"px";
+}
+function apvEdPaint(){
+  const el = document.getElementById("apv-ed"); if (!el || el.hidden) return; const d = apvCur(); if (!d){ apvEdClose(); return; } const v = apvOf(d), K = apvCols(d, v), P = (APV.get(d.id+"#")||{}).pr;
+  el.style.setProperty("--vu", K.up); el.style.setProperty("--vd", K.dn); el.style.setProperty("--vo", K.one);
+  el.querySelectorAll("[data-vk]").forEach(b=>{ const on = String(v[b.dataset.vk])===b.dataset.vv; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const out = {n:(v.n>=10 ? v.n : "Auto")+(P ? ", 1 ligne = "+fmtPrice(P.st, chartView ? chartView.dec : 2) : ""), w:v.w+" %", va:v.va+" % du volume", op:v.op+" %"}; Object.keys(out).forEach(k=>{ const i = el.querySelector('[data-vr="'+k+'"]'); if (+i.value!==+v[k]) i.value = v[k]; el.querySelector('[data-vo="'+k+'"]').textContent = out[k]; });
+  el.querySelectorAll("[data-vt]").forEach(i=>{ i.checked = !!v[i.dataset.vt]; }); ["up", "dn", "one", "line"].forEach(k=>{ const i = el.querySelector('[data-vc="'+k+'"]'); if (i.value!==K[k]) i.value = K[k]; i.nextElementSibling.style.background = K[k]; el.querySelector('[data-vx="'+k+'"]').textContent = K[k].toUpperCase(); });
+  const A = apvExs(apvAsset()), on = apvUse(A, v), q = APV.get(d.id)||{}, miss = q.miss||[], sx = el.querySelector('[data-vs="ex"]'); sx.querySelector(".vpe-x").innerHTML = A.length>1 ? A.map(x=>'<button type="button" data-ve="'+x+'" class="'+(on.includes(x) ? 'on' : '')+(on.includes(x) && miss.includes(x) ? ' ko' : '')+'" aria-pressed="'+on.includes(x)+'">'+APV_EX[x]+'</button>').join("")+'<button type="button" data-ve="*" class="all">'+(on.length===A.length ? "Une seule" : "Toutes")+'</button>' : "";
+  sx.querySelector(".vpe-n").textContent = RPV ? "Dans Replay, le profil utilise les bougies d'une minute de la séance." : !A.length ? "Ce marché n'a qu'une source : les bougies du graphique." : q.busy ? "Chargement du volume…" : !q.rows && q.at ? "Aucune Bourse ne répond. Le profil utilise les bougies du graphique." : miss.length ? miss.map(x=>APV_EX[x]).join(", ")+" ne répond pas pour cette période." : A.length>1 && on.some(x=>!/^bin/.test(x)) ? "Achats et ventes : exacts sur Binance, estimés ailleurs." : A.length>1 ? "Ajoute des Bourses pour voir tout le volume du marché." : "";
+}
 // ---- Panneau de style du dessin sélectionné ----
 let drawPropsId = null, drawPropsEditing = false;
 let drawPropsOpen = null; // couleur en cours de choix ("c" | "fc") : petite palette sous la barre
@@ -20292,15 +20419,16 @@ function drawSyncProps(force){
   const panel = document.getElementById("draw-props");
   if (!panel) return;
   const d = drawSel ? drawFind(drawSel) : null;
+  if (!d || d.type!=="avp") apvEdClose();
   if (!d){ panel.hidden = true; drawPropsId = null; drawPropsOpen = null; return; }
   panel.hidden = false;
   if (drawPropsId===d.id && !force) return; // déjà affiché (ne pas fermer un sélecteur de couleur ouvert)
   if (drawPropsId!==d.id) drawPropsOpen = null;
-  drawPropsId = d.id;
+  drawPropsId = d.id; if (d.type==="avp") apvEdPaint();
   const NAMES = {trend:"Tendance", hline:"Horizontale", hseg:"Segment", vline:"Verticale", fib:"Fibonacci", rect:"Rectangle", brush:"Pinceau", poly:"Trait", text:"Texte", avwap:"VWAP ancré", avp:"Profil ancré"};
   const chip = (key, lbl)=>'<button type="button" class="dp-chip'+(drawPropsOpen===key?' open':'')+'" data-dp-open="'+key+'" title="'+lbl+'"><span>'+lbl+'</span><i style="--c:'+drawPropCur(d, key)+'"></i></button>';
   let h = '<div class="dp-bar"><b>'+NAMES[d.type]+'</b>';
-  h += chip("c", d.type==="rect" ? "Contour" : d.type==="fib" ? "Lignes" : "Couleur");
+  if (d.type==="avp") h += '<button type="button" class="dp-vp'+(document.getElementById("apv-ed") && !document.getElementById("apv-ed").hidden ? ' open' : '')+'" data-dp-vp>Réglages</button>'; else h += chip("c", d.type==="rect" ? "Contour" : d.type==="fib" ? "Lignes" : "Couleur");
   const tv = d.type==="text" ? (d.text||"") : (d.label||"");
   h += '<input type="text" class="dp-txt" data-dp-text maxlength="80" placeholder="'+(d.type==="text" ? "Ton texte…" : "Écrire dessus…")+'" value="'+escapeHtml(tv)+'">';
   if (d.type==="text"){
@@ -20540,6 +20668,7 @@ function initChartDrawing(){
     panel.addEventListener("click", (e)=>{
       const b = e.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-dp-del")){ if (drawSel) drawDelete(drawSel); return; }
+      if (b.hasAttribute("data-dp-vp")){ apvEdOpen(); return; }
       if (b.dataset.dpFs){ drawPropSet("fs", +b.dataset.dpFs, false); drawSyncProps(true); return; }
       if (b.dataset.dpOpen){ drawPropsOpen = drawPropsOpen===b.dataset.dpOpen ? null : b.dataset.dpOpen; drawSyncProps(true); return; }
       if (b.dataset.dpSet){ drawPropSet(b.dataset.dpSet, b.dataset.col, false); drawPropsOpen = null; drawSyncProps(true); }
