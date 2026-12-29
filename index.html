@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4490">
+<meta name="pt-build" content="4500">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -7770,6 +7770,30 @@
   @media (max-width:1120px){ .wd-mk{grid-template-columns:1fr 1fr;gap:28px 36px;} .wd-tb :is(th,td):nth-child(3){display:none;} }
   @media (max-width:899px){ .wd-st{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible;} .wd-l,.wd-w,.wd-p{display:contents;} .wd-l.sel .wd-w{display:none;} .wd-tabs{order:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:12px 14px 6px;} .wd-tabs::-webkit-scrollbar{display:none;} .wd-tabs button{flex:none;min-height:40px;} .wd h1{order:2;padding:10px 16px 0;} .wd-n{order:3;padding:0 16px;font-size:clamp(58px,19vw,92px);} .wd-w > p{order:4;padding:0 16px;margin:2px 0 0;} #wd-cv{position:static;order:5;height:min(96vw,54vh);flex:none;} .wd-lg{order:6;position:static;justify-content:center;padding:2px 16px 12px;} .wd-tl,.wd-tl.ses{order:7;position:static;height:auto;flex-direction:column-reverse;align-items:stretch;gap:12px;padding:12px 16px 14px;border:0;background:none;} .wd-tx{flex:none;height:92px;} .ses .wd-tx{height:200px;} .wd-rk{order:8;padding:0 16px;margin:12px 0 2px;} .wd-r{order:9;padding:0 16px;overflow:visible;} .wd-r button{min-height:46px;grid-template-columns:24px minmax(0,1fr) 44px auto 48px;} .wd-zo{right:12px;top:auto;display:none;} .wd-tip{display:none;}
     .wd-bk{order:2;padding:12px 16px 0 !important;} .wd-ct{order:3;padding:0 16px;margin:6px 0 4px;} .wd-ct i{font-size:44px;} .wd-gr{order:8;margin:8px 16px 0;} .wd-bo{order:9;padding:0 16px;} .wd-tr{order:10;padding:0 16px;} .wd-p .wd-e{order:8;padding:0 16px;} .wd-b{padding:36px 16px 0;} .wd-b > header{flex-wrap:wrap;} .wd-b input{width:100%;max-width:none;} .wd-mk{grid-template-columns:minmax(0,1fr);} .wd-tb :is(th,td):nth-child(n+6){display:none;} .wd-tb td{font-size:14.5px;padding-left:8px;} .wd-tb td i{margin-right:8px;} .wd-tb td:first-child{white-space:normal;} }
+  /* ============ Cours : le parcours et la page de lecture (v4500) */
+  .kh{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:min(560px,68vh);display:flex;flex-direction:column;justify-content:flex-end;background:color-mix(in srgb,var(--c) 26%,#0b0c0f);color:#fff;}
+  .kh > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;} .kh::after{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(90deg,rgba(6,7,9,.9) 0%,rgba(6,7,9,.62) 42%,rgba(6,7,9,.08) 78%),linear-gradient(0deg,rgba(6,7,9,.94) 0%,rgba(6,7,9,.55) 26%,rgba(6,7,9,0) 52%);}
+  .kh-m{padding:56px 48px 40px;max-width:760px;} .kh-m p{margin:0 0 14px;font:640 17px var(--sans);color:color-mix(in srgb,var(--c) 72%,#fff);} .kh h1{margin:0;font:720 clamp(40px,5.4vw,78px)/.98 var(--sans);letter-spacing:-.045em;color:#fff;text-wrap:balance;} .kh-m > span{display:block;margin:20px 0 28px;font-size:19px;line-height:1.5;color:rgba(255,255,255,.82);max-width:46ch;} .kh .btn-primary{min-height:52px;padding:0 26px;border-radius:14px;font-size:17px;font-weight:680;}
+  .kh-p{padding:0 48px 34px;} .kh-g{display:flex;gap:16px;margin-bottom:20px;} .kh-g span{display:flex;gap:5px;} .kh-g i{flex:1;height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.24) var(--p));}
+  .kh dl{display:flex;flex-wrap:wrap;gap:12px 44px;margin:0;} .kh dd{margin:0;font:700 25px var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff;} .kh dd small{font-size:16px;font-weight:560;color:rgba(255,255,255,.66);letter-spacing:-.01em;} .kh dt{font-size:14px;color:rgba(255,255,255,.7);}
+  .ks{display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px;margin-top:76px;align-items:start;} .ks header{position:sticky;top:calc(var(--topbar-h,64px) + 28px);} .ks h2{margin:0 0 12px;font:720 34px/1.05 var(--sans);letter-spacing:-.035em;color:var(--text);text-wrap:balance;} .ks header p{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--text-dim);} .ks header span{font-size:14px;font-weight:600;color:var(--text);} .ks-c{margin:56px 0 0;font-size:12.5px;line-height:1.5;color:var(--text-faint);}
+  .ks-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;} .kc{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;min-height:290px;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--c) 30%,#0b0c0f);color:#fff;} .kc.is-big{grid-column:1/-1;min-height:360px;}
+  .kc > img{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1);} .kc::before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(0deg,rgba(6,7,9,.96) 0%,rgba(6,7,9,.88) 38%,rgba(6,7,9,.42) 58%,rgba(6,7,9,.08) 82%,rgba(6,7,9,.05) 100%);} .kc:hover > img{transform:scale(1.045);}
+  .kc-go{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:inherit;} .kc-go:focus-visible{outline:3px solid var(--c);outline-offset:-5px;} .kc-t{position:relative;pointer-events:none;width:100%;padding:24px 24px 26px;} .kc h3{margin:0;font:700 25px/1.1 var(--sans);letter-spacing:-.03em;color:#fff;text-wrap:balance;} .kc.is-big h3{font-size:36px;letter-spacing:-.038em;} .kc-t p{margin:8px 0 16px;font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.82);max-width:44ch;}
+  .kc-f{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;min-height:40px;font-size:14px;font-weight:560;color:rgba(255,255,255,.74);font-variant-numeric:tabular-nums;} .kc-f button{pointer-events:auto;margin-left:auto;min-height:40px;padding:0 16px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font:640 14px var(--sans);cursor:pointer;transition:background .15s,color .15s;} .kc-f button:hover{background:#fff;color:#0b0c0f;} .kc-f button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .kc-s{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:9px;background:rgba(6,7,9,.78);font-size:13px;font-weight:640;color:#fff;pointer-events:none;} .kc.is-done .kc-s{background:#fff;color:#0b0c0f;} .kc-s svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;} .kc-b{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--c);}
+  /* lecture */
+  .kn-page .kl-h{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:420px;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--c) 26%,#0b0c0f);color:#fff;} .kl-h > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;} .kl-h::after{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(90deg,rgba(6,7,9,.86),rgba(6,7,9,.5) 52%,rgba(6,7,9,.1)),linear-gradient(0deg,rgba(6,7,9,.9),rgba(6,7,9,.3) 60%,rgba(6,7,9,0));}
+  .kl-h > div{padding:64px 44px 40px;max-width:860px;} .kl-h h1{margin:0;font:720 clamp(36px,4.6vw,64px)/1 var(--sans);letter-spacing:-.042em;color:#fff;text-wrap:balance;} .kl-h p{margin:18px 0 0;font-size:18px;line-height:1.55;color:rgba(255,255,255,.84);max-width:62ch;} .kl-h small{display:block;margin-top:16px;font-size:14.5px;font-weight:560;color:rgba(255,255,255,.72);} .kl-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;} .kl-a button{min-height:48px;padding:0 20px;border:0;border-radius:13px;font:660 16px var(--sans);cursor:pointer;} .kl-h .kn-anim{margin:0;justify-content:center;background:#fff;color:#0b0c0f;} .kl-a [data-kn-quiz]{background:rgba(255,255,255,.17);color:#fff;} .kl-a button:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+  .kn-course-page .kn-sec{border-bottom:0;padding:0 0 18px;margin-bottom:38px;} .kn-course-page .kn-sec h2{display:block;font-size:30px;line-height:1.15;letter-spacing:-.032em;font-weight:700;margin-bottom:18px;text-wrap:balance;} .kn-course-page .kn-sec-num{display:none;} .kn-course-page .kn-sec p{font-size:17px;line-height:1.72;max-width:70ch;} .kn-course-page .kn-sec p strong{color:color-mix(in srgb,var(--c) 58%,var(--text));font-weight:640;}
+  .kn-course-page .kn-sec p.kn-ex{padding:18px 22px;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,var(--panel));color:var(--text);} .kn-course-page .kn-rail-title{font:640 14px var(--sans);text-transform:none;letter-spacing:0;color:var(--text);} .kn-course-page .kn-article .learn-diagram{max-width:none;padding:0;border:0;background:none;margin:4px 0 26px;} .kn-course-page .kn-article .learn-diagram:not(.learn-figure){background:var(--bg-raised);border-radius:16px;padding:18px;} .kn-course-page .learn-figure.is-photo img{border-radius:16px;aspect-ratio:2/1;max-height:none;} .kn-course-page .learn-figure.is-diagram img,.kn-course-page .kn-article .learn-diagram > svg{border-radius:16px;} .kn-course-page .learn-figure figcaption{text-align:left;font-size:14px;margin-top:12px;color:var(--text-dim);}
+  .kn-sec.is-key{padding:32px 34px 18px !important;border-radius:20px;background:color-mix(in srgb,var(--c) 13%,var(--panel));} .kn-sec.is-key p{position:relative;padding-left:36px;color:var(--text) !important;} .kn-sec.is-key p::before{content:"";position:absolute;left:3px;top:.5em;width:15px;height:8px;border:solid color-mix(in srgb,var(--c) 70%,var(--text));border-width:0 0 3px 3px;transform:rotate(-45deg);}
+  @media (max-width:1180px){ .ks{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:60px;} .ks header{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;} .ks h2{margin:0;} .ks header p{grid-column:1/-1;margin:0;} .ks header span{grid-row:1;grid-column:2;} }
+  @media (max-width:720px){ .kh{border-radius:18px;min-height:0;} .kh::after{background:linear-gradient(0deg,rgba(6,7,9,.97) 0%,rgba(6,7,9,.86) 48%,rgba(6,7,9,.18) 100%);} .kh-m{padding:150px 20px 26px;} .kh-m > span{font-size:17px;margin:14px 0 22px;} .kh .btn-primary{width:100%;} .kh-p{padding:0 20px 22px;} .kh-g{gap:9px;margin-bottom:16px;} .kh-g span{gap:3px;} .kh dl{justify-content:space-between;gap:10px;} .kh dd{font-size:19px;} .kh dd small{font-size:13px;} .kh dt{font-size:12.5px;}
+    .ks{margin-top:46px;gap:16px;} .ks h2{font-size:28px;} .ks-g{grid-template-columns:minmax(0,1fr);gap:12px;} .kc,.kc.is-big{min-height:232px;} .kc.is-big h3,.kc h3{font-size:24px;} .kc-t{padding:18px 18px 20px;} .kc-t p{margin:6px 0 10px;font-size:15px;} .kc-f button{min-height:44px;}
+    .kn-page .kl-h{border-radius:18px;min-height:0;} .kl-h > div{padding:120px 20px 24px;} .kl-h::after{background:linear-gradient(0deg,rgba(6,7,9,.96),rgba(6,7,9,.8) 60%,rgba(6,7,9,.2));} .kl-h p{font-size:16px;} .kl-a button{flex:1 1 100%;} .kn-course-page .kn-sec h2{font-size:25px;} .kn-course-page .kn-sec p{font-size:16.5px;line-height:1.66;} .kn-course-page .kn-sec p.kn-ex{padding:15px 17px;} .kn-sec.is-key{padding:24px 20px 10px !important;} }
+  @media (prefers-reduced-motion:reduce){ .kc > img{transition:none;} .kc:hover > img{transform:none;} }
+
   /* ============ Investissement : première visite (v4460) ============ */
   .nv{display:flex;flex-direction:column;min-height:calc(100dvh - var(--topbar-h,64px));} .nv button{cursor:pointer;} .nv-st{position:relative;flex:1;min-height:520px;overflow:hidden;} #nv-cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y;}
   .nv-tx{position:absolute;left:28px;top:26px;width:max-content;max-width:58%;pointer-events:none;} .nv-am{display:flex;align-items:center;gap:4px;margin-bottom:12px;pointer-events:auto;width:max-content;} .nv-am span{font-size:17px;margin-right:8px;} .nv-am button{text-align:center;min-height:34px;padding:0 12px;border-radius:9px;font-weight:600;font-size:15px;color:var(--text-dim);background:var(--panel-2);white-space:nowrap;} .nv-am button:hover{color:var(--text);} .nv-am button[aria-pressed=true]{background:var(--text);color:var(--bg);}
@@ -8882,7 +8906,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4490 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4500 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -26943,7 +26967,7 @@ function edbContentApply(docs){
     if (d.courseJson){ try{ put(KNOWLEDGE, JSON.parse(d.courseJson)); }catch(e){ console.warn("cours illisible", d.id, e); } }
   });
   const ord = {}; docs.forEach(d=>{ ord[d.id] = d.order||0; });
-  const at = x=>x._film ? -1 : ord[x.id]==null ? 999 : ord[x.id], byOrd = (a,b)=>at(a)-at(b); // les cours débutants restent en tête
+  const at = x=>knRank(x.id)*1000+(ord[x.id]==null ? 999 : ord[x.id]), byOrd = (a,b)=>at(a)-at(b); // ordre du parcours, puis celui de Firebase
   QUIZ_DECKS.sort(byOrd); KNOWLEDGE.sort(byOrd);
   edbContentLoaded = true;
 }
@@ -27502,120 +27526,8 @@ function knRunNextStep(step){
     if (deck) renderQuizIntro(deck);
   }
 }
-let knHomeFilter = "all";
 
 /* ---------- Accueil ---------- */
-function renderQuizDeckList(){
-  if (!edbContentGate(renderQuizDeckList)) return;
-  knLayout("home");
-  currentDeck = null;
-  quizScreenActive = false;
-  const card = document.getElementById("quiz-card");
-  const progs = KNOWLEDGE.map(k=>courseProgress(k));
-  const nRead = progs.filter(p=>p.read).length;
-  const qSolved = progs.reduce((a,p)=>a+p.solved,0), qTotal = progs.reduce((a,p)=>a+p.total,0);
-  const nDecks = progs.filter(p=>p.deck).length;
-  const nPerfect = progs.filter(p=>p.perfect).length;
-  const nDone = progs.filter(p=>p.done).length;
-  // Progression globale : la fiche lue compte pour 1/3 d'un cours, le quiz maîtrisé pour 2/3.
-  const overall = progs.reduce((a,p)=>a + (p.read?1/3:0) + (p.total ? p.quizPct*2/3 : 2/3*(p.read?1:0)), 0) / Math.max(1, progs.length);
-  const counts = {all:progs.length, new:0, progress:0, done:0};
-  progs.forEach(p=>counts[knStatus(p)]++);
-  const step = knNextStep();
-  const totalMin = KNOWLEDGE.reduce((a,k)=>a+courseReadMinutes(k),0);
-  const statRow = (val, lbl, pct, gold)=>'<div class="kn-stat">'+
-      '<div class="kn-stat-top"><b class="num">'+val+'</b><span>'+lbl+'</span></div>'+
-      '<div class="kn-bar'+(gold?' gold':'')+'"><i style="width:'+Math.round(Math.max(0,Math.min(1,pct))*100)+'%"></i></div>'+
-    '</div>';
-  const filters = [["all","Tous"],["new","À commencer"],["progress","En cours"],["done","Terminés"]];
-  card.innerHTML =
-    '<section class="kn-hero">'+
-      '<div class="kn-hero-main">'+
-        '<span class="kn-kicker">Académie EDB · '+KNOWLEDGE.length+' cours · '+qTotal+' questions</span>'+
-        '<h1>Connaissances</h1>'+
-        '<p class="kn-hero-sub">Un cours par sujet, puis le quiz qui va avec pour vérifier ce que tu as retenu. Lis, teste-toi, recommence : chaque question maîtrisée fait monter ton score au classement des quiz.</p>'+
-        '<div class="kn-hero-actions">'+
-          (step ? '<button class="btn-primary kn-cta" id="kn-next">'+escapeHtml(step.label)+' →</button>' :
-                  '<span class="kn-alldone">🏆 Tous les cours sont terminés — bravo !</span>')+
-          '<span class="kn-hero-note">≈ '+totalMin+' min de lecture au total</span>'+
-        '</div>'+
-      '</div>'+
-      '<div class="kn-hero-side">'+
-        '<div class="kn-overall">'+progressRingSvg(overall, 116, 10, overall>=1?"gold":"")+
-          '<div class="kn-overall-txt"><b class="num">'+Math.round(overall*100)+'%</b><span>progression</span></div></div>'+
-        '<div class="kn-stats">'+
-          statRow(nDone+' / '+KNOWLEDGE.length, 'cours terminés', nDone/KNOWLEDGE.length, nDone===KNOWLEDGE.length)+
-          statRow(nRead+' / '+KNOWLEDGE.length, 'fiches lues', nRead/KNOWLEDGE.length)+
-          statRow(qSolved+' / '+qTotal, 'questions maîtrisées', qTotal?qSolved/qTotal:0)+
-          statRow(nPerfect+' / '+nDecks, 'sans-faute', nPerfect/Math.max(1,nDecks), true)+
-        '</div>'+
-      '</div>'+
-    '</section>'+
-    '<div class="kn-toolbar">'+
-      '<div class="kn-filters" role="tablist" aria-label="Filtrer les cours">'+
-        filters.map(f=>'<button type="button" class="kn-filter'+(knHomeFilter===f[0]?' is-active':'')+'" data-kn-filter="'+f[0]+'">'+f[1]+'<i>'+counts[f[0]]+'</i></button>').join("")+
-      '</div>'+
-      '<span class="kn-toolbar-note">Score quiz total : <b class="num">'+fmtMoney(quizGrandTotal())+'</b></span>'+
-    '</div>'+
-    '<div class="kn-grid">'+
-      KNOWLEDGE.map((k,ki)=>{
-        const pg = progs[ki], deck = pg.deck, meta = deckMeta(k.id), st = knStatus(pg);
-        const shot = (typeof KNOWLEDGE_SHOTS!=="undefined") ? KNOWLEDGE_SHOTS[k.id] : null;
-        let quizLine = "";
-        if (deck){
-          const pr = deckProgress(deck), max = deckMaxScore(deck);
-          if (pr.inProgress) quizLine = '⏸ Quiz en pause à la question '+(pr.inProgress.idx+1)+'/'+deck.questions.length;
-          else if (pr.perfectAttempt!=null) quizLine = '🏆 Sans-faute à l\'essai n°'+pr.perfectAttempt+' · '+fmtMoney(pr.earned);
-          else if (pr.attempts>0) quizLine = 'Quiz : '+fmtMoney(pr.earned)+' / '+fmtMoney(max)+' · '+pr.attempts+' essai'+(pr.attempts>1?'s':'');
-          else quizLine = 'Quiz : jusqu\'à '+fmtMoney(max)+' à gagner';
-        }
-        return '<article class="kn-card is-'+st+'" style="--c:'+meta.color+';" data-status="'+st+'">'+
-          '<div class="kn-card-media">'+
-            (shot ? '<img src="'+shot+'" alt="" loading="lazy">' : '<span class="kn-card-media-ico">'+meta.icon+'</span>')+
-            '<span class="kn-card-num">'+knNum(ki)+'</span>'+
-            '<span class="kn-card-status s-'+st+'">'+(st==="done"?"✓ ":"")+KN_STATUS_LABEL[st]+'</span>'+
-          '</div>'+
-          '<div class="kn-card-body">'+
-            '<div class="kn-card-head"><span class="kn-card-ico">'+meta.icon+'</span><h3>'+escapeHtml(k.title)+'</h3></div>'+
-            '<p class="kn-card-desc">'+escapeHtml(deck ? deck.intro : k.intro)+'</p>'+
-            '<div class="kn-card-meta">'+(KF[k.id] ? '<span class="an">Cours animé</span>' : '')+'<span>'+k.sections.length+' sections</span><span>≈ '+courseReadMinutes(k)+' min</span>'+(deck?'<span>'+deck.questions.length+' questions</span>':'')+'</div>'+
-            '<div class="kn-card-steps">'+
-              '<span class="kn-step'+(pg.read?' ok':'')+'"><b>'+(pg.read?'✓':'1')+'</b><em>Fiche</em></span>'+
-              (deck ? '<span class="kn-step-line"><i style="width:'+Math.round(pg.quizPct*100)+'%"></i></span><span class="kn-step'+(pg.total && pg.solved>=pg.total?' ok':'')+'"><b>'+(pg.total && pg.solved>=pg.total?'✓':'2')+'</b><em>Quiz '+pg.solved+'/'+pg.total+'</em></span>' : '')+
-            '</div>'+
-            (quizLine ? '<div class="kn-card-quizline">'+quizLine+'</div>' : '')+
-            '<div class="kn-card-actions">'+
-              '<button class="btn-secondary" data-review="'+k.id+'">'+(pg.read?"Relire le cours":"Lire le cours")+'</button>'+
-              (deck ? '<button class="btn-primary" data-play="'+k.id+'">'+(deckProgress(deck).inProgress?"Reprendre le quiz":(pg.solved>0 && pg.solved<pg.total?"Continuer le quiz":"Faire le quiz"))+'</button>' : '')+
-            '</div>'+
-          '</div>'+
-        '</article>';
-      }).join("")+
-    '</div>'+
-    '<div class="kn-empty" id="kn-empty" hidden>Aucun cours dans cette catégorie pour l\'instant.</div>';
-  const applyFilter = ()=>{
-    let shown = 0;
-    card.querySelectorAll(".kn-card").forEach(c=>{ const on = knHomeFilter==="all" || c.dataset.status===knHomeFilter; c.hidden = !on; if (on) shown++; });
-    card.querySelectorAll("[data-kn-filter]").forEach(b=>b.classList.toggle("is-active", b.dataset.knFilter===knHomeFilter));
-    document.getElementById("kn-empty").hidden = shown>0;
-  };
-  card.querySelectorAll("[data-kn-filter]").forEach(b=>b.addEventListener("click", ()=>{ knHomeFilter = b.dataset.knFilter; applyFilter(); }));
-  applyFilter();
-  const nextBtn = document.getElementById("kn-next");
-  if (nextBtn) nextBtn.addEventListener("click", ()=>knRunNextStep(step));
-  card.querySelectorAll("[data-review]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const k = KNOWLEDGE.find(x=>x.id===btn.dataset.review);
-      if (k) renderLearnDoc(k);
-    });
-  });
-  card.querySelectorAll("[data-play]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const deck = QUIZ_DECKS.find(d=>d.id===btn.dataset.play);
-      if (deck) renderQuizIntro(deck);
-    });
-  });
-}
 // Records the FIRST time a trader opens a given Connaissances fiche — never
 // overwrites an existing timestamp, so re-opening the same fiche later
 // doesn't move it. Visible to admins via adminConnaissancesHtml() below.
@@ -28198,13 +28110,192 @@ kfCourse("longshort", {t:"Long et short", s:"Gagner quand ça monte, gagner quan
         [3, (K, q)=>{ const u = kfV(q, -.55, .5); K.on(u, ()=>{ K.L(KF_P([.52,.6,.5,.66,.6,.78,.72,.9], 90, 33, .06), FLK_G, 5, u, {dot:1, fill:.1, base:.4, glow:14}); K.box(.25, .2, .46, .26, "vrais", FLK_G, {s:44, s2:"les prix", ss:24}); K.box(.75, .2, .46, .26, "faux", K.S, {s:44, s2:"l'argent", ss:24}); }); }]],
     q:["Ton compte fait 2 000 $ et tu acceptes de perdre 1 %. Ton stop est à 4 $ de l'entrée. Combien d'unités prends-tu ?", ["20, soit 1 % de 2 000 $, sans regarder le stop.", "500, c'est-à-dire tout le compte divisé par la distance du stop.", "5 : tu risques 20 $, et 20 divisé par 4 fait 5."], 2, "On part toujours de ce qu'on accepte de perdre. La taille est le résultat du calcul, jamais le point de départ."]}
 ]});
-// Version texte des cours sans fiche dans Firebase : elle reprend le film.
-const KF_LOCAL = [["zero", "Les marchés, de zéro", "Une action, un indice, un ETF, une obligation : les mots des infos, expliqués en partant de rien. À lire en premier.", "🌱", "#4fa8ff"], ["longshort", "Long, short et premier trade", "Parier sur la hausse ou sur la baisse, comprendre le levier, lire une bougie et préparer un trade du début à la fin.", "🧭", "#ff7eb6"]];
-KF_LOCAL.slice().reverse().forEach(([id, title, intro, icon, color])=>{ KNOWLEDGE.unshift({id, title, intro, _film:true, sections:KF[id].ch.map(c=>({h:c.n, p:c.c.map(t=>"<b>"+t[0]+"</b> "+t[1]).concat(["<b>Question.</b> "+c.q[0]+" "+c.q[1][c.q[2]]+" "+c.q[3]])}))}); DECK_META[id] = {icon, color}; });
-Object.assign(KNOWLEDGE_SHOTS, (()=>{ const u = s=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice"><rect width="800" height="340" fill="#07090d"/>'+s+'</svg>'); let g = "";
-  for (let i=0; i<16; i++) for (let j=0; j<7; j++){ const me = i===10 && j===3; g += '<rect x="'+(8+i*49.2)+'" y="'+(4+j*48)+'" width="43" height="42" rx="7" fill="#4fa8ff" opacity="'+(me ? 0 : (.16+.5*((i*7+j*3)%5)/5).toFixed(2))+'"/>'; }
-  g += '<rect x="462" y="98" width="104" height="100" rx="18" fill="#4fa8ff" stroke="#07090d" stroke-width="10"/>'; const a = [[0,190],[90,170],[160,186],[250,150],[330,168],[420,118],[500,130],[600,72],[690,84],[800,30]], P = f=>a.map(p=>p[0]+","+f(p[1])).join(" "), L = (f, c)=>'<polygon points="0,170 '+P(f)+' 800,170" fill="'+c+'" opacity=".16"/><polyline points="'+P(f)+'" fill="none" stroke="'+c+'" stroke-width="9" stroke-linejoin="round"/>';
-  return {zero:u(g), longshort:u(L(y=>y-10, "#0ecb81")+L(y=>350-y, "#ff5c5c")+'<path d="M0 170H800" stroke="#fff" stroke-width="2" stroke-dasharray="4 9" opacity=".5"/>')}; })());
+// Version écrite des deux cours débutants (v4500), sur le modèle des fiches de Firebase.
+const KF_TXT = {
+zero:{title:"Les marchés, de zéro", intro:"Qu'est-ce qu'une action, un indice, un ETF, une obligation ? Ce cours part de rien et explique les mots que tu entends aux infos, avec des exemples chiffrés simples. C'est le point de départ de tous les autres.", sections:[
+{h:"À quoi sert un marché", img:["zr_wall"], p:[
+"Un <strong>marché financier</strong> est un lieu où des acheteurs et des vendeurs s'échangent des parts d'entreprises, des dettes, des monnaies ou des matières premières. Autrefois, ça se passait à la criée, dans un bâtiment. Aujourd'hui, ce sont des serveurs qui rapprochent les ordres en une fraction de seconde.",
+"Il sert à deux choses. Le <strong>marché primaire</strong> permet à une entreprise ou à un État de trouver de l'argent, en vendant des titres neufs. Le <strong>marché secondaire</strong> permet ensuite à ceux qui ont acheté ces titres de les revendre quand ils veulent. Sans le second, presque personne n'oserait acheter sur le premier.",
+"Quand on parle de « la Bourse » à la radio, on parle presque toujours du marché secondaire : des investisseurs qui se revendent des actions entre eux."]},
+{h:"Comment se fabrique un prix", p:[
+"Un prix n'est pas décidé par l'entreprise, ni par la Bourse. C'est simplement le <strong>dernier accord</strong> entre un acheteur et un vendeur. S'ils se sont entendus à 100 €, l'écran affiche 100 €.",
+"Contrairement à ce qu'on entend souvent, un prix ne monte pas « parce qu'il y a plus d'acheteurs que de vendeurs » : chaque action achetée a été vendue par quelqu'un. Il monte parce que les acheteurs sont <strong>plus pressés</strong>. Ils acceptent de payer 101, puis 102, pour être servis tout de suite.",
+"Exemple : une entreprise annonce de très bons résultats à 7 h. À l'ouverture, plus personne ne veut vendre à 100 €, le prix de la veille. Le premier échange se fait à 108 €. Le prix a sauté sans passer par 101 ou 105 : on appelle ça un <strong>gap</strong>.",
+"Un marché est dit <strong>liquide</strong> quand beaucoup de monde achète et vend en permanence. On y entre et on en sort facilement, sans faire bouger le prix. Sur une petite entreprise peu échangée, un seul gros ordre peut le déplacer de plusieurs pour cent."]},
+{h:"L'action : un morceau d'entreprise", img:["zr_news"], p:[
+"Une <strong>action</strong> est une part du capital d'une entreprise. En posséder une fait de toi un <strong>actionnaire</strong>, donc un copropriétaire, même tout petit.",
+"Exemple : une entreprise vaut 1 million d'euros et son capital est divisé en 10 000 actions. Chaque action vaut 100 €. Avec une seule, tu possèdes 0,01 % de l'entreprise. Avec 100, tu en possèdes 1 %.",
+"Cette part te donne des droits : toucher ta part des bénéfices <em>si</em> l'entreprise décide d'en distribuer, et voter à l'assemblée générale. Elle ne te donne pas le droit d'exiger un remboursement. Pour récupérer ton argent, tu dois trouver un acheteur.",
+"La valeur totale de l'entreprise en Bourse s'appelle la <strong>capitalisation</strong> : le prix d'une action multiplié par le nombre d'actions. C'est elle qui permet de comparer deux entreprises, pas le prix d'une action seule. Une action à 20 € peut appartenir à une entreprise bien plus grosse qu'une action à 500 €."]},
+{h:"Pourquoi une entreprise entre en Bourse", p:[
+"Une entreprise qui veut grandir a besoin d'argent. Elle peut l'emprunter, et devra alors le rendre avec des intérêts. Elle peut aussi vendre de nouvelles actions : elle n'a rien à rembourser, mais elle partage la propriété et les bénéfices futurs.",
+"La première vente au grand public s'appelle l'<strong>introduction en Bourse</strong> (<em>IPO</em> en anglais). Ce jour-là, une partie de l'argent va à l'entreprise, et parfois une autre aux fondateurs qui vendent leurs propres parts.",
+"Après, l'entreprise ne touche plus rien quand ses actions changent de mains. Si tu achètes une action LVMH ce matin, ton argent va à l'investisseur qui te la vend. L'entreprise garde quand même un intérêt à voir son cours monter : elle pourra vendre de nouvelles actions plus cher, ou s'en servir pour en racheter une autre."]},
+{h:"Gagner et perdre avec une action", img:["zr_euro"], p:[
+"On gagne de deux façons. La <strong>plus-value</strong> : tu revends plus cher que tu n'as acheté. Le <strong>dividende</strong> : l'entreprise verse une partie de son bénéfice à ses actionnaires, en général une ou plusieurs fois par an.",
+"Exemple : tu achètes à 100 €, tu touches 3 € de dividende, puis tu revends à 120 €. Tu as gagné 20 € de plus-value et 3 € de dividende, soit 23 €, avant les frais du courtier et les impôts.",
+"Un dividende n'est pas un cadeau tombé du ciel. Le jour où il est détaché, le cours baisse à peu près du même montant, puisque cet argent a quitté l'entreprise. Un dividende très élevé peut même être un mauvais signe : souvent, c'est le cours qui s'est effondré.",
+"Côté pertes, le pire est connu d'avance : une action peut tomber à <strong>zéro</strong>, si l'entreprise fait faillite. Tant que tu achètes avec ton propre argent, tu ne peux pas perdre plus que ta mise.",
+"Attention aussi à une phrase très répandue : « tant que je n'ai pas vendu, je n'ai pas perdu ». Si ton action est passée de 100 à 70 €, tu as 70 €. Il lui faudra <strong>+43 %</strong>, et non +30 %, pour revenir à 100."]},
+{h:"L'indice : le thermomètre du marché", p:[
+"Un <strong>indice</strong> mesure un groupe d'actions d'un seul coup. Le <strong>CAC 40</strong> suit 40 grandes entreprises cotées à Paris, le <strong>S&P 500</strong> environ 500 grandes entreprises américaines, et le <strong>Nasdaq 100</strong> 100 grandes valeurs non financières du Nasdaq, surtout de la technologie.",
+"La plupart sont pondérés par la <strong>capitalisation</strong> : une entreprise deux fois plus grosse compte deux fois plus. Quelques géants peuvent donc faire monter l'indice pendant que la majorité des autres baisse.",
+"Un niveau d'indice, comme 7 500 ou 6 000 points, ne veut rien dire tout seul. Ce qui compte, c'est sa <strong>variation</strong>. Dire que le CAC 40 prend 75 points n'a de sens que si on sait qu'il était à 7 500 : ça fait 1 %.",
+"Un indice n'est pas non plus l'économie. Les entreprises du CAC 40 vendent dans le monde entier. Leur cours peut monter pendant que la France va mal, et l'inverse."]},
+{h:"L'ETF : acheter tout le panier", img:["zr_spy"], p:[
+"On ne peut pas acheter un indice directement. On achète un <strong>ETF</strong>, aussi appelé <em>tracker</em> : un fonds coté en Bourse qui reproduit un indice et s'achète comme une action.",
+"Son intérêt, c'est la <strong>diversification</strong>. Avec une seule part d'ETF S&P 500, tu es exposé à environ 500 entreprises. Si l'une d'elles fait faillite, tu le sens à peine. Avec une seule action, tu perds tout.",
+"Exemple : tu mets 1 000 €. Sur une seule entreprise qui s'effondre de 80 %, il te reste 200 €. Dans un panier où elle pèse 1 %, sa chute te coûte environ 8 €.",
+"La diversification protège contre l'accident d'une entreprise, <strong>pas contre une baisse générale</strong>. Quand tout le marché recule de 20 %, ton ETF recule de 20 %. Regarde aussi les frais annuels, l'indice exact qui est suivi et la monnaie : un ETF américain dépend aussi du dollar."]},
+{h:"L'obligation : prêter au lieu de posséder", p:[
+"Une <strong>obligation</strong> est un prêt découpé en morceaux. Tu prêtes à un État ou à une entreprise. En échange, tu reçois un intérêt fixe, le <strong>coupon</strong>, puis on te rend la somme à l'<strong>échéance</strong>.",
+"Exemple : 1 000 € prêtés cinq ans à 3 %. Tu reçois 30 € par an pendant cinq ans, puis tes 1 000 €. En tout, 1 150 €, si l'emprunteur ne fait pas défaut.",
+"L'actionnaire est propriétaire, l'obligataire est <strong>créancier</strong>. En cas de faillite, les créanciers passent avant les actionnaires. En contrepartie, si l'entreprise fait dix fois plus de bénéfices, l'obligation rapporte toujours 3 %.",
+"Le point qui surprend tout le monde : <strong>quand les taux montent, le prix des obligations déjà émises baisse</strong>. Si les nouvelles rapportent 4 %, personne ne paiera la tienne plein tarif avec ses 3 %. Tu devras la céder moins cher. Si tu la gardes jusqu'au bout, ça ne change rien à ce qu'on te rembourse.",
+"Enfin, un taux élevé se paie toujours en risque. Si un emprunteur propose 12 % quand un État solide paie 3 %, c'est que le marché doute de revoir son argent."]},
+{h:"Devises, matières premières, cryptos", img:["zr_gold"], p:[
+"Les <strong>devises</strong> (le <em>forex</em>) s'échangent toujours par paires. Si l'euro/dollar vaut 1,10, un euro s'échange contre 1,10 dollar. S'il monte, l'euro se renforce, ou le dollar s'affaiblit : c'est le même mouvement vu des deux côtés.",
+"Les <strong>matières premières</strong>, comme le pétrole, le blé ou le cuivre, dépendent de ce qui est produit, stocké et consommé. Une sécheresse ou une guerre peut les faire bouger en quelques heures. L'<strong>or</strong> est un cas à part : il sert peu à l'industrie et joue un rôle de refuge quand les investisseurs ont peur.",
+"Les <strong>cryptomonnaies</strong>, comme le bitcoin, ne versent ni bénéfice ni intérêt. Leur prix dépend uniquement de ce que le prochain acheteur est prêt à payer, ce qui explique des variations bien plus violentes que sur les grandes actions.",
+"Beaucoup de traders n'achètent pas l'actif lui-même mais un <strong>contrat</strong> qui en suit le prix. Le cours « Produits et brokers » explique ce que tu possèdes vraiment dans ce cas."]},
+{h:"Les horaires, et pourquoi ils comptent", p:[
+"En heure de Paris, la Bourse de Paris est ouverte de 9 h à 17 h 30, du lundi au vendredi. New York ouvre en général de 15 h 30 à 22 h. Pendant quelques semaines par an, les changements d'heure sont décalés et New York ouvre à 14 h 30.",
+"Le moment le plus actif est souvent la fin d'après-midi, quand l'Europe et les États-Unis sont ouverts en même temps. La première demi-heure est elle aussi très agitée : elle digère toutes les nouvelles de la nuit.",
+"Les devises tournent jour et nuit, du dimanche soir au vendredi soir. Les cryptos ne ferment jamais. Mais ouvert ne veut pas dire actif : à 3 h du matin, il y a moins de monde en face, et un ordre peut être exécuté à un moins bon prix."]},
+{h:"Investir ou trader", p:[
+"<strong>Investir</strong>, c'est acheter une part d'entreprise ou un panier et le garder des années, en comptant sur les bénéfices futurs. <strong>Trader</strong>, c'est chercher à profiter d'un mouvement de prix, sur quelques minutes, quelques jours ou quelques semaines.",
+"Ce sont deux métiers différents. Le temps aide l'investisseur, qui peut laisser passer une mauvaise année. Il n'aide pas le trader : une mauvaise idée gardée trop longtemps devient juste une grosse perte.",
+"Le piège classique consiste à passer de l'un à l'autre sans le dire : acheter pour deux heures, perdre, puis décider que « finalement, c'est un investissement à long terme ». Décide avant d'entrer, et n'en change pas parce que tu perds."]},
+{h:"Erreurs fréquentes de débutant", p:[
+"<strong>Croire qu'une action à 5 € est « moins chère » qu'une action à 500 €.</strong> Le prix d'une part ne dit rien sans le nombre de parts. Compare les capitalisations.",
+"<strong>Acheter parce que ça a déjà beaucoup monté.</strong> Le gain que tu vois sur le graphique, c'est celui des autres.",
+"<strong>Mettre de l'argent dont tu as besoin bientôt.</strong> Si tu dois vendre à une date précise pour payer ton loyer, c'est le marché qui choisit ton prix.",
+"<strong>Confondre une bonne entreprise et une bonne affaire.</strong> Une entreprise excellente, payée trop cher, peut être un mauvais placement pendant des années."]},
+{h:"À retenir", p:[
+"Un prix est un accord entre un acheteur et un vendeur. Il monte quand les acheteurs sont plus pressés.",
+"Une action est une part de propriété, une obligation est un prêt.",
+"Un indice mesure un groupe d'entreprises, un ETF permet de l'acheter.",
+"Diversifier protège d'une faillite, pas d'une baisse de tout le marché.",
+"Quand les taux montent, les obligations déjà émises perdent de la valeur.",
+"Sans emprunt, on peut perdre toute sa mise, jamais davantage."]}
+]},
+longshort:{title:"Long, short et premier trade", intro:"Parier sur la hausse, parier sur la baisse, comprendre ce que le levier fait à ton argent, lire une bougie et préparer un trade du début à la fin. Après ce cours, tu peux ouvrir le Terminal en sachant ce que tu fais.", sections:[
+{h:"Être long : gagner quand ça monte", p:[
+"Être <strong>long</strong>, c'est avoir acheté : tu gagnes si le prix monte, tu perds s'il baisse. Le mot n'a rien à voir avec la durée. On peut être long pendant trois minutes.",
+"Le calcul est direct : <strong>gain = (prix de sortie − prix d'entrée) × quantité</strong>.",
+"Exemple : tu achètes 10 unités à 100 $. À 106 $, tu gagnes 6 × 10 = 60 $. À 97 $, tu perds 3 × 10 = 30 $.",
+"Ta perte a un plancher : un prix d'action ne descend pas sous zéro. Sans levier, tu peux donc perdre toute ta mise, mais pas plus."]},
+{h:"Être short : gagner quand ça baisse", img:["ls_down"], p:[
+"Être <strong>short</strong>, c'est vendre d'abord et racheter ensuite. Tu gagnes si le prix a baissé entre les deux. L'ordre est inversé, mais la logique reste la même : acheter bas, vendre haut.",
+"Sur les actions, le vendeur à découvert <strong>emprunte</strong> d'abord les titres. Il les vend, attend, les rachète, puis les rend. Il paie un coût d'emprunt pendant tout ce temps, et doit aussi rembourser les dividendes versés entre-temps.",
+"Exemple : tu empruntes une action et tu la vends 100 $. Le prix tombe à 80 $, tu la rachètes et tu la rends. Il te reste 20 $, moins le coût de l'emprunt. Si le prix était monté à 130 $, tu aurais perdu 30 $.",
+"Avec des contrats comme les futures, les perpétuels ou les CFD, tu n'empruntes rien toi-même. Sur le Terminal de Paper Tape, tu choisis Short et ton gain suit la baisse."]},
+{h:"Pourquoi un short est plus dangereux", p:[
+"Un prix ne peut pas baisser de plus de 100 %, mais il peut monter de 200, 500 ou 1 000 %. Le gain maximal d'un short est donc limité, alors que sa perte <strong>n'a pas de plafond</strong>.",
+"Il y a pire : quand le prix monte, les vendeurs à découvert perdent, et beaucoup rachètent pour arrêter les frais. Ces rachats font encore monter le prix, ce qui en force d'autres à racheter. C'est le <strong>short squeeze</strong>.",
+"Exemple réel : l'action GameStop valait moins de 20 $ début janvier 2021. Elle a touché 483 $ en séance le 28 janvier. Un vendeur à découvert entré à 20 $ et resté sans stop perdait alors plus de vingt fois sa mise de départ.",
+"Conclusion pratique : un short sans stop loss n'est pas un pari audacieux, c'est une position dont tu ne connais pas la perte maximale."]},
+{h:"Le levier : piloter plus que sa mise", img:["ls_crash"], p:[
+"Le <strong>levier</strong> permet de contrôler une position plus grosse que l'argent bloqué. Ce que tu bloques s'appelle la <strong>marge</strong>. La taille réelle de la position s'appelle le <strong>notionnel</strong>.",
+"Exemple : 100 $ de marge avec un levier de 10 donnent 1 000 $ de notionnel. Si le prix bouge de 2 %, la position bouge de 20 $, soit <strong>20 % de ta marge</strong>. Ça marche dans les deux sens.",
+"Quand la perte a presque mangé la marge, la plateforme ferme la position d'office : c'est la <strong>liquidation</strong>. Pour l'estimer, divise 100 par le levier. À x10, il suffit d'un peu moins de 10 % contre toi. À x50, un peu moins de 2 %. À x100, moins de 1 %, ce que le bitcoin peut faire en quelques minutes.",
+"En Europe, le régulateur limite le levier des particuliers sur les CFD : 30 pour les grandes devises, 20 pour l'or et les grands indices, 5 pour les actions, 2 pour les cryptos. Les plateformes doivent aussi afficher la part de leurs clients particuliers qui y perdent de l'argent. Lis ce chiffre avant d'ouvrir un compte : il fait réfléchir."]},
+{h:"Lire une bougie", img:["pa_anatomy"], p:[
+"Une <strong>bougie</strong> résume une période que tu choisis : une minute, une heure, un jour. Elle donne quatre prix : l'ouverture, la clôture, le plus haut et le plus bas.",
+"Le <strong>corps</strong> relie l'ouverture à la clôture. Vert, le prix a fini plus haut qu'il n'a commencé. Rouge, plus bas. Les <strong>mèches</strong>, ces traits fins, montrent jusqu'où le prix est allé avant de revenir.",
+"Exemple : ouverture à 100, plus bas à 94, plus haut à 102, clôture à 101. La bougie est verte avec un tout petit corps et une longue mèche en bas. Les vendeurs ont fait tomber le prix de 6, puis les acheteurs ont tout repris. Le corps seul ne raconte pas cette histoire.",
+"L'échelle change tout. Le même marché peut baisser sur le graphique 5 minutes et monter sur le journalier. Regarde toujours une échelle plus grande avant de décider, et attends la <strong>clôture</strong> de la bougie : tant qu'elle n'est pas finie, elle peut encore changer de forme."]},
+{h:"Les trois ordres à connaître", p:[
+"L'<strong>ordre au marché</strong> s'exécute tout de suite, au meilleur prix disponible. Tu es sûr d'entrer, pas du prix exact.",
+"L'<strong>ordre limite</strong> attend ton prix. Tu es sûr du prix, pas d'être servi : si le marché n'y vient pas, il ne se passe rien.",
+"L'<strong>ordre stop</strong> dort jusqu'à ce qu'un niveau soit touché, puis il part. On s'en sert surtout pour sortir : c'est le <strong>stop loss</strong>. Son inverse, le <strong>take profit</strong>, ferme la position quand l'objectif est atteint.",
+"Le cours « Exécution et risque » va plus loin : slippage, stop-limit, trailing stop et frais."]},
+{h:"Préparer un trade, étape par étape", img:["ls_plan"], p:[
+"<strong>1. Une raison.</strong> Une phrase que quelqu'un d'autre peut comprendre : « le prix a rebondi deux fois sur ce niveau et vient d'y revenir ». Si tu n'arrives pas à l'écrire, il n'y a pas de trade.",
+"<strong>2. Le stop.</strong> L'endroit où ton idée devient fausse. Ici, juste sous le niveau. Il se choisit avant l'entrée, et il ne recule jamais.",
+"<strong>3. L'objectif.</strong> Un endroit logique où le prix risque de s'arrêter, comme le dernier plus haut.",
+"<strong>4. Le ratio.</strong> Ce que tu vises, divisé par ce que tu risques. Exemple : entrée à 100 $, stop à 98 $, objectif à 106 $. Tu risques 2 $ pour en viser 6 : le ratio est de 3.",
+"<strong>5. La taille.</strong> Elle vient en dernier, une fois le stop connu. C'est la section suivante."]},
+{h:"Le ratio et le taux de réussite", p:[
+"Avec un ratio de 3, tu peux te tromper souvent. Sur 10 trades, 3 gagnants rapportent 3 × 6 = 18 $, et 7 perdants coûtent 7 × 2 = 14 $. Tu gagnes 4 $ en ayant tort <strong>sept fois sur dix</strong>.",
+"Le seuil se calcule vite : <strong>1 ÷ (1 + ratio)</strong>. Avec un ratio de 1, il faut avoir raison plus d'une fois sur deux. Avec un ratio de 2, plus d'une fois sur trois. Avec un ratio de 3, plus d'une fois sur quatre. Les frais relèvent un peu ces seuils.",
+"À l'inverse, on peut gagner 80 % du temps et perdre de l'argent. Exemple : 8 trades à +10 $ et 2 trades à −50 $ donnent −20 $. C'est ce qui arrive quand on coupe vite ses gains et qu'on laisse courir ses pertes."]},
+{h:"Choisir sa taille de position", img:["ls_calc"], p:[
+"La taille décide de ce que tu perds quand tu as tort. Commence par un montant acceptable, souvent autour de <strong>1 % du compte</strong>, puis applique : <strong>quantité = risque ÷ distance du stop</strong>.",
+"Exemple : un compte de 1 000 $, 1 % de risque, soit 10 $. L'entrée est à 100 $ et le stop à 98 $. La distance est de 2 $, donc tu prends 10 ÷ 2 = <strong>5 unités</strong>. Si le stop est touché, tu perds 10 $, pas un tiers de ton compte.",
+"Un stop plus éloigné demande une taille plus petite. Avec un stop à 95 $, la distance passe à 5 $ et la quantité à 2 unités. Le risque reste de 10 $.",
+"Pourquoi si peu ? Parce que les séries de pertes arrivent à tout le monde. Après dix pertes de suite à 1 %, il te reste environ 90 % du compte. À 20 % par trade, il en reste 11 %, et il faut ensuite multiplier ton argent par neuf pour revenir au départ."]},
+{h:"Après le trade : noter", p:[
+"Un trade fini n'est utile que si tu en gardes une trace. Note la raison d'entrée, les trois prix, la taille, le résultat, et une phrase sur ce que tu as respecté ou non.",
+"Juge ta <strong>décision</strong>, pas seulement le résultat. Un trade bien préparé peut perdre, et un trade absurde peut gagner. Si tu ne regardes que l'argent, tu apprendras à répéter les absurdes.",
+"Attends d'avoir plusieurs dizaines de trades avant de conclure qu'une méthode marche. Sur cinq trades, la chance suffit à tout expliquer."]},
+{h:"Erreurs fréquentes de débutant", p:[
+"<strong>Reculer son stop</strong> pour « laisser une chance » au trade. L'idée est fausse, la perte grandit, et c'est tout.",
+"<strong>Choisir le levier en premier.</strong> On décide du risque, puis du stop, puis de la taille. Le levier n'est que le moyen de financer cette taille.",
+"<strong>Se refaire.</strong> Doubler la mise après une perte transforme une petite erreur en grosse. Si tu es énervé, ferme l'écran.",
+"<strong>Shorter parce que « ça a trop monté ».</strong> Un prix trop haut peut monter encore longtemps. Attends un signe que ça s'arrête."]},
+{h:"À retenir", p:[
+"Long : tu gagnes si ça monte. Short : tu gagnes si ça baisse.",
+"La perte d'un long sans levier s'arrête à ta mise, celle d'un short n'a pas de plafond.",
+"Levier x10 : 1 % de mouvement fait 10 % de ta marge, dans les deux sens.",
+"Dans l'ordre : raison, stop, objectif, ratio, puis taille.",
+"Quantité = risque accepté ÷ distance du stop.",
+"Entraîne-toi d'abord avec de l'argent fictif : ici, les prix sont vrais."]}
+]}};
+// Photos (Unsplash, licence libre), chargées à la bonne taille depuis leur site.
+const KN_PH = {zero:"1602536422477-f56ba7493ca6", longshort:"1642543348745-03b1219733d9", general:"1614028674026-a65e31bfd27c", price_action:"1611974789855-9c2a0a7236a3", order_flow:"1640459958548-56c1c6717a40", supply_demand:"1773266110858-acb9b6c43b15", fundamentals:"1579532537598-459ecdaf39cc", execution:"1768055104929-cf2317674a80", products:"1486406146926-c627a92ad1ab", options:"1645226880663-81561dcab0ae"};
+// Autre photo du même sujet pour la grande bannière, pour ne pas voir deux fois la même.
+const KN_PH2 = {zero:"1770461846516-b7e5993a8e4f", longshort:"1689732888407-310424e3a372", general:"1742076553114-cfd4f27de46f", price_action:"1589560989620-61bf48e97abb", order_flow:"1691643158804-d3f02eb456a3", supply_demand:"1560221328-12fe60f83ab8", fundamentals:"1618044733300-9472054094ee", execution:"1767424412548-1a1ac7f4b9bc", products:"1761233138997-44d9b002a08f", options:"1649003515353-c58a239cf662"};
+const KN_FOCUS = {longshort:"&crop=focalpoint&fp-x=.5&fp-y=.98&fp-z=1.3", zero:"&crop=focalpoint&fp-x=.5&fp-y=.71&fp-z=1.18"};
+const knPhoto = (id, w, h, alt)=>{ const i = (alt && KN_PH2[id]) || KN_PH[id]; return i ? "https://images.unsplash.com/photo-"+i+"?w="+w+"&h="+h+"&fit=crop&q=72&auto=format"+(alt ? "" : KN_FOCUS[id]||"") : KNOWLEDGE_SHOTS[id]||""; };
+Object.keys(KN_PH).forEach(id=>{ KNOWLEDGE_SHOTS[id] = knPhoto(id, 1000, 600); });
+[["zr_wall", "1761233138981-50a88922c852", "new-york-stock-exchange-building-facade-with-columns-1QSXCd0LHVs", "Maxim Klimashin", "Façade de la Bourse de New York", "La Bourse de New York, sur Wall Street. L'essentiel des échanges se fait aujourd'hui sur des serveurs, loin de ces colonnes."],
+ ["zr_news", "1618044733300-9472054094ee", "financial-newspaper-with-stock-chart-XrIfY_4cK1w", "Markus Spiske", "Page de journal financier avec le graphique d'une action", "Le cours d'une action, dans les pages d'un journal financier. Chaque point est un prix sur lequel un acheteur et un vendeur se sont mis d'accord."],
+ ["zr_euro", "1776542438036-d5cbda3bac43", "a-close-up-of-assorted-euro-banknotes-ORy-C_iPZXo", "Maxim Hopman", "Billets en euros", "Plus-value et dividende : les deux façons d'être payé quand on possède une action."],
+ ["zr_spy", "1648275913341-7973ae7bc9b3", "stock-market-ticker-with-green-trend-lmV3gJSAgbo", "Tyler Prahm", "Panneau lumineux affichant le cours du SPY", "SPY est un ETF qui suit le S&P 500. Une seule part, et tu es exposé à environ 500 entreprises américaines."],
+ ["zr_gold", "1762463176312-1757d5125c85", "gold-bars-stacked-on-a-dark-surface-j980acjBHtY", "Scottsdale Mint", "Lingots d'or empilés", "L'or ne verse ni intérêt ni dividende. On l'achète surtout pour se protéger."],
+ ["ls_down", "1745509267699-1b1db256601e", "stock-market-chart-shows-a-declining-trend-RxbkUG80Rag", "Arturo Añez", "Graphique en bougies avec une forte baisse", "Une chute, puis une stabilisation. Celui qui était short au début du mouvement a gagné pendant que les acheteurs perdaient."],
+ ["ls_crash", "1689732888407-310424e3a372", "candlestick-stock-chart-on-dark-screen-VLpWpv3oDB4", "Austin Hervias", "Graphique montrant une chute brutale du prix", "Quelques bougies suffisent. Avec un gros levier, une chute comme celle-ci ferme la position bien avant le rebond."],
+ ["ls_plan", "1767424412548-1a1ac7f4b9bc", "trading-charts-displayed-on-multiple-screens-and-tablet-vKNRKjSNbTo", "Jakub Żerdzicki", "Graphiques de trading sur une tablette et un écran", "Entrée, stop et objectif se placent sur le graphique avant de cliquer, pas après."],
+ ["ls_calc", "1707761918029-1295034aa31e", "smartphone-calculator-on-desk-with-financial-charts-behind-ip7GFn5JqX8", "Jakub Żerdzicki", "Calculatrice posée devant des écrans de cotation", "Une division suffit : ce que tu acceptes de perdre, divisé par la distance du stop."]
+].forEach(a=>{ COURSE_IMAGES[a[0]] = {url:"https://images.unsplash.com/photo-"+a[1]+"?w=1100&h=560&fit=crop&q=72&auto=format", page:"https://unsplash.com/photos/"+a[2], credit:a[3]+" / Unsplash", alt:a[4], cap:a[5], kind:"photo"}; });
+["longshort", "zero"].forEach(id=>{ const T = KF_TXT[id]; KNOWLEDGE.unshift({id, title:T.title, intro:T.intro, _film:true, sections:T.sections}); });
+DECK_META.zero = {icon:"🌱", color:"#4fa8ff"}; DECK_META.longshort = {icon:"🧭", color:"#ff7eb6"};
+// Espaces insécables dans un texte qui contient déjà des balises.
+const knNb = t=>t.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/ ([$€?!%:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+// Le parcours : quatre étapes, dans l'ordre où on conseille de les suivre.
+const KN_PATH = [
+  ["Débuter", "Les mots, les paris et les règles de base. Aucune connaissance demandée.", ["zero", "longshort", "general"]],
+  ["Lire le marché", "Ce que racontent le graphique, le carnet d'ordres et l'actualité.", ["price_action", "order_flow", "supply_demand", "fundamentals"]],
+  ["Passer à l'action", "Placer un ordre, limiter la casse, choisir son produit et son broker.", ["execution", "products"]],
+  ["Aller plus loin", "Un niveau au-dessus, quand le reste est acquis.", ["options"]]
+];
+const KN_LINE = {zero:"Action, indice, ETF, obligation : les mots des infos, enfin clairs.", longshort:"Parier sur la hausse ou la baisse, sans tout perdre.", general:"Carnet d'ordres, levier, risque, premiers dérivés.", price_action:"Lire un graphique nu, sans aucun indicateur.", order_flow:"Footprint, delta, liquidité : voir qui agit vraiment.", supply_demand:"Ordres patients contre ordres pressés.", fundamentals:"Taux, inflation, annonces : pourquoi ça bouge.", execution:"Les ordres, le stop et la taille de position.", products:"CFD, futures, perpétuels, et ce que fait ton broker.", options:"Grecques, volatilité et stratégies."};
+const knRank = id=>{ const i = KN_PATH.flatMap(p=>p[2]).indexOf(id); return i<0 ? 99 : i; };
+KNOWLEDGE.sort((a, b)=>knRank(a.id)-knRank(b.id));
+function knTile(k, big){
+  const pg = courseProgress(k), deck = pg.deck, meta = deckMeta(k.id), st = knStatus(pg), pr = deck && deckProgress(deck), pct = ((pg.read ? 1/3 : 0)+(pg.total ? pg.quizPct*2/3 : pg.read ? 2/3 : 0))*100, all = pg.total && pg.solved>=pg.total;
+  return '<article class="kc is-'+st+(big ? ' is-big' : '')+'" style="--c:'+meta.color+';--p:'+pct.toFixed(0)+'%"><img src="'+knPhoto(k.id, big ? 1400 : 900, big ? 620 : 560)+'" alt="" loading="lazy" onerror="this.remove()">'+
+    '<button type="button" class="kc-go" data-review="'+k.id+'" aria-label="'+(pg.read ? "Relire" : "Ouvrir")+' le cours : '+escapeHtml(k.title)+'"></button>'+
+    (st==="new" ? '' : '<span class="kc-s">'+(st==="done" ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Terminé' : 'En cours')+'</span>')+
+    '<div class="kc-t"><h3>'+escapeHtml(k.title)+'</h3><p>'+escapeHtml(KN_LINE[k.id] || (deck ? deck.intro : k.intro))+'</p><div class="kc-f"><span>'+courseReadMinutes(k)+' min</span>'+
+      (deck ? '<span>'+(pg.solved ? pg.solved+' sur '+pg.total+' au quiz' : pg.total+' questions')+'</span><button type="button" data-play="'+k.id+'">'+(pr.inProgress ? "Reprendre le quiz" : all ? "Refaire le quiz" : pg.solved ? "Finir le quiz" : "Faire le quiz")+'</button>' : '')+'</div></div><i class="kc-b" aria-hidden="true"></i></article>';
+}
+function renderQuizDeckList(){
+  if (!edbContentGate(renderQuizDeckList)) return;
+  knLayout("home"); currentDeck = null; quizScreenActive = false;
+  const card = document.getElementById("quiz-card"), P = KNOWLEDGE.map(courseProgress), nDone = P.filter(p=>p.done).length, sv = P.reduce((a, p)=>a+p.solved, 0), tot = P.reduce((a, p)=>a+p.total, 0), step = knNextStep(), k = step ? step.k : KNOWLEDGE[0], fresh = !P.some(p=>p.read || p.solved);
+  const seg = KN_PATH.map(s=>'<span style="flex:'+s[2].length+'">'+s[2].map(id=>{ const i = knCourseIndex(id); if (i<0) return ''; const p = P[i]; return '<i style="--p:'+Math.round(((p.read ? 1/3 : 0)+(p.total ? p.quizPct*2/3 : p.read ? 2/3 : 0))*100)+'%"></i>'; }).join("")+'</span>').join("");
+  const known = KN_PATH.flatMap(s=>s[2]), rest = KNOWLEDGE.filter(x=>!known.includes(x.id)).map(x=>x.id), path = rest.length ? KN_PATH.concat([["En plus", "Les autres cours de l'association.", rest]]) : KN_PATH;
+  card.innerHTML = '<section class="kh" style="--c:'+deckMeta(k.id).color+'"><img src="'+knPhoto(k.id, 1800, 800, true)+'" alt="" onerror="this.remove()"><div class="kh-m"><p>'+(!step ? "Tu as tout terminé" : fresh ? "Commence par ici" : "La suite pour toi")+'</p><h1>'+escapeHtml(step ? k.title : "Bravo.")+'</h1><span>'+escapeHtml(step ? KN_LINE[k.id]||k.intro : "Tous les cours sont lus et tous les quiz réussis. Tu peux relire ce que tu veux.")+'</span>'+
+      (step ? '<button type="button" class="btn-primary" id="kn-next">'+(step.kind==="resume" ? "Reprendre le quiz" : step.kind==="quiz" ? "Finir le quiz" : "Commencer le cours")+'</button>' : '')+'</div>'+
+      '<div class="kh-p"><div class="kh-g" aria-hidden="true">'+seg+'</div><dl><div><dd>'+nDone+'<small> sur '+KNOWLEDGE.length+'</small></dd><dt>cours terminés</dt></div><div><dd>'+sv+'<small> sur '+tot+'</small></dd><dt>questions réussies</dt></div><div><dd>'+fmtMoney(quizGrandTotal())+'</dd><dt>gagnés aux quiz</dt></div></dl></div></section>'+
+    path.map((s, i)=>{ const L = s[2].map(id=>KNOWLEDGE.find(x=>x.id===id)).filter(Boolean); if (!L.length) return ''; const d = L.filter(x=>courseProgress(x).done).length; return '<section class="ks"><header><h2>'+s[0]+'</h2><p>'+s[1]+'</p><span>'+(d===L.length ? "Étape terminée" : d ? d+" sur "+L.length+" terminé"+(d>1 ? "s" : "") : L.length+" cours")+'</span></header><div class="ks-g">'+L.map((x, j)=>knTile(x, L.length%2===1 && j===0)).join("")+'</div></section>'; }).join("")+
+    '<p class="ks-c">Photos Unsplash : Chenyu Guan, David Vives, Kelly Sikkema, Tech Daily, Vital, Maxim Hopman, Aedrian Salazar, Daniel, Annie Spratt, Markus Spiske, Jakub Żerdzicki, Sean Pollock, Maxim Klimashin, Adam Śmigielski, Austin Hervias, Vladislav Maslow, Yashowardhan Singh, Nicholas Cappello, Tötös Ádám.</p>';
+  const nx = document.getElementById("kn-next"); if (nx) nx.addEventListener("click", ()=>knRunNextStep(step));
+  card.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click", ()=>{ const x = KNOWLEDGE.find(y=>y.id===b.dataset.review); if (x) renderLearnDoc(x); }));
+  card.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click", ()=>{ const x = QUIZ_DECKS.find(y=>y.id===b.dataset.play); if (x) renderQuizIntro(x); }));
+}
 
 // ---- Easter egg (v4370) : un clic sur le logo, et il imprime une vraie bande de téléscripteur. Cinq clics de suite : la parade. ----
 const EGG = {cv:null, g:null, W:0, H:0, T:[], F:[], raf:0, hits:[], ac:null, last:0};
@@ -28356,18 +28447,7 @@ function renderLearnDoc(k){
     '<div class="kn-course-page" style="--c:'+meta.color+';">'+
       '<div class="kn-readbar" aria-hidden="true"><i id="kn-readbar-fill"></i></div>'+
       '<nav class="kn-crumbs"><button type="button" id="learn-back">← Connaissances</button><span>/</span><b>'+escapeHtml(k.title)+'</b></nav>'+
-      '<header class="kn-course-hero">'+
-        '<div class="kn-course-hero-main">'+
-          '<span class="kn-kicker">Cours '+knNum(ki)+' / '+knNum(KNOWLEDGE.length-1)+'</span>'+
-          '<h1><span class="kn-course-ico">'+meta.icon+'</span>'+escapeHtml(k.title)+'</h1>'+
-          '<p class="kn-course-intro">'+escapeHtml(k.intro)+'</p>'+
-          '<div class="kn-course-pills">'+
-            '<span>📖 '+k.sections.length+' sections</span><span>⏱ ≈ '+courseReadMinutes(k)+' min de lecture</span>'+
-            (deck ? '<span>❓ '+deck.questions.length+' questions de quiz</span>' : '')+
-            (pg.done ? '<span class="ok">✓ Cours terminé</span>' : '')+
-          '</div>'+(KF[k.id] ? '<button type="button" class="kn-anim">Voir le cours animé</button>' : '')+
-        '</div>'+
-        (shot ? '<div class="kn-course-hero-media"><img src="'+shot+'" alt="'+escapeHtml(k.title)+'"></div>' : '')+
+      '<header class="kl-h"><img src="'+knPhoto(k.id, 1800, 760, true)+'" alt="" onerror="this.remove()"><div><h1>'+escapeHtml(k.title)+'</h1><p>'+escapeHtml(k.intro)+'</p><small>'+k.sections.length+' chapitres, '+courseReadMinutes(k)+' min de lecture'+(deck ? ', '+deck.questions.length+' questions au quiz' : '')+(pg.done ? '. Cours terminé.' : '')+'</small><div class="kl-a">'+(KF[k.id] ? '<button type="button" class="kn-anim">Voir le cours animé</button>' : '')+(deck ? '<button type="button" data-kn-quiz>'+(deckProgress(deck).inProgress ? 'Reprendre le quiz' : 'Faire le quiz')+'</button>' : '')+'</div></div>'+
       '</header>'+
       '<details class="kn-toc-mobile"><summary>Sommaire · '+k.sections.length+' sections</summary><ol>'+
         k.sections.map((s,i)=>'<li><a href="#kn-sec-'+i+'" data-kn-sec="'+i+'"><span>'+knNum(i)+'</span>'+escapeHtml(s.h)+'</a></li>').join("")+
@@ -28380,11 +28460,11 @@ function renderLearnDoc(k){
         '<article class="kn-article" id="kn-article">'+
           learnDiagram(k.id)+
           k.sections.map((s,i)=>
-            '<section class="kn-sec" id="kn-sec-'+i+'" data-kn-idx="'+i+'">'+
+            '<section class="kn-sec'+(/retenir/i.test(s.h) ? ' is-key' : '')+'" id="kn-sec-'+i+'" data-kn-idx="'+i+'">'+
               '<h2><span class="kn-sec-num">'+knNum(i)+'</span>'+escapeHtml(s.h)+'</h2>'+
               (s.svg && typeof ofSectionDiagram==="function" ? ofSectionDiagram(s.svg) : '')+
               (s.img ? courseSectionImages(s.img) : '')+
-              (s.p||[]).map(par=>'<p>'+par+'</p>').join("")+
+              (s.p||[]).map(par=>'<p'+(/^(<[^>]+>)?(Exemple|Application)/.test(par) ? ' class="kn-ex"' : '')+'>'+knNb(par)+'</p>').join("")+
             '</section>'
           ).join("")+
           '<div class="kn-course-end">'+
