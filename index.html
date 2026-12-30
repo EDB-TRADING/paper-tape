@@ -13,7 +13,7 @@
 <meta name="copyright" content="© 2026 École de la Bourse (EDB). Tous droits réservés.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Numéro de version : à changer à chaque mise en ligne (le site compare le sien à celui en ligne et propose de recharger). -->
-<meta name="pt-build" content="4561">
+<meta name="pt-build" content="4570">
 <script>
 /* Multi-graphiques : cette page est-elle un graphique seul dans une iframe ?
    Si oui, ses réglages de graphique (indicateurs, bougies, unité de temps,
@@ -2093,68 +2093,25 @@
   @media (max-width:720px){ .beginner-btn span{display:none;} .beginner-btn{padding:0;width:34px;height:34px;} }
   .easy-term{display:none;}
   html.pt-beginner #view-terminal .terminal-grid{display:none;}
-  html.pt-beginner .easy-term{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:14px;align-items:start;}
-  @media (max-width:1180px){ html.pt-beginner .easy-term{grid-template-columns:minmax(0,1fr) 320px;} html.pt-beginner .easy-list{grid-column:1 / -1;order:3;} }
-  @media (max-width:820px){ html.pt-beginner .easy-term{grid-template-columns:1fr;} .easy-chart{order:1;} .easy-side{order:2;} }
-  .easy-h{font-size:14px;margin:0 0 10px;}
-  .easy-h2{margin-top:16px;}
-  .easy-list,.easy-trade,.easy-pos{padding:14px;}
-  .easy-search{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:13px;margin-bottom:8px;}
-  .easy-rows{display:flex;flex-direction:column;gap:4px;max-height:640px;overflow-y:auto;}
-  @media (max-width:1180px){ .easy-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-height:320px;} }
-  .easy-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;width:100%;}
-  .easy-row:hover{background:var(--panel-2);}
-  .easy-row.on{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 9%, transparent);}
-  .easy-row .easy-ic{width:28px;height:28px;font-size:14px;}
-  .easy-row b{display:block;font-size:13px;}
-  .easy-row small{display:block;font-size:11px;color:var(--text-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .easy-row .r{margin-left:auto;text-align:right;flex:none;}
-  .easy-row .r b{font-family:var(--mono);font-size:12px;font-weight:600;}
-  .easy-row .r small{font-weight:700;}
-  .easy-ic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;background:color-mix(in srgb, var(--c, var(--accent)) 18%, transparent);color:var(--c, var(--accent));font-weight:700;}
   .easy-up-t{color:var(--long) !important;} .easy-dn-t{color:var(--short) !important;}
-  .easy-asset{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-  .easy-asset .easy-ic{width:38px;height:38px;font-size:18px;}
-  .easy-asset b{display:block;font-size:16px;}
-  .easy-asset small{font-size:12px;font-weight:700;}
-  .easy-price{margin-left:auto;font-family:var(--mono);font-size:20px;font-weight:700;}
-  .easy-cash{display:flex;justify-content:space-between;font-size:13px;color:var(--text-dim);padding:9px 11px;border-radius:10px;background:var(--panel-2);margin-bottom:14px;}
-  .easy-cash b{color:var(--text);font-family:var(--mono);}
-  .easy-lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
-  .easy-amt-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:var(--bg);}
-  .easy-amt-row input{flex:1;min-width:0;border:0;background:none;color:var(--text);font-family:var(--mono);font-size:20px;font-weight:700;padding:10px 0;outline:none;}
-  .easy-amt-row span{color:var(--text-dim);font-weight:700;}
-  .easy-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px;}
-  .easy-chips button{padding:7px 0;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text-dim);font:inherit;font-size:12px;font-weight:600;cursor:pointer;}
-  .easy-chips button.on{border-color:var(--accent);color:var(--accent);}
-  .easy-go{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .easy-go button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;border-radius:12px;border:0;cursor:pointer;font:inherit;color:#fff;}
-  .easy-go b{font-size:15px;} .easy-go small{font-size:11px;opacity:.85;}
-  .easy-up{background:var(--long);} .easy-down{background:var(--short);}
-  .easy-go button:hover{filter:brightness(1.08);} .easy-go button:disabled{opacity:.5;cursor:not-allowed;}
-  .easy-prot{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-dim);margin-top:12px;cursor:pointer;}
-  .easy-msg{font-size:12.5px;min-height:16px;margin-top:8px;color:var(--warn, #f2b33d);}
-  .easy-msg.ok{color:var(--long);}
-  .easy-p{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border-soft, var(--border));}
-  .easy-p:first-child{border-top:0;}
-  .easy-p .l{flex:1;min-width:0;}
-  .easy-p .l b{display:block;font-size:13px;}
-  .easy-p .l small{display:block;font-size:11.5px;color:var(--text-faint);}
-  .easy-p .pnl{font-family:var(--mono);font-weight:700;font-size:13px;text-align:right;white-space:nowrap;}
-  .easy-p .pnl small{display:block;font-size:11px;}
-  .easy-close{padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:none;}
-  .easy-close:hover{border-color:var(--accent);color:var(--accent);}
-  .easy-empty{font-size:12.5px;color:var(--text-faint);padding:6px 0;}
-  /* Graphique déplacé dans le terminal facile : place fixe, outils avancés masqués. */
-  #easy-chart-slot > .widget{position:relative !important;left:auto !important;top:auto !important;width:auto !important;z-index:auto !important;margin:0 !important;}
-  #easy-chart-slot > .widget > .widget-head, #easy-chart-slot .wz-grip, #easy-chart-slot .chart-qt, #easy-chart-slot #chart-zoom-seg, #easy-chart-slot #candle-theme-seg,
-  #easy-chart-slot #chart-draw-seg, #easy-chart-slot #chart-ind, #easy-chart-slot #chart-source-seg, #easy-chart-slot .src-chip,
-  #easy-chart-slot #tf-seg [data-tf="1m"], #easy-chart-slot #tf-seg [data-tf="30m"], #easy-chart-slot #tf-seg [data-tf="4h"], #easy-chart-slot #tf-seg [data-tf="1w"],
-  #easy-chart-slot #tf-seg > :not([data-tf]){display:none !important;}
-  #easy-chart-slot > .widget > .widget-body{height:auto !important;max-height:none !important;overflow:visible !important;}
-  #easy-chart-slot #chart-svg, #easy-chart-slot #tv-chart-wrap{height:min(560px, 62vh) !important;}
-  html.pt-beginner #widget-panel-btn{display:none !important;}
-  @media (max-width:820px){ #easy-chart-slot #chart-svg, #easy-chart-slot #tv-chart-wrap{height:340px !important;} }
+  /* Terminal débutant (v4570) : tout tient dans l'écran, trois zones séparées par un filet. */
+  html.pt-beginner .easy-term{display:grid;grid-template-columns:248px minmax(0,1fr) 340px;height:calc(100dvh - var(--topbar-h,64px) - 56px);min-height:600px;margin-top:-8px;font-family:var(--sans);color:var(--text);font-variant-numeric:tabular-nums;} .easy-term :is(h2,h3,p,dl,dd){margin:0;} .easy-term button{font-family:var(--sans);} .easy-term :is(button,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .ez-l{display:flex;flex-direction:column;min-height:0;padding-right:18px;border-right:1px solid var(--border-soft);} .ez-q{flex:none;width:100%;height:44px;box-sizing:border-box;margin:0 0 10px;padding:0 14px;border:0;border-radius:12px;background:var(--panel-2);color:var(--text);font:500 15px var(--sans);} .ez-rows{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-right:-10px;padding-right:10px;}
+  .ez-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:1px 11px;width:100%;min-height:58px;padding:8px 10px;border:0;border-radius:12px;background:none;color:var(--text);text-align:left;cursor:pointer;} .ez-row:hover{background:var(--panel-2);} .ez-row.on{background:color-mix(in srgb,var(--accent) 15%,transparent);} .ez-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--c,var(--accent)) 20%,transparent);color:var(--c,var(--accent));font-size:16px;font-weight:700;} .ez-row .ez-ic{grid-row:1 / 3;} .ez-row b{font-size:15px;font-weight:640;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ez-row small{font-size:13px;color:var(--text-dim);} .ez-row .r{text-align:right;font-weight:560;}
+  .ez-m{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0 22px;} .ez-h{flex:none;display:flex;align-items:center;gap:6px 14px;padding-bottom:12px;} .ez-h .ez-ic{width:46px;height:46px;font-size:21px;} .ez-n h2{font:720 24px/1.1 var(--sans);letter-spacing:-.035em;} .ez-n span{font-size:15px;font-weight:600;} .ez-px{margin-left:10px;font-size:34px;font-weight:720;letter-spacing:-.05em;line-height:1;} .ez-t{display:flex;gap:2px;margin-left:auto;} .ez-t button{min-height:40px;padding:0 13px;border:0;border-radius:11px;background:none;color:var(--text-dim);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;} .ez-t button:hover{color:var(--text);} .ez-t button[aria-pressed=true]{background:var(--panel-2);color:var(--text);}
+  .ez-c{flex:1 1 0;min-height:240px;display:flex;} #easy-chart-slot > .widget{position:relative !important;left:auto !important;top:auto !important;z-index:auto !important;flex:1;display:flex;flex-direction:column;width:auto !important;min-width:0;height:auto !important;max-height:none !important;margin:0 !important;padding:0 !important;border:0 !important;background:none !important;box-shadow:none !important;overflow:hidden;} #easy-chart-slot > .widget::before,#easy-chart-slot > .widget::after{display:none !important;}
+  #easy-chart-slot :is(.widget-head,.wz-grip,.chart-head,.chart-controls){display:none !important;} #easy-chart-slot > .widget > .widget-body{flex:1;min-height:0;display:flex;flex-direction:column;height:auto !important;max-height:none !important;overflow:hidden !important;} #easy-chart-slot .chart-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;} #easy-chart-slot :is(#chart-svg,#tv-chart-wrap){flex:1 1 0 !important;width:100%;height:auto !important;min-height:0 !important;}
+  .ez-p{flex:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 34px;height:206px;margin-top:10px;border-top:1px solid var(--border-soft);} .ez-p > section{display:flex;flex-direction:column;min-height:0;} .ez-p h3{flex:none;padding:14px 0 4px;font:660 15.5px var(--sans);letter-spacing:-.02em;color:var(--text);} .ez-p section > div{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;} .ez-i{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 16px;padding:9px 0;} .ez-i+.ez-i{border-top:1px solid var(--border-soft);} .ez-i b{display:block;font-size:15px;font-weight:620;letter-spacing:-.012em;} .ez-i small{display:block;font-size:13.5px;color:var(--text-dim);} .ez-i .g{text-align:right;font-size:17px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;} .ez-i .g small{font-weight:560;letter-spacing:0;color:inherit;} .ez-i button{min-height:40px;padding:0 15px;border:0;border-radius:11px;background:var(--panel-2);color:var(--text);font-size:14.5px;font-weight:640;cursor:pointer;} .ez-i button:hover{background:var(--text);color:var(--bg);} .easy-empty{padding:6px 0;font-size:15px;line-height:1.5;color:var(--text-dim);max-width:38ch;}
+  .ez-r{display:flex;flex-direction:column;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:0 2px 0 24px;border-left:1px solid var(--border-soft);} .ez-r h2{font:720 26px/1.08 var(--sans);letter-spacing:-.042em;text-wrap:balance;} .ez-lb{margin-top:20px;font-size:14.5px;font-weight:600;color:var(--text-dim);} .ez-a{display:flex;align-items:baseline;border-bottom:3px solid var(--border);} .ez-a:focus-within{border-color:var(--accent);} .ez-a input{flex:1;min-width:0;width:100%;height:auto;margin:0;padding:2px 0 5px;border:0;background:none;box-shadow:none;color:var(--text);font:740 46px/1.1 var(--sans);letter-spacing:-.06em;-moz-appearance:textfield;} .ez-a input:focus{outline:0;} .ez-a input::-webkit-inner-spin-button{display:none;} .ez-a span{font-size:28px;font-weight:700;color:var(--text-dim);}
+  .ez-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;} .ez-k button{min-height:42px;padding:0;border:0;border-radius:11px;background:var(--panel-2);color:var(--text);font-size:15px;font-weight:620;cursor:pointer;} .ez-k button:hover{background:color-mix(in srgb,var(--text) 12%,var(--panel-2));} .ez-k button.on{background:var(--text);color:var(--bg);} .easy-term .ez-free{margin-top:11px;font-size:14px;color:var(--text-dim);} .ez-free b{font-weight:640;color:var(--text);}
+  .ez-s{margin-top:18px;padding-top:16px;border-top:1px solid var(--border-soft);} .ez-s label{display:flex;justify-content:space-between;font-size:15px;color:var(--text-dim);} .ez-s output{font-weight:680;color:var(--text);} .ez-s input{width:100%;height:28px;margin:4px 0 6px;accent-color:var(--accent);} .ez-s dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;} .ez-s dt{font-size:14px;color:var(--text-dim);} .ez-s dd{font-size:23px;font-weight:720;letter-spacing:-.045em;line-height:1.2;} .ez-s p{margin-top:7px !important;font-size:13.5px;line-height:1.45;color:var(--text-dim);}
+  .ez-sw{position:relative;display:flex;align-items:flex-start;gap:12px;margin-top:16px;font-size:14px;line-height:1.4;color:var(--text-dim);cursor:pointer;} .ez-sw b{display:block;font-size:15px;font-weight:640;color:var(--text);} .ez-sw input{position:absolute;opacity:0;width:44px;height:26px;margin:0;} .ez-sw i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:var(--border);transition:background .16s;} .ez-sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .16s;} .ez-sw input:checked + i{background:var(--accent);} .ez-sw input:checked + i::after{transform:translateX(18px);} .ez-sw input:focus-visible + i{outline:2px solid var(--accent);outline-offset:3px;}
+  .ez-b{position:sticky;bottom:0;margin-top:auto;padding-top:16px;background:var(--bg);} .ez-go{display:grid;grid-template-columns:1fr 1fr;gap:8px;} .ez-go button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:84px;padding:0 6px;border:0;border-radius:18px;color:#fff;font-size:17px;font-weight:700;letter-spacing:-.025em;cursor:pointer;transition:transform .12s;} .ez-go button:active{transform:scale(.97);} .ez-go button:hover{filter:brightness(1.1);} .ez-go svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;} .ez-up{background:color-mix(in srgb,var(--long) 72%,#000);} .ez-dn{background:color-mix(in srgb,var(--short) 82%,#000);} .ez-msg{font-size:14.5px;line-height:1.4;color:var(--warn,#f2b33d);} .ez-msg:not(:empty){margin-bottom:10px;} .ez-msg.ok{color:var(--long);} .ez-pro{display:block;min-height:52px;padding:0;border:0;background:none;color:var(--text-dim);font-size:14px;font-weight:560;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border);cursor:pointer;} .ez-pro:hover{color:var(--text);}
+  html:is(.pt-beginner,.tx,.txm) #widget-panel-btn{display:none !important;}
+  @media (max-width:1240px) and (min-width:901px){ html.pt-beginner .easy-term{grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto minmax(0,1fr);} .ez-l{grid-column:1 / -1;flex-direction:row;align-items:center;gap:10px;padding:0 0 12px;border-right:0;} .ez-m{padding:0 20px 0 0;} .ez-r{padding-left:20px;} }
+  @media (max-width:1240px){ .ez-q{width:170px;margin:0;} .ez-rows{display:flex;gap:4px;margin:0;padding:0;overflow:auto hidden;scrollbar-width:none;} .ez-row{flex:none;width:auto;min-height:52px;grid-template-columns:32px auto;padding:6px 14px 6px 8px;} .ez-row .ez-ic{width:32px;height:32px;} .ez-row .r:nth-of-type(3){display:none;} .ez-row small:not(.r){display:none;} .ez-row small.r{grid-column:2;text-align:left;} }
+  @media (max-width:900px){ html.pt-beginner .easy-term{display:flex;flex-direction:column;height:auto;min-height:0;margin:-4px 0 0;} .ez-l{flex-direction:row;align-items:center;gap:8px;padding:0 0 10px;border:0;} .ez-q{width:112px;height:46px;padding:0 12px;} .ez-m{display:contents;} .ez-h{order:1;flex-wrap:wrap;} .ez-px{margin-left:auto;font-size:26px;} .ez-pro{display:none;} .ez-t{flex:1 1 100%;margin:0;} .ez-t button{flex:1;min-height:44px;padding:0 4px;} .ez-c{order:2;flex:none;height:min(300px,38dvh);min-height:0;} .ez-r{order:3;overflow:visible;padding:22px 0 0;border:0;} .ez-r h2{font-size:28px;} .ez-k button{min-height:46px;} .ez-b{bottom:calc(var(--tabbar-h,0px) + env(safe-area-inset-bottom));z-index:5;padding:12px 0;} .ez-go button{flex-direction:row;gap:9px;min-height:62px;} .ez-p{order:4;display:block;height:auto;margin-top:18px;padding-bottom:20px;} .ez-p section > div{overflow:visible;} .ez-i button{min-height:44px;} }
+  @media (prefers-reduced-motion:reduce){ .ez-go button,.ez-sw i,.ez-sw i::after{transition:none;} }
   .widget-panel-btn{margin-left:0;width:36px;height:36px;border-radius:10px;}
   .widget-panel{top:calc(100% + 10px);right:0;border-radius:var(--radius);width:240px;}
   .theme-popover{
@@ -7915,6 +7872,56 @@
   @media (max-width:720px){ .th{left:0;right:0;bottom:0;height:60dvh;border-radius:22px 22px 0 0;box-shadow:inset 0 1px 0 var(--border),0 -20px 60px rgba(0,0,0,.5);animation-name:thUp;} .th header{padding:16px 10px 10px 18px;} .th-b{padding:0 18px calc(18px + env(safe-area-inset-bottom));} .th-x{width:44px;height:44px;} .th-r{height:30px;top:-2px;} .widget-help{height:36px;padding:0 14px 0 11px;font-size:14.5px;} html.th-on #view-terminal .card.widget.mt-open[data-widget="ticket"]{padding-bottom:62dvh !important;} html.th-on #view-terminal .card.widget.mt-open[data-widget="ticket"] .submit-btn{display:none;} } @keyframes thUp{from{transform:translateY(40px);opacity:0;}}
   @media (prefers-reduced-motion:reduce){ .th{animation:none;} .th-a button svg{transition:none;} }
   #chart-ind-pop .ci-c{flex:none;box-sizing:border-box;width:30px;height:30px;margin:0 4px 0 0;padding:0;border:2px solid var(--border);border-radius:50%;background:none;overflow:hidden;cursor:pointer;-webkit-appearance:none;appearance:none;} #chart-ind-pop .ci-c::-webkit-color-swatch-wrapper{padding:0;} #chart-ind-pop .ci-c::-webkit-color-swatch{border:0;border-radius:50%;} #chart-ind-pop .ci-c::-moz-color-swatch{border:0;border-radius:50%;} #chart-ind-pop .ci-c:hover{border-color:var(--text-dim);} #chart-ind-pop .ci-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  /* ============ Gérer une position (v4570) */
+  .pm{position:fixed;z-index:2147483100;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;border-radius:20px;background:var(--panel);color:var(--text);box-shadow:inset 0 0 0 1px var(--border),0 24px 70px -18px rgba(0,0,0,.6);font-family:var(--sans);font-variant-numeric:tabular-nums;animation:pmIn .24s cubic-bezier(.2,.7,.2,1);} @keyframes pmIn{from{opacity:0;transform:translateY(12px);}} .pm :is(p,h3,h4,dl,dd){margin:0;} .pm button{font-family:var(--sans);} .pm [hidden]{display:none !important;} .pm .up{color:var(--long);} .pm .down{color:var(--short);} .pm :is(button,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .pm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .pm header{flex:none;display:flex;justify-content:space-between;gap:12px;padding:18px 14px 12px 22px;} .pm h3{font:720 22px/1.1 var(--sans);letter-spacing:-.035em;color:var(--text);} .pm-h{margin-top:5px !important;font-size:14px;color:var(--text-dim);} .pm-h b{font-weight:700;} .pm-x{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-top:-6px;padding:0;border:0;border-radius:12px;background:none;color:var(--text-dim);cursor:pointer;} .pm-x:hover{background:var(--panel-2);color:var(--text);} .pm-x svg{width:16px;height:16px;}
+  .pm nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:0 14px 12px;border-bottom:1px solid var(--border-soft);} .pm nav button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;padding:8px 2px 6px;border:0;border-radius:13px;background:none;color:var(--text-dim);font-size:13px;font-weight:620;cursor:pointer;} .pm nav button:hover{color:var(--text);} .pm nav button[aria-pressed=true]{background:var(--panel-2);color:var(--text);} .pm nav button[aria-pressed=true] svg{color:var(--accent);}
+  .pm-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:16px 22px 18px;} .pm h4{font:660 15px var(--sans);letter-spacing:-.015em;color:var(--text);} .pm-say{margin-top:14px !important;font-size:14.5px;line-height:1.5;color:var(--text-dim);} .pm-m{flex:none;padding:0 22px;font-size:14px;line-height:1.4;color:var(--warn);} .pm-m:not(:empty){padding:10px 22px 0;} .pm footer{flex:none;display:flex;gap:8px;padding:14px 22px 18px;} .pm footer button{min-height:50px;padding:0 18px;border-radius:14px;font-size:16px;font-weight:680;} .pm footer .btn-primary{flex:1;} .pm footer button:disabled{opacity:.45;cursor:not-allowed;}
+  .pm-tr{position:relative;height:78px;margin:0 6px;touch-action:none;user-select:none;} .pm-z{position:absolute;left:-6px;right:-6px;top:31px;height:14px;border-radius:7px;} .pm-k{position:absolute;top:0;width:44px;height:52px;margin-left:-22px;padding:0;border:0;background:none;color:var(--text);cursor:ew-resize;touch-action:none;} .pm-k i{position:absolute;left:19px;top:22px;width:6px;height:32px;border-radius:3px;background:var(--text);box-shadow:0 0 0 3px var(--panel);} .pm-k u{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:2px 9px;border-radius:9px;background:var(--text);color:var(--bg);font-size:12.5px;font-weight:700;text-decoration:none;} .pm-k.off{opacity:.4;} .pm-k.dr{z-index:3;} .pm-k.dr u{background:var(--accent);} .pm-e,.pm-n{position:absolute;top:27px;width:2px;height:22px;margin-left:-1px;background:var(--text-dim);pointer-events:none;} .pm-n{background:var(--text);} .pm-e u,.pm-n u{position:absolute;top:27px;left:50%;transform:translateX(-50%);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;color:var(--text-dim);} .pm-n u{color:var(--text);} .pm-e.near u{display:none;}
+  .pm .pm-tr + .pm-say{margin-top:2px !important;min-height:44px;} .pm-leg{margin-top:16px;padding-top:15px;border-top:1px solid var(--border-soft);} .pm-lh{display:flex;justify-content:space-between;align-items:center;min-height:24px;} .pm-lh button{padding:4px 0;border:0;background:none;color:var(--text-dim);font-size:13.5px;font-weight:560;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border);cursor:pointer;} .pm-leg.off .pm-lh button{visibility:hidden;} .pm-in{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:2px solid var(--border);} .pm-in:focus-within{border-color:var(--accent);} .pm-leg.bad .pm-in{border-color:var(--warn);} .pm-in input{flex:1;min-width:0;width:100%;height:auto;margin:0;padding:3px 0 5px;border:0;background:none;box-shadow:none;outline:0 !important;color:var(--text);font:720 28px/1.15 var(--sans);letter-spacing:-.045em;} .pm-in input::placeholder{color:var(--text-faint);font-weight:560;} .pm-in p{flex:none;text-align:right;font-size:13.5px;line-height:1.3;color:var(--text-dim);} .pm-in p b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.025em;} .pm-in p span{display:block;} .pm-leg.bad .pm-in p{max-width:150px;color:var(--warn);}
+  .pm-ch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:10px;} .pm-ch[data-c="wh"]{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);} .pm-ch button{min-height:38px;padding:0 4px;border:0;border-radius:10px;background:var(--panel-2);color:var(--text);font-size:14px;font-weight:620;cursor:pointer;white-space:nowrap;} .pm-ch button:hover{background:color-mix(in srgb,var(--text) 12%,var(--panel-2));} .pm-ch button[aria-pressed=true]{background:var(--text);color:var(--bg);} .pm-ch button:disabled{opacity:.36;cursor:not-allowed;} .pm-pt{display:flex;align-items:center;gap:2px;margin-top:8px;font-size:13.5px;color:var(--text-dim);} .pm-pt span{margin-right:auto;} .pm-pt button{min-height:32px;padding:0 9px;border:0;border-radius:9px;background:none;color:var(--text-dim);font-size:13.5px;font-weight:600;cursor:pointer;} .pm-pt button:hover{color:var(--text);} .pm-pt button[aria-pressed=true]{background:var(--panel-2);color:var(--text);}
+  .pm-sw{position:relative;display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border-soft);font-size:14px;line-height:1.45;color:var(--text-dim);cursor:pointer;} .pm-sw b{display:block;font-size:15px;font-weight:650;color:var(--text);} .pm-sw em{font-style:normal;} .pm-sw input{position:absolute;opacity:0;width:44px;height:26px;margin:0;} .pm-sw i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:var(--border);transition:background .16s;} .pm-sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .16s;} .pm-sw input:checked + i{background:var(--accent);} .pm-sw input:checked + i::after{transform:translateX(18px);} .pm-sw input:disabled ~ *{opacity:.6;} .pm-sw input:focus-visible + i{outline:2px solid var(--accent);outline-offset:3px;}
+  .pm-arm{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:12px 14px;border-radius:13px;background:color-mix(in srgb,var(--accent) 15%,transparent);font-size:14.5px;line-height:1.4;} .pm-arm p{flex:1;} .pm-arm button{min-height:38px;padding:0 13px;border:0;border-radius:10px;background:var(--text);color:var(--bg);font-size:14px;font-weight:640;cursor:pointer;} .pm-rd{margin:8px 0 18px;} .pm-ro + .pm-ro{border-top:1px solid var(--border-soft);} .pm-ro button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;} .pm-ro i{width:20px;height:20px;box-sizing:border-box;border:2px solid var(--border);border-radius:50%;} .pm-ro [aria-checked=true] i{border:6px solid var(--accent);} .pm-ro b{display:block;font-size:15px;font-weight:640;} .pm-ro em{font-style:normal;font-size:13.5px;color:var(--text-dim);} .pm-ro strong{font-size:16px;font-weight:700;letter-spacing:-.025em;} .pm-gn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;font-size:14.5px;color:var(--text-dim);} .pm-rd + .pm-gn{margin:-6px 0 18px;} .pm-gn span{display:flex;align-items:baseline;gap:6px;color:var(--text);font-weight:640;} .pm-gn input{width:110px;height:42px;margin:0;padding:0 12px;border:0;border-radius:11px;background:var(--panel-2);color:var(--text);font:680 17px var(--sans);text-align:right;}
+  .pm-big{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--text-dim);} .pm-big output{font:740 52px/1 var(--sans);letter-spacing:-.065em;color:var(--text);} .pm-b > input[type=range]{width:100%;height:34px;margin:8px 0 0;accent-color:var(--accent);} .pm-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px !important;padding-top:16px;border-top:1px solid var(--border-soft);} .pm-2 dt{font-size:14px;color:var(--text-dim);} .pm-2 dd{font-size:24px;font-weight:720;letter-spacing:-.045em;line-height:1.25;} .pm-2 small{display:block;font-size:13.5px;line-height:1.4;color:var(--text-dim);}
+  /* les quatre boutons */
+  .pos-tls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;min-width:0;gap:2px;} .pos-tl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:50px;padding:6px 4px 5px;border:0;border-radius:11px;background:none;color:var(--text-dim);font:600 12.5px/1.1 var(--sans);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:color .14s,background .14s;} .pos-tl svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;} .pos-tl span{max-width:100%;overflow:hidden;text-overflow:ellipsis;} .pos-tl:hover{background:var(--panel-2);color:var(--text);} .pos-tl.on{color:var(--accent);} .pos-tl:focus-visible{outline:2px solid var(--accent);outline-offset:-1px;}
+  @media (min-width:1081px){ html.tx .tx-dock .pos-tls{flex:none;grid-template-columns:repeat(4,76px);} html.tx .tx-dock .pos-bar{align-items:center;} html.tx .tx-dock .pos-v2 .pos-close-main{min-height:40px;} }
+  @container wbody (max-width:900px){ html.tx .tx-dock .pos-tls{grid-template-columns:repeat(4,44px);} html.tx .tx-dock .pos-tl{min-height:40px;} html.tx .tx-dock .pos-tl span{display:none;} } @container wbody (max-width:470px){ .pos-bar{flex-wrap:wrap;} .pos-tls{flex:1 1 100%;} .pos-v2 .pos-close-main{flex:1 1 100%;min-height:42px;} } @container wbody (max-width:280px){ .pos-tl span{display:none;} }
+  @media (max-width:720px){ .pm{left:0;right:0;bottom:0;max-height:86dvh;border-radius:22px 22px 0 0;box-shadow:inset 0 1px 0 var(--border),0 -20px 60px rgba(0,0,0,.5);} .pm header{padding:16px 10px 10px 18px;} .pm-b{padding:14px 18px 16px;} .pm footer{padding:12px 18px calc(14px + env(safe-area-inset-bottom));} .pm-ch button{min-height:44px;} .pm-pt button{min-height:40px;} .pos-tl{min-height:54px;} .pos-bar{flex-wrap:wrap;} .pos-tls{flex:1 1 100%;} .pos-v2 .pos-close-main{flex:1 1 100%;min-height:44px;} }
+  @media (prefers-reduced-motion:reduce){ .pm{animation:none;} .pos-tl,.pm-sw i,.pm-sw i::after{transition:none;} }
+  /* carte à partager */
+  #modal-box:has(.pc2){width:min(860px,94vw);max-width:none;} .pc2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;font-family:var(--sans);} .pc2-v{display:grid;place-items:center;min-height:0;} .pc2-v canvas{display:block;max-width:100%;max-height:min(620px,72vh);width:auto;height:auto;border-radius:16px;box-shadow:0 18px 50px -14px rgba(0,0,0,.55);} .pc2-r{display:flex;flex-direction:column;} .pc2 h3{margin:0 30px 20px 0;font:720 25px/1.1 var(--sans);letter-spacing:-.04em;} .pc2 h4{margin:0 0 9px;font:640 14.5px var(--sans);color:var(--text-dim);} .pc2-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;} .pc2-st button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--text-dim);font:600 12.5px var(--sans);cursor:pointer;} .pc2-st i{display:block;width:100%;aspect-ratio:4/5;border-radius:11px;} .pc2-st .sw-signature{background:linear-gradient(150deg,var(--panel-2),var(--accent));} .pc2-st .sw-ticket{background:linear-gradient(#0000 0 14%,#f3eee2 14% 86%,#0000 86%) center/66% 100% no-repeat,#26221c;} .pc2-st .sw-neon{background:linear-gradient(150deg,#22093a,#ff3dd4);} .pc2-st .sw-clair{background:linear-gradient(90deg,#12955a 0 9%,#f7f5f0 9%);} .pc2-st .on{color:var(--text);} .pc2-st .on i{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--accent);}
+  .pc2-f{display:flex;gap:6px;margin-bottom:20px;} .pc2-f button{flex:1;min-height:42px;border:0;border-radius:11px;background:var(--panel-2);color:var(--text);font:620 14.5px var(--sans);cursor:pointer;} .pc2-f .on{background:var(--text);color:var(--bg);} .pc2-o label{display:flex;align-items:center;justify-content:space-between;min-height:40px;font-size:15px;color:var(--text);cursor:pointer;} .pc2-o input{width:20px;height:20px;margin:0;accent-color:var(--accent);} .pc2-a{display:grid;gap:8px;margin-top:auto;padding-top:20px;} .pc2-a button{min-height:48px;border-radius:13px;font-size:15.5px;font-weight:660;} .pc2 .share-msg{min-height:20px;margin-top:8px;font-size:14px;color:var(--text-dim);}
+  @media (max-width:760px){ .pc2{grid-template-columns:minmax(0,1fr);gap:18px;} .pc2-v canvas{max-height:44dvh;} .pc2-st i{aspect-ratio:3/2;} .pc2 h3{margin-bottom:0;} .pc2-r{order:2;} }
+  /* une position, un ordre ou un trade fermé ouvre son marché */
+  [data-go-sym]{cursor:pointer;} [data-go-sym] :is(input,label){cursor:auto;} .pos-card[data-go-sym] .pos-sym,.hist-row[data-go-sym] .hist-row-main > span:first-child{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .15s;} .pos-card[data-go-sym]:hover .pos-sym,.hist-row[data-go-sym]:hover .hist-row-main > span:first-child{text-decoration-color:currentColor;} [data-go-sym]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} html.tx .tx-dock .pos-card[data-go-sym]:hover{background:color-mix(in srgb,var(--text) 5%,transparent);} .ez-i[data-go-sym]:hover b{text-decoration:underline;text-underline-offset:4px;}
+  #positions-list{width:100%;box-sizing:border-box;container-type:inline-size;container-name:pz;} .pz-t{display:flex;align-items:center;gap:10px;padding:2px 0 8px;font:560 14px var(--sans);color:var(--text-dim);} .pz-t b{font-size:16px;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums;} .pz-t button{margin-left:auto;min-height:36px;padding:0 13px;border:0;border-radius:10px;background:none;color:var(--text-dim);font:600 13.5px var(--sans);cursor:pointer;} .pz-t button:hover{background:var(--panel-2);color:var(--text);} .pz-t .sure{background:var(--short) !important;color:#fff !important;}
+  .pz{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"i g" "t t" "l l" "x x";align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--border-soft);font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--text);} #positions-list > .pz:first-child{border-top:0;} .pz :is(h4,p){margin:0;} .pz .up,.pz-t .up{color:var(--long);} .pz .down,.pz-t .down{color:var(--short);}
+  .pz-i{grid-area:i;display:flex;align-items:center;gap:12px;min-width:0;} .pz-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font-size:19px;font-weight:700;} .pz h4{font:720 18px/1.15 var(--sans);letter-spacing:-.03em;white-space:nowrap;color:var(--text);} .pz h4 span{font-size:15px;font-weight:660;letter-spacing:-.02em;} .pz-i p{margin-top:3px;font-size:13.5px;color:var(--text-dim);white-space:nowrap;} .pz:hover h4{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;}
+  .pz-g{grid-area:g;text-align:right;line-height:1.1;} .pz-g b{display:block;font-size:25px;font-weight:740;letter-spacing:-.05em;white-space:nowrap;} .pz-g span{display:block;margin-top:3px;font-size:14.5px;font-weight:620;}
+  .pz-tr{grid-area:t;min-width:0;} .pz-es{display:flex;justify-content:space-between;gap:10px;} .pz-e{padding:0;border:0;background:none;color:var(--text-dim);font:560 13.5px/1.3 var(--sans);font-variant-numeric:tabular-nums;text-align:left;cursor:pointer;} .pz-e.tp{text-align:right;} .pz-e b{font-weight:680;} .pz-e.sl b{color:var(--short);} .pz-e.tp b{color:var(--long);} .pz-e.no{text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;} .pz-e:hover{color:var(--text);}
+  .pz-b{position:relative;height:8px;margin:10px 6px 11px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--short) 26%,var(--panel-2)),var(--panel-2) 45%,var(--panel-2) 55%,color-mix(in srgb,var(--long) 26%,var(--panel-2)));} .pz-b u{position:absolute;top:0;height:8px;border-radius:4px;background:var(--text-dim);} .pz-b u.up{background:var(--long);} .pz-b u.down{background:var(--short);} .pz-b i{position:absolute;} .pz-b .e{top:-4px;width:2px;height:16px;margin-left:-1px;background:var(--text);} .pz-b .s{top:-3px;width:2px;height:14px;margin-left:-1px;background:var(--short);} .pz-b .x{top:-4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--text);box-shadow:0 0 0 3px var(--bg);} .pz-b .x.up{background:var(--long);} .pz-b .x.down{background:var(--short);}
+  .pz-d{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13.5px;color:var(--text-dim);} .pz-d b{font-weight:620;color:var(--text);} .pz-d em{font-style:normal;} .pz-d .warn,.pz-d .warn b{color:var(--warn);font-weight:680;}
+  .pz .pos-tls{grid-area:l;flex:none;} .pz-x{grid-area:x;min-height:44px;padding:0 17px;border:0;border-radius:12px;background:color-mix(in srgb,var(--short) 15%,transparent);color:var(--short);font:680 15px var(--sans);cursor:pointer;} .pz-x:hover{background:var(--short);color:#fff;} .pz :is(button):focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  @container pz (min-width:440px){ .pz{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"i g g" "t t t" "l l x";} .pz .pos-tls{grid-template-columns:repeat(4,minmax(60px,84px));} }
+  @container pz (min-width:720px){ .pz{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"i g t t" "l l l x";gap:8px 26px;} .pz-g{min-width:104px;} .pz .pos-tls{grid-template-columns:repeat(4,84px);} .pz-x{min-height:40px;} }
+  @container pz (min-width:1020px){ .pz{grid-template-columns:minmax(150px,auto) minmax(108px,auto) minmax(0,1fr) auto auto;grid-template-areas:"i g t l x";gap:0 24px;padding:15px 0;} .pz .pos-tls{grid-template-columns:repeat(4,72px);} } @container pz (min-width:1020px) and (max-width:1240px){ .pz-d .o{display:none;} .pz-e{white-space:nowrap;letter-spacing:-.02em;font-size:13px;} } @container pz (max-width:719px){ .pz-d .o ~ .o{display:none;} } @container pz (max-width:330px){ .pz{grid-template-areas:"i i" "g g" "t t" "l l" "x x";} .pz-g{display:flex;align-items:baseline;gap:10px;text-align:left;} .pz-g span{margin:0;} .pz-t{font-size:13px;gap:8px;} .pz-t button{padding:0;} }
+  /* ============ Page de connexion (v4570) */
+  .auth-gate{padding:0;display:block;background:var(--bg);} html.pt-resume .auth-gate{display:flex;} .auth-gate[hidden]{display:none !important;}
+  .gx{max-width:none;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(420px,1fr);gap:0;align-items:stretch;font-family:var(--sans);} .gx :is(h1,h2,p,ul){margin:0;} .gx-l{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:36px 52px 46px;} #gx-tape{position:absolute;z-index:-1;inset:0;width:100%;height:100%;} .gx-logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:720;letter-spacing:-.03em;color:var(--text);} .gx-logo b{color:var(--accent);} .gx-logo .brand-logo{width:30px;height:37px;}
+  .gx-p{position:relative;} .gx .auth-gate-title{margin:0;font:760 clamp(40px,min(5.3vw,9.6vh),92px)/.94 var(--sans);letter-spacing:-.062em;max-width:9.5em;color:var(--text);text-wrap:balance;} .gx .auth-gate-title span{color:var(--accent);} .gx-p > p{margin-top:24px;font-size:19px;line-height:1.5;color:var(--text-dim);max-width:34em;text-wrap:pretty;} .gx-p ul{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:9px 44px;margin-top:26px;padding:22px 0 0;border-top:1px solid var(--border);list-style:none;} .gx-p li{display:block;width:auto;font-size:15.5px;line-height:1.4;color:var(--text);}
+  .gx-r{display:grid;place-items:center;padding:40px 44px;background:var(--panel);border-left:1px solid var(--border-soft);} .gx-f{display:flex;flex-direction:column;width:100%;max-width:392px;} .gx h2{font:730 33px/1.05 var(--sans);letter-spacing:-.048em;color:var(--text);} .gx-m{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:24px 0 20px;padding:4px;border-radius:15px;background:var(--panel-2);} .gx-m button{min-height:44px;border:0;border-radius:11px;background:none;color:var(--text-dim);font:640 15.5px var(--sans);cursor:pointer;} .gx-m button:hover{color:var(--text);} .gx-m button[aria-pressed=true]{background:var(--text);color:var(--bg);}
+  .gx .google-btn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:54px;margin:0;border-radius:14px;font:640 16px var(--sans);} .gx-or{display:flex;align-items:center;gap:14px;margin:20px 0 8px !important;font-size:14px;color:var(--text-dim);} .gx-or::before,.gx-or::after{content:"";flex:1;height:1px;background:var(--border);} .gx-i{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 7px;font-size:14.5px;font-weight:600;color:var(--text);} .gx-i button{padding:0;border:0;background:none;color:var(--text-dim);font:560 14px var(--sans);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border);cursor:pointer;} .gx-i button:hover{color:var(--text);} [data-m=signup] #gate-forgot-btn{display:none;}
+  .gx input:is([type=email],[type=password],[type=text]){box-sizing:border-box;width:100%;height:54px;margin:0;padding:0 17px;border:0;border-radius:14px;background:var(--panel-2);color:var(--text);font:560 17px var(--sans);box-shadow:inset 0 0 0 1px var(--border);} .gx input::placeholder{color:var(--text-faint);} .gx input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--accent);} .gx-w{position:relative;} .gx-w input{padding-right:78px !important;} .gx-w button{position:absolute;right:6px;top:7px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--text-dim);font:600 14px var(--sans);cursor:pointer;} .gx-w button:hover{color:var(--text);}
+  .gx .gate-consent{margin:18px 0 0;padding:0;border:0 !important;background:none !important;} .gx .gate-consent-box{width:22px;height:22px;} .gx .gate-consent-txt{font-size:14px;line-height:1.5;} .gx .gate-consent.is-error .gate-consent-box{border-color:var(--warn);} .gx #gate-msg{min-height:20px;margin:10px 0 6px;font-size:14.5px;line-height:1.4;} .gx-go{width:100%;min-height:56px;border-radius:15px;font:700 17.5px var(--sans);} [data-m=login] #gate-signup-btn,[data-m=signup] #gate-password-btn{display:none;} .gx-n{margin-top:14px !important;text-align:center;font-size:14px;color:var(--text-dim);} .gx .gate-last{margin:0 0 12px;padding:0;border:0;background:none;text-align:left;font-size:14px;line-height:1.45;} .gx :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  @media (max-width:1180px){ .gx{grid-template-columns:minmax(0,1fr) minmax(390px,1fr);} .gx-l{padding:30px 34px 36px;} .gx-p ul{grid-template-columns:1fr;} }
+  @media (max-width:860px){ .gx{display:block;min-height:0;} .gx-l{display:block;padding:22px 20px 26px;} #gx-tape{position:relative;inset:auto;z-index:0;display:block;order:2;width:calc(100% + 40px);height:130px;margin:14px -20px 14px;} .gx-l{display:flex;flex-direction:column;} .gx-logo{order:1;} .gx-p{order:3;} .gx .auth-gate-title{font-size:clamp(34px,9.4vw,54px);} .gx-p > p{margin-top:13px;font-size:16.5px;} .gx-p ul{display:none;} .gx-r{padding:30px 20px 44px;border:0;border-top:1px solid var(--border-soft);} .gx h2{font-size:28px;} .gx-m{margin:18px 0 16px;} .gate-card-brand{display:none !important;} }
+  @media (max-height:800px) and (min-width:861px){ .gx-p ul{display:none;} .gx-r{padding-top:22px;padding-bottom:22px;} }
+  /* sessions de marché : une journée, l'heure qu'il est */
+  .sessions-list{container-type:inline-size;width:100%;display:block !important;} .paris-clock{display:none;} .se{font-family:var(--sans);font-variant-numeric:tabular-nums;} .se p{margin:0;} .se-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;} .se-h b{font:740 32px/1.1 var(--sans);letter-spacing:-.055em;color:var(--text);} .se-h p{font-size:15.5px;color:var(--text-dim);} .se-g{position:relative;margin-top:14px;} .se-r{display:grid;grid-template-columns:92px minmax(0,1fr) 176px;align-items:center;gap:18px;min-height:30px;} .se-r > span{font-size:15px;font-weight:620;color:var(--text-dim);white-space:nowrap;} .se-r > em{font-style:normal;font-size:14.5px;color:var(--text-dim);white-space:nowrap;} .se-r.on > span{color:var(--text);} .se-r.on > em{color:var(--long);font-weight:620;}
+  .se-b{position:relative;height:12px;border-radius:6px;background:var(--panel-2);} .se-b i{position:absolute;top:0;height:12px;border-radius:6px;background:var(--text-faint);opacity:.55;} .se-r.on .se-b i.now{background:var(--long);opacity:1;} .se-l{position:absolute;top:-2px;bottom:22px;width:2px;margin-left:-1px;border-radius:1px;background:var(--accent);} .se-x{position:absolute;inset:0 194px 0 110px;pointer-events:none;} .se-b u{display:none;position:absolute;top:-4px;width:2px;height:20px;margin-left:-1px;background:var(--accent);} .se-a{display:flex;justify-content:space-between;margin:5px 194px 0 110px;font-size:13px;color:var(--text-dim);}
+  @container (max-width:620px){ .se-r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 0;} .se-r .se-b{grid-column:1 / -1;order:3;} .se-x{display:none;} .se-b u{display:block;} .se-a{margin:5px 0 0;} .se-h b{font-size:28px;} .se-h p{font-size:14.5px;} }
+  @container (max-width:270px){ .se-r{grid-template-columns:1fr;gap:1px;} .se-r .se-b{order:0;margin:4px 0 2px;} .se-r > em{font-size:13.5px;} .se-a{font-size:12px;} }
   /* ============ Investissement : première visite (v4460) ============ */
   .nv{display:flex;flex-direction:column;min-height:calc(100dvh - var(--topbar-h,64px));} .nv button{cursor:pointer;} .nv-st{position:relative;flex:1;min-height:520px;overflow:hidden;} #nv-cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y;}
   .nv-tx{position:absolute;left:28px;top:26px;width:max-content;max-width:58%;pointer-events:none;} .nv-am{display:flex;align-items:center;gap:4px;margin-bottom:12px;pointer-events:auto;width:max-content;} .nv-am span{font-size:17px;margin-right:8px;} .nv-am button{text-align:center;min-height:34px;padding:0 12px;border-radius:9px;font-weight:600;font-size:15px;color:var(--text-dim);background:var(--panel-2);white-space:nowrap;} .nv-am button:hover{color:var(--text);} .nv-am button[aria-pressed=true]{background:var(--text);color:var(--bg);}
@@ -8014,62 +8021,39 @@
 ;function t(t,e,i){return Math.max(t,Math.min(e,i))}var e=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let i=!1;if(this.duration&&this.easing){this.currentTime+=e;const s=t(0,this.currentTime/this.duration,1);i=s>=1;const o=i?1:this.easing(s);this.value=this.from+(this.to-this.from)*o}else this.lerp?(this.value=function(t,e,i,s){return function(t,e,i){return(1-i)*t+i*e}(t,e,1-Math.exp(-i*s))}(this.value,this.to,60*this.lerp,e),Math.round(this.value)===this.to&&(this.value=this.to,i=!0)):(this.value=this.to,i=!0);i&&this.stop(),this.onUpdate?.(this.value,i)}stop(){this.isRunning=!1}fromTo(t,e,{lerp:i,duration:s,easing:o,onStart:n,onUpdate:r}){this.from=this.value=t,this.to=e,this.lerp=i,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,n?.(),this.onUpdate=r}};var i=class{constructor(t,e,{autoResize:i=!0,debounce:s=250}={}){this.wrapper=t,this.content=e,i&&(this.debouncedResize=function(t,e){let i;return function(...s){let o=this;clearTimeout(i),i=setTimeout((()=>{i=void 0,t.apply(o,s)}),e)}}(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},s=class{events={};emit(t,...e){let i=this.events[t]||[];for(let t=0,s=i.length;t<s;t++)i[t]?.(...e)}on(t,e){return this.events[t]?.push(e)||(this.events[t]=[e]),()=>{this.events[t]=this.events[t]?.filter((t=>e!==t))}}off(t,e){this.events[t]=this.events[t]?.filter((t=>e!==t))}destroy(){this.events={}}},o=100/6,n={passive:!1},r=class{constructor(t,e={wheelMultiplier:1,touchMultiplier:1}){this.element=t,this.options=e,window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,n),this.element.addEventListener("touchstart",this.onTouchStart,n),this.element.addEventListener("touchmove",this.onTouchMove,n),this.element.addEventListener("touchend",this.onTouchEnd,n)}touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new s;on(t,e){return this.emitter.on(t,e)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,n),this.element.removeEventListener("touchstart",this.onTouchStart,n),this.element.removeEventListener("touchmove",this.onTouchMove,n),this.element.removeEventListener("touchend",this.onTouchEnd,n)}onTouchStart=t=>{const{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})};onTouchMove=t=>{const{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t,s=-(e-this.touchStart.x)*this.options.touchMultiplier,o=-(i-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})};onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})};onWheel=t=>{let{deltaX:e,deltaY:i,deltaMode:s}=t;e*=1===s?o:2===s?this.window.width:1,i*=1===s?o:2===s?this.window.height:1,e*=this.options.wheelMultiplier,i*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:e,deltaY:i,event:t})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}},l=t=>Math.min(1,1.001-Math.pow(2,-10*t)),Lenis=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;__rafID=null;isTouching;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new e;emitter=new s;dimensions;virtualScroll;constructor({wrapper:t=window,content:e=document.documentElement,eventsTarget:s=t,smoothWheel:o=!0,syncTouch:n=!1,syncTouchLerp:h=.075,touchInertiaExponent:a=1.7,duration:c,easing:p,lerp:d=.1,infinite:u=!1,orientation:m="vertical",gestureOrientation:v=("horizontal"===m?"both":"vertical"),touchMultiplier:g=1,wheelMultiplier:S=1,autoResize:w=!0,prevent:f,virtualScroll:y,overscroll:E=!0,autoRaf:T=!1,anchors:b=!1,autoToggle:z=!1,allowNestedScroll:_=!1,__experimental__naiveDimensions:L=!1}={}){window.lenisVersion="1.3.11",t&&t!==document.documentElement||(t=window),"number"==typeof c&&"function"!=typeof p?p=l:"function"==typeof p&&"number"!=typeof c&&(c=1),this.options={wrapper:t,content:e,eventsTarget:s,smoothWheel:o,syncTouch:n,syncTouchLerp:h,touchInertiaExponent:a,duration:c,easing:p,lerp:d,infinite:u,gestureOrientation:v,orientation:m,touchMultiplier:g,wheelMultiplier:S,autoResize:w,prevent:f,virtualScroll:y,overscroll:E,autoRaf:T,anchors:b,autoToggle:z,allowNestedScroll:_,__experimental__naiveDimensions:L},this.dimensions=new i(t,e,{autoResize:w}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.addEventListener("click",this.onClick,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new r(s,{touchMultiplier:g,wheelMultiplier:S}),this.virtualScroll.on("scroll",this.onVirtualScroll),this.options.autoToggle&&this.rootElement.addEventListener("transitionend",this.onTransitionEnd,{passive:!0}),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.removeEventListener("click",this.onClick,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this.__rafID&&cancelAnimationFrame(this.__rafID)}on(t,e){return this.emitter.on(t,e)}off(t,e){return this.emitter.off(t,e)}onScrollEnd=t=>{t instanceof CustomEvent||"smooth"!==this.isScrolling&&!1!==this.isScrolling||t.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent("scrollend",{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};onTransitionEnd=t=>{if(t.propertyName.includes("overflow")){const t=this.isHorizontal?"overflow-x":"overflow-y",e=getComputedStyle(this.rootElement)[t];["hidden","clip"].includes(e)?this.internalStop():this.internalStart()}};setScroll(t){this.isHorizontal?this.options.wrapper.scrollTo({left:t,behavior:"instant"}):this.options.wrapper.scrollTo({top:t,behavior:"instant"})}onClick=t=>{const e=t.composedPath().find((t=>t instanceof HTMLAnchorElement&&(t.getAttribute("href")?.startsWith("#")||t.getAttribute("href")?.startsWith("/#")||t.getAttribute("href")?.startsWith("./#"))));if(e){const t=e.getAttribute("href");if(t){const e="object"==typeof this.options.anchors&&this.options.anchors?this.options.anchors:void 0;let i=`#${t.split("#")[1]}`;["#","/#","./#","#top","/#top","./#top"].includes(t)&&(i=0),this.scrollTo(i,e)}}};onPointerDown=t=>{1===t.button&&this.reset()};onVirtualScroll=t=>{if("function"==typeof this.options.virtualScroll&&!1===this.options.virtualScroll(t))return;const{deltaX:e,deltaY:i,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:e,deltaY:i,event:s}),s.ctrlKey)return;if(s.lenisStopPropagation)return;const o=s.type.includes("touch"),n=s.type.includes("wheel");this.isTouching="touchstart"===s.type||"touchmove"===s.type;const r=0===e&&0===i;if(this.options.syncTouch&&o&&"touchstart"===s.type&&r&&!this.isStopped&&!this.isLocked)return void this.reset();const l="vertical"===this.options.gestureOrientation&&0===i||"horizontal"===this.options.gestureOrientation&&0===e;if(r||l)return;let h=s.composedPath();h=h.slice(0,h.indexOf(this.rootElement));const a=this.options.prevent;if(h.find((t=>t instanceof HTMLElement&&("function"==typeof a&&a?.(t)||t.hasAttribute?.("data-lenis-prevent")||o&&t.hasAttribute?.("data-lenis-prevent-touch")||n&&t.hasAttribute?.("data-lenis-prevent-wheel")||this.options.allowNestedScroll&&this.checkNestedScroll(t,{deltaX:e,deltaY:i})))))return;if(this.isStopped||this.isLocked)return void(s.cancelable&&s.preventDefault());if(!(this.options.syncTouch&&o||this.options.smoothWheel&&n))return this.isScrolling="native",this.animate.stop(),void(s.lenisStopPropagation=!0);let c=i;"both"===this.options.gestureOrientation?c=Math.abs(i)>Math.abs(e)?i:e:"horizontal"===this.options.gestureOrientation&&(c=e),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||0===this.animatedScroll&&i>0||this.animatedScroll===this.limit&&i<0))&&(s.lenisStopPropagation=!0),s.cancelable&&s.preventDefault();const p=o&&this.options.syncTouch,d=o&&"touchend"===s.type;d&&(c=Math.sign(this.velocity)*Math.pow(Math.abs(this.velocity),this.options.touchInertiaExponent)),this.scrollTo(this.targetScroll+c,{programmatic:!1,...p?{lerp:d?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}onNativeScroll=()=>{if(null!==this._resetVelocityTimeout&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(!1===this.isScrolling||"native"===this.isScrolling){const t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isStopped||(this.isScrolling="native"),this.emit(),0!==this.velocity&&(this._resetVelocityTimeout=setTimeout((()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()}),400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty("overflow"):this.internalStart())}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty("overflow","clip"):this.internalStop())}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=t=>{const e=t-(this.time||t);this.time=t,this.animate.advance(.001*e),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))};scrollTo(e,{offset:i=0,immediate:s=!1,lock:o=!1,duration:n=this.options.duration,easing:r=this.options.easing,lerp:h=this.options.lerp,onStart:a,onComplete:c,force:p=!1,programmatic:d=!0,userData:u}={}){if(!this.isStopped&&!this.isLocked||p){if("string"==typeof e&&["top","left","start"].includes(e))e=0;else if("string"==typeof e&&["bottom","right","end"].includes(e))e=this.limit;else{let t;if("string"==typeof e?t=document.querySelector(e):e instanceof HTMLElement&&e?.nodeType&&(t=e),t){if(this.options.wrapper!==window){const t=this.rootElement.getBoundingClientRect();i-=this.isHorizontal?t.left:t.top}const s=t.getBoundingClientRect();e=(this.isHorizontal?s.left:s.top)+this.animatedScroll}}if("number"==typeof e){if(e+=i,e=Math.round(e),this.options.infinite){if(d){this.targetScroll=this.animatedScroll=this.scroll;const t=e-this.animatedScroll;t>this.limit/2?e-=this.limit:t<-this.limit/2&&(e+=this.limit)}}else e=t(0,e,this.limit);if(e===this.targetScroll)return a?.(this),void c?.(this);if(this.userData=u??{},s)return this.animatedScroll=this.targetScroll=e,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),c?.(this),this.userData={},void requestAnimationFrame((()=>{this.dispatchScrollendEvent()}));d||(this.targetScroll=e),"number"==typeof n&&"function"!=typeof r?r=l:"function"==typeof r&&"number"!=typeof n&&(n=1),this.animate.fromTo(this.animatedScroll,e,{duration:n,easing:r,lerp:h,onStart:()=>{o&&(this.isLocked=!0),this.isScrolling="smooth",a?.(this)},onUpdate:(t,e)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=t-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=t,this.setScroll(this.scroll),d&&(this.targetScroll=t),e||this.emit(),e&&(this.reset(),this.emit(),c?.(this),this.userData={},requestAnimationFrame((()=>{this.dispatchScrollendEvent()})),this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame((()=>{this._preventNextNativeScrollEvent=!1}))}checkNestedScroll(t,{deltaX:e,deltaY:i}){const s=Date.now(),o=t._lenis??={};let n,r,l,h,a,c,p,d;const u=this.options.gestureOrientation;if(s-(o.time??0)>2e3){o.time=Date.now();const e=window.getComputedStyle(t);o.computedStyle=e;const i=e.overflowX,s=e.overflowY;if(n=["auto","overlay","scroll"].includes(i),r=["auto","overlay","scroll"].includes(s),o.hasOverflowX=n,o.hasOverflowY=r,!n&&!r)return!1;if("vertical"===u&&!r)return!1;if("horizontal"===u&&!n)return!1;a=t.scrollWidth,c=t.scrollHeight,p=t.clientWidth,d=t.clientHeight,l=a>p,h=c>d,o.isScrollableX=l,o.isScrollableY=h,o.scrollWidth=a,o.scrollHeight=c,o.clientWidth=p,o.clientHeight=d}else l=o.isScrollableX,h=o.isScrollableY,n=o.hasOverflowX,r=o.hasOverflowY,a=o.scrollWidth,c=o.scrollHeight,p=o.clientWidth,d=o.clientHeight;if(!n&&!r||!l&&!h)return!1;if(!("vertical"!==u||r&&h))return!1;if(!("horizontal"!==u||n&&l))return!1;let m,v,g,S,w,f;if("horizontal"===u)m="x";else if("vertical"===u)m="y";else{0!==e&&n&&l&&(m="x"),0!==i&&r&&h&&(m="y")}if(!m)return!1;if("x"===m)v=t.scrollLeft,g=a-p,S=e,w=n,f=l;else{if("y"!==m)return!1;v=t.scrollTop,g=c-d,S=i,w=r,f=h}return(S>0?v<g:v>0)&&w&&f}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return"horizontal"===this.options.orientation}get actualScroll(){const t=this.options.wrapper;return this.isHorizontal?t.scrollX??t.scrollLeft:t.scrollY??t.scrollTop}get scroll(){return this.options.infinite?(t=this.animatedScroll,e=this.limit,(t%e+e)%e):this.animatedScroll;var t,e}get progress(){return 0===this.limit?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return"smooth"===this.isScrolling}get className(){let t="lenis";return this.options.autoToggle&&(t+=" lenis-autoToggle"),this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),"smooth"===this.isScrolling&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}};globalThis.Lenis=Lenis,globalThis.Lenis.prototype=Lenis.prototype;</script>
 <div id="auth-gate" class="auth-gate">
   <div class="auth-resume" role="status"><svg class="brand-logo" aria-hidden="true"><use href="#pt-logo"/></svg><div id="resume-msg">Ouverture de ton compte…</div></div>
-  <div class="auth-gate-inner">
-    <div class="auth-gate-pitch">
-      <div class="wordmark"><svg class="brand-logo" aria-hidden="true"><use href="#pt-logo"/></svg><span class="mark">PAPER <span>TAPE</span></span></div>
-      <h1 class="auth-gate-title">Apprends les marchés en tradant.<span>Sans risquer un euro.</span></h1>
-      <p class="auth-gate-tagline">La plateforme de trading simulé de l'École de la Bourse — ouvre des positions sur crypto, or et indices avec de l'argent fictif, grimpe dans le classement de l'asso, et apprends en pratiquant.</p>
-      <ul class="auth-gate-features">
-        <li class="auth-gate-feature">
-          <div class="auth-gate-feature-icon">📟</div>
-          <div class="auth-gate-feature-text"><strong>Terminal de trading en temps réel</strong> — long/short avec levier sur BTC, ETH, SOL, EUR/USD, Or, Argent, SPY, Nasdaq, prix en direct via Binance.</div>
-        </li>
-        <li class="auth-gate-feature">
-          <div class="auth-gate-feature-icon">🏆</div>
-          <div class="auth-gate-feature-text"><strong>Classement EDB</strong> — ton équité comparée en direct à celle de tous les autres traders de l'association.</div>
-        </li>
-        <li class="auth-gate-feature">
-          <div class="auth-gate-feature-icon">📚</div>
-          <div class="auth-gate-feature-text"><strong>Connaissances &amp; Quiz</strong> — les bases pour comprendre ce que tu trades, un quiz par sujet pour tester ce que tu as retenu, et Superflash pour des bonus de capital.</div>
-        </li>
-        <li class="auth-gate-feature">
-          <div class="auth-gate-feature-icon">💎</div>
-          <div class="auth-gate-feature-text"><strong>Concours EDB+</strong> — enchaîne les Challenges Prop Firm 200 000 $ et gagne une vraie Prop Firm 100 000 $ ou 400 € offerts par l'association.</div>
-        </li>
-      </ul>
-      <div class="auth-gate-ticker">
-        <div class="auth-gate-ticker-track" id="gate-ticker-track"></div>
+  <div class="auth-gate-inner gx">
+    <section class="gx-l">
+      <canvas id="gx-tape" aria-hidden="true"></canvas>
+      <div class="gx-logo"><svg class="brand-logo" aria-hidden="true"><use href="#pt-logo"/></svg><span>Paper <b>Tape</b></span></div>
+      <div class="gx-p">
+        <h1 class="auth-gate-title">Apprends les marchés en tradant.<span>Sans risquer un euro.</span></h1>
+        <p>Le terminal de trading simulé de l'École de la Bourse. Les prix sont réels, l'argent est fictif.</p>
+        <ul><li class="auth-gate-feature">Crypto, actions, indices, or et devises en direct</li><li class="auth-gate-feature">Un classement entre les membres de l'asso</li><li class="auth-gate-feature">Des cours et des quiz pour comprendre ce que tu fais</li><li class="auth-gate-feature">Concours EDB+ : une Prop Firm 100 000 $ ou 400 € à gagner</li></ul>
       </div>
-    </div>
-    <div class="auth-gate-card">
-      <div class="gate-card-brand"><svg class="brand-logo" aria-hidden="true"><use href="#pt-logo"/></svg><span>Paper <b>Tape</b></span></div>
-      <div class="gate-last" id="gate-last-hint" hidden></div>
-      <label class="gate-consent" id="gate-consent">
-        <input type="checkbox" id="gate-consent-cb">
-        <span class="gate-consent-box" aria-hidden="true"></span>
-        <span class="gate-consent-txt">J'ai lu et j'accepte les <a href="#" id="gate-terms-link">conditions d'utilisation et l'avertissement sur les risques</a>.</span>
-      </label>
-      <button type="button" class="google-btn" id="gate-google-btn">
-        <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    </section>
+    <section class="gx-r" id="gx-card" data-m="login">
+      <div class="gx-f">
+        <h2 id="gx-t">Te revoilà.</h2>
+        <div class="gx-m" role="group" aria-label="Connexion ou inscription"><button type="button" data-gx="login" aria-pressed="true">Se connecter</button><button type="button" data-gx="signup" aria-pressed="false">Créer un compte</button></div>
+        <div class="gate-last" id="gate-last-hint" hidden></div>
+        <button type="button" class="google-btn" id="gate-google-btn"><svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path fill="#4285F4" d="M17.64 9.2045c0-.6381-.0573-1.2518-.1636-1.8409H9v3.4814h4.8436c-.2086 1.125-.8427 2.0782-1.7959 2.7164v2.2581h2.9087c1.7018-1.5668 2.6836-3.874 2.6836-6.615z"/>
           <path fill="#34A853" d="M9 18c2.43 0 4.4673-.8059 5.9564-2.1818l-2.9087-2.2581c-.8059.54-1.8368.8591-3.0477.8591-2.3436 0-4.3282-1.5832-5.0359-3.7104H.9573v2.3318C2.4382 15.9832 5.4818 18 9 18z"/>
           <path fill="#FBBC05" d="M3.9641 10.71c-.18-.54-.2827-1.1168-.2827-1.71s.1027-1.17.2827-1.71V4.9582H.9573A8.9965 8.9965 0 000 9c0 1.4523.3477 2.8264.9573 4.0418L3.9641 10.71z"/>
           <path fill="#EA4335" d="M9 3.5795c1.3214 0 2.5077.4541 3.4405 1.346l2.5813-2.5814C13.4632.8918 11.4259 0 9 0 5.4818 0 2.4382 2.0168.9573 4.9582L3.9641 7.29C4.6718 5.1627 6.6564 3.5795 9 3.5795z"/>
-        </svg>
-        <span>Continuer avec Google</span>
-      </button>
-      <div class="chart-note" style="text-align:center;margin:14px 0;font-size:11px;color:var(--text-faint);">— ou —</div>
-      <div class="field-row"><label>Email</label><input type="email" id="gate-email-input" class="tpsl-input" placeholder="toi@exemple.com" autocomplete="email"></div>
-      <div class="field-row"><label>Mot de passe</label><input type="password" id="gate-password-input" class="tpsl-input" placeholder="••••••••" autocomplete="current-password"></div>
-      <div class="chart-note" id="gate-msg" style="margin:8px 0;min-height:14px;"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn-secondary" id="gate-signup-btn" style="flex:1;">Créer un compte</button>
-        <button class="btn-primary" id="gate-password-btn" style="flex:1;">Se connecter</button>
+        </svg><span>Continuer avec Google</span></button>
+        <p class="gx-or"><span>ou avec ton email</span></p>
+        <label class="gx-i" for="gate-email-input">Email</label>
+        <input type="email" id="gate-email-input" placeholder="toi@exemple.com" autocomplete="email" autocapitalize="off" spellcheck="false">
+        <div class="gx-i"><label for="gate-password-input">Mot de passe</label><button type="button" id="gate-forgot-btn">Mot de passe oublié ?</button></div>
+        <div class="gx-w"><input type="password" id="gate-password-input" placeholder="••••••••" autocomplete="current-password"><button type="button" id="gx-eye" aria-pressed="false">Voir</button></div>
+        <label class="gate-consent" id="gate-consent"><input type="checkbox" id="gate-consent-cb"><span class="gate-consent-box" aria-hidden="true"></span><span class="gate-consent-txt">J'ai lu et j'accepte les <a href="#" id="gate-terms-link">conditions d'utilisation et l'avertissement sur les risques</a>.</span></label>
+        <div id="gate-msg" role="status" aria-live="polite"></div>
+        <button class="btn-primary gx-go" id="gate-password-btn">Se connecter</button>
+        <button class="btn-primary gx-go" id="gate-signup-btn">Créer mon compte</button>
+        <p class="gx-n">Tu commences avec 100 000 $ fictifs. Aucun dépôt, aucun argent réel.</p>
       </div>
-      <div style="text-align:right;margin-top:6px;">
-        <button type="button" id="gate-forgot-btn" style="background:none;border:none;color:var(--text-dim);text-decoration:underline;cursor:pointer;font-size:11px;padding:0;font-family:var(--sans);">Mot de passe oublié ?</button>
-      </div>
-    </div>
+    </section>
   </div>
 </div>
 
@@ -8163,33 +8147,29 @@
     <!-- ================= TERMINAL ================= -->
     <section class="view active" id="view-terminal">
       <div class="easy-term" id="easy-term">
-        <div class="card easy-list">
-          <h3 class="easy-h">Marchés</h3>
-          <input type="search" id="easy-search" class="easy-search" placeholder="Rechercher (Bitcoin, Apple…)" autocomplete="off">
-          <div class="easy-rows" id="easy-rows"></div>
-        </div>
-        <div class="easy-chart" id="easy-chart-slot"></div>
-        <div class="easy-side">
-          <div class="card easy-trade">
-            <div class="easy-asset"><span id="easy-ic" class="easy-ic"></span><div><b id="easy-name">—</b><small id="easy-chg"></small></div><span class="easy-price num" id="easy-price">—</span></div>
-            <div class="easy-cash">Argent disponible <b class="num" id="easy-cash">—</b></div>
-            <label class="easy-lbl" for="easy-amt">Combien tu investis ?</label>
-            <div class="easy-amt-row"><input type="number" id="easy-amt" min="10" step="10" value="1000" inputmode="decimal"><span>$</span></div>
-            <div class="easy-chips" id="easy-chips"><button type="button" data-easy-amt="100">100 $</button><button type="button" data-easy-amt="500">500 $</button><button type="button" data-easy-amt="1000" class="on">1 000 $</button><button type="button" data-easy-amt="5000">5 000 $</button></div>
-            <div class="easy-go">
-              <button type="button" class="easy-up" data-easy-side="long"><b>📈 Ça va monter</b><small>J'achète</small></button>
-              <button type="button" class="easy-down" data-easy-side="short"><b>📉 Ça va baisser</b><small>Je vends</small></button>
-            </div>
-            <label class="easy-prot"><input type="checkbox" id="easy-prot" checked> Couper automatiquement si je perds 10 %</label>
-            <div class="easy-msg" id="easy-msg" role="status" aria-live="polite"></div>
+        <aside class="ez-l" aria-label="Marchés">
+          <input type="search" id="easy-search" class="ez-q" placeholder="Chercher" aria-label="Chercher un marché" autocomplete="off">
+          <div class="ez-rows" id="easy-rows"></div>
+        </aside>
+        <section class="ez-m">
+          <header class="ez-h"><span id="easy-ic" class="ez-ic"></span><div class="ez-n"><h2 id="easy-name">–</h2><span id="easy-chg"></span></div><b class="ez-px" id="easy-price">–</b><div class="ez-t" id="easy-tf" role="group" aria-label="Période affichée"></div></header>
+          <div class="ez-c" id="easy-chart-slot"></div>
+          <div class="ez-p"><section><h3>Tes trades en cours</h3><div id="easy-pos-list"></div></section><section><h3>Derniers résultats</h3><div id="easy-hist"></div></section></div>
+        </section>
+        <aside class="ez-r">
+          <h2 id="easy-ask">Dans quel sens ?</h2>
+          <label class="ez-lb" for="easy-amt">Ta mise</label>
+          <div class="ez-a"><input type="number" id="easy-amt" min="10" step="10" value="1000" inputmode="decimal"><span>$</span></div>
+          <div class="ez-k" id="easy-chips"><button type="button" data-easy-amt="100">100</button><button type="button" data-easy-amt="500">500</button><button type="button" data-easy-amt="1000" class="on">1 000</button><button type="button" data-easy-amt="5000">5 000</button></div>
+          <p class="ez-free">Il te reste <b id="easy-cash">–</b> d'argent fictif.</p>
+          <div class="ez-s"><label for="easy-mv">Si le prix bouge de <output id="easy-mv-o">5 %</output></label><input type="range" id="easy-mv" min="1" max="20" step="1" value="5"><dl><div><dt>Dans ton sens</dt><dd class="easy-up-t" id="easy-win"></dd></div><div><dt>Contre toi</dt><dd class="easy-dn-t" id="easy-loss"></dd></div></dl><p id="easy-fee"></p></div>
+          <label class="ez-sw"><input type="checkbox" role="switch" id="easy-prot" checked><i aria-hidden="true"></i><span><b>Protection</b>Le trade se ferme tout seul si tu perds 10 %.</span></label>
+          <div class="ez-b">
+            <div class="ez-msg" id="easy-msg" role="status" aria-live="polite"></div>
+            <div class="ez-go"><button type="button" class="ez-up" data-easy-side="long"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg>Ça va monter</button><button type="button" class="ez-dn" data-easy-side="short"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 9v9H9"/></svg>Ça va baisser</button></div>
+            <button type="button" class="ez-pro" id="easy-pro">Passer au terminal complet</button>
           </div>
-          <div class="card easy-pos">
-            <h3 class="easy-h">Mes trades en cours</h3>
-            <div id="easy-pos-list"></div>
-            <h3 class="easy-h easy-h2">Derniers résultats</h3>
-            <div id="easy-hist"></div>
-          </div>
-        </div>
+        </aside>
       </div>
       <div class="terminal-grid">
         <div class="widget-col" data-col="0">
@@ -9016,7 +8996,7 @@
     <button type="button" class="mtb-more" id="mtb-more-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
   </div>
 
-  <div class="app-version-tag" id="app-version-tag">v4561 · © 2026 École de la Bourse · tous droits réservés</div>
+  <div class="app-version-tag" id="app-version-tag">v4570 · © 2026 École de la Bourse · tous droits réservés</div>
   <div class="new-build" id="new-build" role="status" hidden><span>🔄 Nouvelle version de Paper Tape disponible</span><button type="button" id="new-build-go">Recharger</button><button type="button" id="new-build-x" aria-label="Plus tard" title="Plus tard">✕</button></div>
   <div class="badge-toast" id="badge-toast" hidden></div>
   <button class="feedback-fab" id="feedback-fab" title="Signaler un bug / proposer une idée">💬<span class="fab-badge" id="feedback-fab-badge" hidden></span></button>
@@ -10044,11 +10024,28 @@ function edbPlusTease(k){
 // marché, protection -10 % optionnelle) et les trades en cours avec leur
 // gain / perte. Le widget graphique est déplacé dans le terminal facile puis
 // remis à sa place (layout) en sortant. Préférence gardée sur l'appareil.
-const EZ = {timer:0, posKey:"", listKey:"", amt:1000};
+const EZ = {ind:null, seen:null, t:-1, timer:0, posKey:"", listKey:"", amt:1000};
 function easyOn(){ return document.documentElement.classList.contains("pt-beginner"); }
 function easyMountChart(){
   const slot = document.getElementById("easy-chart-slot"), ch = widgetEl("chart");
   if (slot && ch && ch.parentElement!==slot) slot.appendChild(ch);
+}
+// Réglages du terminal complet mis de côté pendant le mode débutant, puis rendus à l'identique.
+const EZ_TFKEY = "paperTapeEzBack", EZ_T = [["1 jour","15m",96],["1 semaine","1h",168],["1 mois","4h",180],["1 an","1d",365]];
+function ezPlain(on){
+  if (on && !EZ.ind){
+    EZ.ind = {}; EZ.seen = {}; const off = VIEW_INDS.concat(["tpo","tpoVp","fpLens","fpAgg","bookAgg","vpAgg","liq","qt","legend","trades"]).filter(k=>k!=="vol" && typeof chartInd[k]==="boolean");
+    off.forEach(k=>{ EZ.ind[k] = chartInd[k]; EZ.seen[k] = chartIndSeen[k]; chartInd[k] = false; chartIndSeen[k] = "false"; }); EZ.ind.vol = chartInd.vol; EZ.seen.vol = chartIndSeen.vol; chartInd.vol = true; chartIndSeen.vol = "true"; // « vu » suit : rien de ceci n'est enregistré
+    if (!termGet(EZ_TFKEY)) termPut(EZ_TFKEY, JSON.stringify([currentTimeframe, chartZoomCount]));
+    chartYManual = null; chartPan = 0; try{ drawSetTool(null); }catch(e){}
+  } else if (!on && EZ.ind){
+    Object.keys(EZ.ind).forEach(k=>{ chartInd[k] = EZ.ind[k]; chartIndSeen[k] = EZ.seen[k]; }); EZ.ind = null; EZ.t = -1; chartYManual = null; chartPan = 0;
+    let b = null; try{ b = JSON.parse(termGet(EZ_TFKEY)||"null"); }catch(e){} termPut(EZ_TFKEY, null); if (b){ if (b[0]) tfSelect(b[0]); if (b[1]>0) setTimeout(()=>chartZoomTo(b[1], null), 60); }
+  }
+}
+function ezPeriod(i){
+  EZ.t = i; try{ localStorage.setItem("paperTapeEzT", i); }catch(e){} document.querySelectorAll("[data-ez-t]").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.ezT===i));
+  chartYManual = null; chartPan = 0; tfSelect(EZ_T[i][1]); const z = ()=>{ if (EZ.t===i && easyOn()){ chartPan = 0; chartZoomTo(EZ_T[i][2]+4, null); updateChart(); } }; z(); [500, 1400, 3000].forEach(t=>setTimeout(z, t));
 }
 function setBeginnerMode(on){
   on = !!on;
@@ -10060,69 +10057,55 @@ function setBeginnerMode(on){
   clearInterval(EZ.timer);
   if (on){
     const src = document.getElementById("chart-src-internal"); if (src && !src.classList.contains("active")) src.click();
-    const tf = document.querySelector('#tf-seg [data-tf].active');
-    if (tf && ["1m","30m","4h","1w"].indexOf(tf.dataset.tf)!==-1){ const t = document.querySelector('#tf-seg [data-tf="15m"]'); if (t) t.click(); }
-    easyMountChart();
+    ezPlain(true); easyMountChart(); window.scrollTo(0, 0);
     EZ.posKey = EZ.listKey = "";
+    const T = document.getElementById("easy-tf"); if (T && !T.children.length) T.innerHTML = EZ_T.map((x, i)=>'<button type="button" data-ez-t="'+i+'" aria-pressed="false">'+x[0]+'</button>').join("");
+    let i = 0; try{ i = +(localStorage.getItem("paperTapeEzT")||0); }catch(e){} ezPeriod(EZ_T[i] ? i : 0);
     easyRender();
     EZ.timer = setInterval(()=>{ if (easyOn() && document.body.dataset.view==="terminal" && !document.hidden) easyRender(); }, 1000);
   } else if (was){
-    try{ applyWidgetLayout(loadWidgetLayout()); applyWidgetFreeState(); }catch(e){}
+    ezPlain(false); try{ applyWidgetLayout(loadWidgetLayout()); applyWidgetFreeState(); }catch(e){}
   }
   window.dispatchEvent(new Event("resize"));
   if (typeof updateChart==="function") setTimeout(updateChart, 50);
 }
+const ezIc = a=>'<span class="ez-ic" style="--c:'+(a.color||"var(--accent)")+'" aria-hidden="true">'+escapeHtml(a.icon||(a.symbol||"?")[0])+'</span>', ezNm = a=>String(a.name||a.symbol).split(" (")[0].split(" —")[0];
+function ezSim(){ // ce que rapporte ou coûte la mise, protection comprise
+  const $ = id=>document.getElementById(id), a = Math.max(0, parseFloat($("easy-amt").value)||0), mv = +$("easy-mv").value, pr = $("easy-prot").checked, cut = pr && mv>=10, l = a*(cut ? 10 : mv)/100;
+  $("easy-mv-o").textContent = mv+" %"; $("easy-win").textContent = "+"+fmtMoney(a*mv/100); $("easy-loss").textContent = fmtMoney(-l);
+  $("easy-fee").textContent = (cut ? "La protection ferme le trade à 10 % de perte. " : "")+"Frais en plus : "+fmtMoney(a*TAKER_FEE_RATE)+" à l'entrée, autant à la sortie.";
+  document.querySelectorAll("[data-easy-amt]").forEach(x=>x.classList.toggle("on", +x.dataset.easyAmt===a));
+}
 function easyRender(){
-  const A = ASSETS.find(a=>a.symbol===selectedSymbol) || ASSETS[0], m = market[A.symbol] || {};
-  const $ = id=>document.getElementById(id);
-  // Liste des marchés : reconstruite seulement si la recherche change.
-  const q = ($("easy-search").value||"").trim().toLowerCase();
-  const list = ASSETS.filter(a=>!q || a.symbol.toLowerCase().includes(q) || (a.name||"").toLowerCase().includes(q));
-  const lk = q+"|"+list.length;
+  const A = ASSETS.find(a=>a.symbol===selectedSymbol) || ASSETS[0], m = market[A.symbol] || {}, $ = id=>document.getElementById(id), up = v=>v>=0 ? "easy-up-t" : "easy-dn-t";
+  const q = ($("easy-search").value||"").trim().toLowerCase(), list = ASSETS.filter(a=>!q || a.symbol.toLowerCase().includes(q) || (a.name||"").toLowerCase().includes(q)), lk = q+"|"+list.length;
   if (lk!==EZ.listKey){
     EZ.listKey = lk;
-    $("easy-rows").innerHTML = list.map(a=>'<button type="button" class="easy-row" data-easy-sym="'+a.symbol+'"><span class="easy-ic" style="--c:'+(a.color||"var(--accent)")+'">'+escapeHtml(a.icon||a.symbol[0])+'</span><span style="min-width:0;"><b>'+escapeHtml(a.name)+'</b><small>'+escapeHtml(a.symbol)+'</small></span><span class="r"><b data-ez-px></b><small data-ez-ch></small></span></button>').join("") || '<div class="easy-empty">Aucun marché trouvé.</div>';
+    $("easy-rows").innerHTML = list.map(a=>'<button type="button" class="ez-row" data-easy-sym="'+a.symbol+'">'+ezIc(a)+'<b>'+escapeHtml(ezNm(a))+'</b><span class="r" data-ez-px></span><small>'+escapeHtml(a.symbol)+'</small><small class="r" data-ez-ch></small></button>').join("") || '<p class="easy-empty">Aucun marché trouvé.</p>';
   }
   $("easy-rows").querySelectorAll("[data-easy-sym]").forEach(r=>{
-    const mk = market[r.dataset.easySym] || {}, a = mk.cfg || {};
-    r.classList.toggle("on", r.dataset.easySym===A.symbol);
+    const mk = market[r.dataset.easySym] || {}, a = mk.cfg || {}, on = r.dataset.easySym===A.symbol, was = r.classList.contains("on");
+    r.classList.toggle("on", on); r.setAttribute("aria-pressed", on); if (on && !was){ const bx = $("easy-rows"); bx.scrollTo({left:r.offsetLeft-bx.offsetLeft-60, top:r.offsetTop-bx.offsetTop-60}); }
     r.querySelector("[data-ez-px]").textContent = mk.last!=null ? fmtPrice(mk.last, a.decimals) : "…";
-    const c = r.querySelector("[data-ez-ch]"), v = mk.changePct||0;
-    c.textContent = mk.last!=null ? fmtPct(v) : ""; c.className = v>=0 ? "easy-up-t" : "easy-dn-t";
+    const c = r.querySelector("[data-ez-ch]"), v = mk.changePct||0; c.textContent = mk.last!=null ? fmtPct(v) : ""; c.className = "r "+up(v);
   });
-  // Ticket
-  $("easy-ic").textContent = A.icon || A.symbol[0]; $("easy-ic").style.setProperty("--c", A.color || "var(--accent)");
-  $("easy-name").textContent = A.name;
-  const v = m.changePct||0;
-  $("easy-chg").textContent = m.last!=null ? fmtPct(v)+" aujourd'hui" : "Prix en chargement…";
-  $("easy-chg").className = m.last!=null ? (v>=0 ? "easy-up-t" : "easy-dn-t") : "";
-  $("easy-price").textContent = m.last!=null ? fmtPrice(m.last, A.decimals) : "—";
-  $("easy-cash").textContent = fmtMoney(Math.max(0, freeBalance()));
-  // Trades en cours : structure reconstruite seulement si la liste change.
-  const P = state.positions || [];
-  const pk = P.map(p=>p.id).join(",");
+  $("easy-ic").textContent = A.icon || A.symbol[0]; $("easy-ic").style.setProperty("--c", A.color || "var(--accent)"); $("easy-name").textContent = ezNm(A);
+  const v = m.changePct||0; $("easy-chg").textContent = m.last!=null ? fmtPct(v)+" aujourd'hui" : "Prix en chargement…"; $("easy-chg").className = m.last!=null ? up(v) : "";
+  $("easy-price").textContent = m.last!=null ? fmtPrice(m.last, A.decimals) : "–"; const ask = "Dans quel sens va "+ezNm(A)+" ?"; if ($("easy-ask").textContent!==ask) $("easy-ask").textContent = ask;
+  $("easy-cash").textContent = fmtMoney(Math.max(0, freeBalance())); ezSim();
+  const P = state.positions || [], H = (state.history||[]).slice(0, 8), pk = P.map(p=>p.id).join(",")+"|"+(state.history||[]).length;
   if (pk!==EZ.posKey){
     EZ.posKey = pk;
-    $("easy-pos-list").innerHTML = P.length ? P.map(p=>{
-      const a = (market[p.symbol]||{}).cfg || {};
-      return '<div class="easy-p" data-ez-pos="'+p.id+'"><div class="l"><b>'+escapeHtml(a.name||p.symbol)+' · '+(p.side==="long" ? "📈 Hausse" : "📉 Baisse")+'</b><small>Investi '+fmtMoney(p.initMargin)+(p.leverage>1.01 ? " · levier ×"+(+p.leverage.toFixed(1)) : "")+'</small></div>'+
-        '<div class="pnl" data-ez-pnl></div><button type="button" class="easy-close" data-easy-close="'+p.id+'">Fermer</button></div>';
-    }).join("") : '<div class="easy-empty">Aucun trade en cours. Choisis un marché puis « Ça va monter » ou « Ça va baisser ».</div>';
-    const H = (state.history||[]).slice(0,5);
-    $("easy-hist").innerHTML = H.length ? H.map(h=>{
-      const a = (market[h.symbol]||{}).cfg || {}, up = (h.pnl||0)>=0;
-      return '<div class="easy-p"><div class="l"><b>'+escapeHtml(a.name||h.symbol)+' · '+(h.side==="long" ? "Hausse" : "Baisse")+'</b><small>'+(h.reason==="sl" ? "Coupé par la protection" : h.reason==="liquidated" ? "Liquidé" : h.reason==="tp" ? "Objectif atteint" : "Fermé")+'</small></div><div class="pnl '+(up ? "easy-up-t" : "easy-dn-t")+'">'+(up ? "+" : "")+fmtMoney(h.pnl||0)+'</div></div>';
-    }).join("") : '<div class="easy-empty">Pas encore de trade terminé.</div>';
+    $("easy-pos-list").innerHTML = P.length ? P.map(p=>{ const a = (market[p.symbol]||{}).cfg || p; return '<div class="ez-i" data-go-sym="'+p.symbol+'" tabindex="0" data-ez-pos="'+p.id+'"><div><b>'+escapeHtml(ezNm(a))+', '+(p.side==="long" ? "à la hausse" : "à la baisse")+'</b><small>Mise '+fmtMoney(p.initMargin)+(p.leverage>1.01 ? ", levier x"+(+p.leverage.toFixed(1)) : "")+'</small></div><div class="g" data-ez-pnl></div><button type="button" data-easy-close="'+p.id+'">Fermer</button></div>'; }).join("") : '<p class="easy-empty">Aucun trade pour l\'instant. Choisis ta mise, puis « Ça va monter » ou « Ça va baisser ».</p>';
+    $("easy-hist").innerHTML = H.length ? H.map(h=>{ const a = (market[h.symbol]||{}).cfg || h, w = h.pnl||0; return '<div class="ez-i"><div><b>'+escapeHtml(ezNm(a))+', '+(h.side==="long" ? "hausse" : "baisse")+'</b><small>'+(h.reason==="sl" ? "Fermé par la protection" : h.reason==="liquidated" ? "Liquidé, mise perdue" : h.reason==="tp" ? "Objectif atteint" : "Fermé par toi")+'</small></div><div class="g '+up(w)+'">'+(w>=0 ? "+" : "")+fmtMoney(w)+'</div></div>'; }).join("") : '<p class="easy-empty">Tes trades fermés s\'afficheront ici.</p>';
   }
   P.forEach(p=>{
-    const el = document.querySelector('[data-ez-pos="'+p.id+'"] [data-ez-pnl]'); if (!el) return;
-    const u = hasLive(p.symbol) ? posUnrealized(p) : 0, pc = p.initMargin>0 ? u/p.initMargin*100 : 0;
-    el.className = "pnl "+(u>=0 ? "easy-up-t" : "easy-dn-t");
-    el.innerHTML = (u>=0 ? "+" : "")+fmtMoney(u)+'<small>'+fmtPct(pc)+'</small>';
+    const el = document.querySelector('[data-ez-pos="'+p.id+'"] [data-ez-pnl]'); if (!el) return; const u = hasLive(p.symbol) ? posUnrealized(p) : 0, pc = p.initMargin>0 ? u/p.initMargin*100 : 0;
+    el.className = "g "+up(u); el.innerHTML = (u>=0 ? "+" : "")+fmtMoney(u)+'<small>'+fmtPct(pc)+'</small>';
   });
 }
 function easyTrade(side){
-  const msg = document.getElementById("easy-msg"); msg.className = "easy-msg";
+  const msg = document.getElementById("easy-msg"); msg.className = "ez-msg";
   const sym = selectedSymbol;
   if (RPV && sym===RPV.sym){ msg.textContent = "Replay en cours : reviens au terminal pour trader."; return; }
   if (currentBookName()==="prop" && state.challenge && state.challenge.phase==="failed"){ msg.textContent = "Ce compte prop est gelé (challenge échoué)."; return; }
@@ -10142,8 +10125,8 @@ function easyTrade(side){
     state.cash -= fee;
     mirrorOrderToOtherBook("market", {symbol:sym, side, mode:"cross", leverage:1, entry, notional:amt, tpVal:null, slVal});
     renderAll(); persistAccount(); checkTradeBadges();
-    msg.className = "easy-msg ok";
-    msg.textContent = (side==="long" ? "C'est parti : tu gagnes si le prix monte." : "C'est parti : tu gagnes si le prix baisse.")+" Suis ton trade juste en dessous.";
+    msg.className = "ez-msg ok";
+    msg.textContent = (side==="long" ? "C'est parti : tu gagnes si le prix monte." : "C'est parti : tu gagnes si le prix baisse.")+" Tu le suis dans « Tes trades en cours ».";
     EZ.posKey = ""; easyRender();
   }catch(e){
     console.error("easyTrade failed", e);
@@ -10162,12 +10145,14 @@ function initBeginnerMode(){
   if (T){
     T.addEventListener("click", e=>{
       const r = e.target.closest("[data-easy-sym]"); if (r){ selectSymbol(r.dataset.easySym); easyRender(); return; }
-      const c = e.target.closest("[data-easy-amt]"); if (c){ document.getElementById("easy-amt").value = c.dataset.easyAmt; T.querySelectorAll("[data-easy-amt]").forEach(x=>x.classList.toggle("on", x===c)); return; }
+      const c = e.target.closest("[data-easy-amt]"); if (c){ document.getElementById("easy-amt").value = c.dataset.easyAmt; ezSim(); return; }
+      const t = e.target.closest("[data-ez-t]"); if (t){ ezPeriod(+t.dataset.ezT); return; }
+      if (e.target.closest("#easy-pro")){ document.getElementById("beginner-btn").click(); return; }
       const g = e.target.closest("[data-easy-side]"); if (g){ easyTrade(g.dataset.easySide); return; }
       const x = e.target.closest("[data-easy-close]"); if (x){ closePosition(x.dataset.easyClose, "closed"); EZ.posKey = ""; easyRender(); return; }
     });
     document.getElementById("easy-search").addEventListener("input", ()=>easyRender());
-    document.getElementById("easy-amt").addEventListener("input", ()=>T.querySelectorAll("[data-easy-amt]").forEach(x=>x.classList.toggle("on", x.dataset.easyAmt===document.getElementById("easy-amt").value)));
+    ["easy-amt", "easy-mv", "easy-prot"].forEach(k=>document.getElementById(k).addEventListener("input", ezSim));
   }
   setBeginnerMode(on);
 }
@@ -12567,6 +12552,36 @@ function initGateTicker(){
   const chips = visibleAssets().map(a=>'<span class="auth-gate-ticker-item">'+a.icon+' <b>'+a.symbol+'</b> '+escapeHtml(a.name.split(" (")[0].split(" —")[0])+'</span>').join("");
   track.innerHTML = chips + chips; // duplicated once for a seamless loop
 }
+/* ---------- Page de connexion (v4570) : la bande de papier ---------- */
+// Deux rubans imprimés traversent la page. Rien n'est chargé avant la connexion : ils portent les
+// noms des marchés et des chandeliers dessinés, jamais un prix.
+const GX = {run:false, raf:0, strip:null, t0:0};
+function gxStrip(){
+  const c = document.createElement("canvas"), h = 220, A = visibleAssets().filter((a, i)=>i<16); let s = 11; const r = ()=>(s = s*16807%2147483647)/2147483647; c.height = h; const g0 = c.getContext("2d"), f1 = '800 92px "Geist","IBM Plex Sans",system-ui,sans-serif', f2 = '500 34px "Geist Mono","IBM Plex Mono",monospace';
+  const M = A.map(a=>{ g0.font = f1; const w = g0.measureText(a.symbol).width; g0.font = f2; const n = a.name.split(" (")[0].split(" —")[0], v = g0.measureText(n).width; return {a, n, w:Math.max(w, v)}; }); c.width = Math.round(M.reduce((x, m)=>x+m.w+360, 0));
+  const g = c.getContext("2d"); g.fillStyle = "#f4efe3"; g.fillRect(0, 0, c.width, h); for (let i=0; i<c.width*.5; i++){ g.fillStyle = "rgba(120,100,60,"+(r()*.07).toFixed(3)+")"; g.fillRect(r()*c.width, r()*h, 1.5, 1.5); }
+  g.fillStyle = "#1b1814"; for (let x=16; x<c.width; x+=32){ g.globalAlpha = .82; g.beginPath(); g.arc(x, 13, 5, 0, 7); g.arc(x, h-13, 5, 0, 7); g.fill(); } g.globalAlpha = 1; let x = 40;
+  M.forEach(m=>{ g.textBaseline = "alphabetic"; g.fillStyle = "#1b1814"; g.font = f1; g.fillText(m.a.symbol, x, 124); g.font = f2; g.fillStyle = "#7a7060"; g.fillText(m.n, x+3, 172); x += m.w+44; let p = 110; for (let i=0; i<11; i++){ const o = p; p = Math.max(62, Math.min(158, p+(r()-.5)*46)); const up = p<o, k = x+i*24; g.fillStyle = up ? "#13834f" : "#c22d45"; g.fillRect(k+6, Math.min(o, p)-6-r()*12, 2.5, Math.abs(p-o)+14+r()*16); g.fillRect(k, Math.min(o, p), 15, Math.max(4, Math.abs(p-o))); } x += 316; });
+  return c;
+}
+function gxDraw(t){
+  const cv = document.getElementById("gx-tape"); if (!cv || !cv.clientWidth) return; const d = Math.min(2, devicePixelRatio||1), W = cv.clientWidth, H = cv.clientHeight; if (cv.width!==Math.round(W*d) || cv.height!==Math.round(H*d)){ cv.width = Math.round(W*d); cv.height = Math.round(H*d); }
+  const g = cv.getContext("2d"), S = GX.strip, small = H<220, P = cv.parentElement.querySelector(".gx-p"), lim = small ? H : Math.max(120, (P ? P.offsetTop : H*.5)-16), one = small || lim<330; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); if (!S) return;
+  const band = (y0, th, sp, amp, wl, ph, dir)=>{ // tranches verticales : l'épaisseur et l'ombre suivent la pente
+    const k = th/S.height, st = 2; for (let x=0; x<W; x+=st){ const u = x/wl+t*.22*dir+ph, y = y0+Math.sin(u)*amp+Math.sin(u*.53+1.3)*amp*.6, dy = (Math.cos(u)*amp+Math.cos(u*.53+1.3)*amp*.32)/wl, c = Math.cos(u*.8+.6), hh = th*(.74+.26*Math.abs(c)); let sx = ((x*dir>0 ? x : x)+t*sp*dir)/k%S.width; if (sx<0) sx += S.width; const sw = Math.min(st/k, S.width-sx); g.drawImage(S, sx, 0, sw, S.height, x, y-hh/2, st+.6, hh); const a = Math.max(0, Math.min(.55, .1+dy*.55+(1-Math.abs(c))*.3)); g.fillStyle = "rgba(12,9,5,"+a.toFixed(3)+")"; g.fillRect(x, y-hh/2-.5, st+.6, hh+1); } };
+  if (!one) band(lim*.31, Math.min(78, lim*.17), 16, lim*.045, W*.3, 2.2, -1); band(small ? H*.5 : lim*(one ? .62 : .66), small ? H*.62 : Math.min(180, lim*.36), small ? 22 : 34, small ? H*.12 : Math.min(60, lim*.1), W*(small ? .42 : .34), 0, 1); // au-dessus du titre, jamais dessus
+}
+function gxStart(){
+  const gate = document.getElementById("auth-gate"); if (!gate || GX.run || gate.hidden) return; if (!GX.strip) GX.strip = gxStrip(); GX.run = true; const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const loop = ts=>{ if (!gate.isConnected || gate.hidden){ GX.run = false; return; } if (!GX.t0) GX.t0 = ts; if (!document.hidden) gxDraw(still ? 6 : 6+(ts-GX.t0)/1000); if (still){ GX.run = false; return; } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+}
+function initGateLook(){
+  const gate = document.getElementById("auth-gate"), card = document.getElementById("gx-card"); if (!gate || !card) return; const pw = document.getElementById("gate-password-input"), eye = document.getElementById("gx-eye"), msg = document.getElementById("gate-msg");
+  const mode = m=>{ card.dataset.m = m; card.querySelectorAll("[data-gx]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.gx===m)); document.getElementById("gx-t").textContent = m==="login" ? "Te revoilà." : "Crée ton compte."; pw.autocomplete = m==="login" ? "current-password" : "new-password"; msg.textContent = ""; };
+  card.addEventListener("click", e=>{ const b = e.target.closest("[data-gx]"); if (b) mode(b.dataset.gx); }); eye.addEventListener("click", ()=>{ const v = pw.type==="password"; pw.type = v ? "text" : "password"; eye.textContent = v ? "Cacher" : "Voir"; eye.setAttribute("aria-pressed", v); });
+  card.addEventListener("keydown", e=>{ if (e.key==="Enter" && e.target.tagName==="INPUT" && card.dataset.m==="signup"){ e.preventDefault(); e.stopPropagation(); document.getElementById("gate-signup-btn").click(); } }, true);
+  new MutationObserver(gxStart).observe(gate, {attributes:true, attributeFilter:["hidden"]}); gxStart(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ GX.strip = gxStrip(); gxStart(); }); addEventListener("resize", ()=>{ if (!GX.run) gxStart(); });
+}
 function hideAuthGate(){
   const gate = document.getElementById("auth-gate");
   if (gate) gate.hidden = true;
@@ -13013,6 +13028,7 @@ async function recordTermsAcceptance(id){
   }catch(e){ console.warn("terms acceptance not recorded", e); }
 }
 function initGateUI(){
+  initGateLook();
   initGateConsent();
   const emailInput = document.getElementById("gate-email-input");
   const msg = document.getElementById("gate-msg");
@@ -14503,32 +14519,15 @@ function nextSessionBoundary(sess, isOpen, now){
   }
   return now; // unreachable (at most 2 weekend days between weekdays) — safe fallback
 }
+// Sessions (v4570) : la journée de Paris sur une ligne, chaque place à ses heures, et l'heure qu'il est.
+const SE = {k:""};
 function renderSessions(){
-  const now = new Date();
-  const clockEl = document.getElementById("paris-clock");
-  if (clockEl){
-    clockEl.textContent = now.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  }
-  const list = document.getElementById("sessions-list");
-  if (!list) return;
-  list.innerHTML = SESSION_GROUPS.map(group=>{
-    const {open, boundary} = sessionGroupStatus(group.members, now);
-    const timeStr = boundary.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"});
-    // When the next boundary isn't today (Paris calendar date) — typically a
-    // weekend closure resuming Monday — prefix the day name so "fermé · ouvre
-    // à 09:30" can't be misread as "later today" when it's really in 2 days.
-    const todayYMD = zonedYMD(now, "Europe/Paris"), boundaryYMD = zonedYMD(boundary, "Europe/Paris");
-    const sameDay = todayYMD.y===boundaryYMD.y && todayYMD.m===boundaryYMD.m && todayYMD.d===boundaryYMD.d;
-    const dayPrefix = sameDay ? "" : "le "+boundary.toLocaleDateString("fr-FR",{timeZone:"Europe/Paris",weekday:"short"})+" ";
-    const label = open ? ("ouvert · ferme à "+timeStr) : ("fermé · ouvre "+dayPrefix+"à "+timeStr);
-    return '<div class="session-pill">'+
-      '<div class="session-pill-top">'+
-        '<span class="session-dot '+(open?"open":"")+'"></span>'+
-        '<span class="session-name">'+group.label+'</span>'+
-      '</div>'+
-      '<span class="session-time'+(open?" open-lbl":"")+'">'+label+'</span>'+
-    '</div>';
-  }).join("");
+  const list = document.getElementById("sessions-list"); if (!list) return; const now = new Date(), TZ = "Europe/Paris", clock = now.toLocaleTimeString("fr-FR", {timeZone:TZ, hour:"2-digit", minute:"2-digit", second:"2-digit"}), c0 = document.getElementById("paris-clock"); if (c0) c0.textContent = clock;
+  const k = Math.floor(now/60000)+"|"+list.childElementCount; if (k===SE.k){ const b = list.querySelector("[data-se]"); if (b) b.textContent = clock; return; }
+  const day = zonedYMD(now, TZ), d0 = +zonedTimeToUtc(day.y, day.m, day.d, 0, 0, TZ), d1 = +zonedTimeToUtc(...(n=>[n.y, n.m, n.d])(addLocalDays(day, TZ, 1)), 0, 0, TZ), at = t=>(t-d0)/(d1-d0)*100, left = t=>{ const m = Math.max(1, Math.ceil((t-now)/60000)), h = Math.floor(m/60); return h>=24 ? Math.floor(h/24)+" j "+(h%24 ? h%24+" h" : "") : h ? h+" h "+String(m%60).padStart(2, "0") : m+" min"; };
+  const R = SESSIONS.map(s=>{ const open = sessionIsOpen(s, now), nx = nextSessionBoundary(s, open, now), B = []; [-1, 0, 1].forEach(i=>{ const l = addLocalDays(zonedYMD(now, s.timeZone), s.timeZone, i); if (isWeekendYMD(l)) return; const a = +sessionBoundaryOnLocalDate(s, l, "open"), b = +sessionBoundaryOnLocalDate(s, l, "close"), x = Math.max(a, d0), y = Math.min(b, d1); if (y>x) B.push([at(x), at(y), a<=+now && +now<b]); }); return {n:s.name, open, nx, B}; });
+  const O = R.filter(r=>r.open).map(r=>r.n), both = O.includes("Londres") && O.includes("New York"), say = both ? "Londres et New York sont ouvertes ensemble, souvent le moment le plus actif de la journée." : O.length>1 ? O.slice(0, -1).join(", ")+" et "+O[O.length-1]+" sont ouvertes." : O.length ? O[0]+" est ouverte." : "Toutes les places sont fermées. La crypto, elle, cote en continu.", hm = t=>new Date(t).toLocaleTimeString("fr-FR", {timeZone:TZ, hour:"2-digit", minute:"2-digit"});
+  list.innerHTML = '<div class="se"><div class="se-h"><b data-se>'+clock+'</b><p>'+say+'</p></div><div class="se-g">'+R.map(r=>'<div class="se-r'+(r.open ? ' on' : '')+'"><span>'+r.n+'</span><div class="se-b" aria-hidden="true">'+r.B.map(b=>'<i'+(b[2] ? ' class="now"' : '')+' style="left:'+b[0].toFixed(2)+'%;width:'+(b[1]-b[0]).toFixed(2)+'%"></i>').join("")+'<u style="left:'+at(+now).toFixed(2)+'%"></u></div><em title="'+(r.open ? 'Ferme à ' : 'Ouvre à ')+hm(r.nx)+', heure de Paris">'+(r.open ? 'ferme dans ' : 'ouvre dans ')+left(r.nx)+'</em></div>').join("")+'<div class="se-x" aria-hidden="true"><i class="se-l" style="left:'+at(+now).toFixed(2)+'%"></i></div><div class="se-a" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div></div>'; SE.k = Math.floor(now/60000)+"|"+list.childElementCount;
 }
 
 /* ============================= LIVE NEWS ============================= */
@@ -15598,7 +15597,7 @@ function initChartLineDrag(){
     if (p){
       const movedPx = Math.abs(e.clientY - drag.startClientY);
       if (drag.mode==="move" || movedPx>=chartLineDragMinDistancePx()){
-        if (drag.leg==="tp") p.takeProfit = drag.price; else p.stopLoss = drag.price;
+        if (drag.leg==="tp") p.takeProfit = drag.price; else { p.stopLoss = drag.price; if (p.trail){ const x = tpSlRefPrice(p); p.trail = Math.abs(x-drag.price)/x; } }
         if (p.rp){ rpPaint(); }
         else { tpSlStamp(p, drag.leg); persistAccount(); renderPositions(); }
       }
@@ -16076,6 +16075,7 @@ function chartPendBracketHtml(g, o, entry, tp, sl, preview, edge){
 // liquidation) + ordres limites en attente. Une couverture (long + short)
 // dessine les deux jeux, chacun étiqueté avec son sens.
 function positionLinesHtml(g, positions, pending){
+  if (PM) positions = pmPreview(positions);
   let out = "", edgeTop = 0, edgeBot = 0; g.pills = [];
   const inRange = v => v>=g.min && v<=g.max;
   const edge = (v, color, text, cancelId)=>{
@@ -20155,6 +20155,7 @@ function drawFibLevel(d, l){ return d.p[1].v + (d.p[0].v - d.p[1].v)*l; } // 1 =
 let drawLastSym = null;
 function chartDrawingsHtml(g){
   if (!g || !g.all || !g.all.length || !g.plotW) return "";
+  if (easyOn() && !RPV) return ""; // mode débutant : les dessins du terminal complet restent de côté
   if (drawLastSym!==drawKey()){ drawLastSym = drawKey(); drawSel = null; drawPending = null; drawDrag = null; setTimeout(drawSyncDel, 0); }
   const list = drawList().slice();
   if (drawPending) list.push(Object.assign({id:"__pending"}, drawPending));
@@ -22208,85 +22209,41 @@ function renderAccount(){
   pnlEl.textContent = fmtMoney(pnl);
   pnlEl.className = "val num "+(pnl>0?"up":(pnl<0?"down":"flat"));
 }
-function renderPositions(){
-  const list = document.getElementById("positions-list");
-  if (uiListBusy(list)) return;
-  if (state.positions.length===0){
-    const neverTraded = !((state.stats && state.stats.tradesOpened) > 0);
-    list.innerHTML = neverTraded
-      ? '<div class="first-trade-empty"><div class="first-trade-title">Prêt pour ton premier trade ?</div>'+
-        '<ol class="first-trade-steps"><li>Choisis un marché dans <strong>Marchés</strong></li><li>Choisis <strong>Long</strong> (hausse) ou <strong>Short</strong> (baisse) dans le ticket</li><li>Règle la taille, puis valide</li></ol>'+
-        '<div class="chart-note" style="margin-top:6px;">Argent fictif — aucun risque. Un seul trade et tu entres au classement.</div></div>'
-      : '<div class="empty-note">Aucune position ouverte</div>';
-    return;
-  }
-  list.innerHTML = state.positions.map(p=>{
-    const a = ASSETS.find(x=>x.symbol===p.symbol);
-    const mp = markPrice(p.symbol);
-    const pnl = posUnrealized(p);
-    const pnlPct = (pnl/p.initMargin)*100;
-    const distToLiq = p.side==="long" ? ((mp-p.liqPrice)/mp)*100 : ((p.liqPrice-mp)/mp)*100;
-    // Alerte quand le prix a parcouru plus de la moitié du chemin vers la
-    // liquidation (avant : <15 % fixe, donc toujours allumé dès x10).
-    const warn = distToLiq < Math.min(15, 50/(p.leverage||1));
-    const ic = (d)=>'<svg class="pos-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
-    const hasTpsl = p.takeProfit!=null || p.stopLoss!=null;
-    return '<div class="pos-card pos-v2 side-'+p.side+(warn?' is-warn':'')+'">'+
-      '<div class="pos-head">'+
-        '<div class="pos-id"><span class="pos-sym">'+p.symbol+'</span>'+
-          '<span class="pos-badge '+p.side+'">'+(p.side==="long"?"Long":"Short")+'</span>'+
-          '<span class="pos-badge mode">'+(p.mode==="cross"?"Cross":"Iso")+' · x'+fmtLev(p.leverage)+'</span>'+
-        '</div>'+
-        '<div class="pos-pnl '+(pnl>=0?"up":"down")+'">'+fmtMoney(pnl)+'<small>'+fmtPct(pnlPct)+'</small></div>'+
-      '</div>'+
-      '<div class="pos-grid">'+
-        '<div><div class="k">Taille</div><div class="v">'+fmtQty(p.sizeUnits)+' '+p.symbol+'</div></div>'+
-        '<div><div class="k">Entrée</div><div class="v">'+fmtPrice(p.entryPrice,a.decimals)+'</div></div>'+
-        '<div><div class="k">Mark</div><div class="v">'+fmtPrice(mp,a.decimals)+'</div></div>'+
-        '<div><div class="k">Notionnel</div><div class="v">'+fmtMoney(p.notional)+'</div></div>'+
-        '<div><div class="k">Marge</div><div class="v">'+fmtMoney(p.initMargin)+'</div></div>'+
-        '<div><div class="k">Liq.</div><div class="v '+(warn?"liq-warn":"")+'">'+fmtPrice(p.liqPrice,a.decimals)+'</div></div>'+
-        '<div><div class="k">Take Profit</div><div class="v '+(p.takeProfit!=null?"tp-set":"")+'">'+(p.takeProfit!=null?fmtPrice(p.takeProfit,a.decimals)+' <span style="font-size:10px;font-weight:400;">('+fmtMoneySigned(pnlAtPrice(p,p.takeProfit))+')</span>':"—")+'</div></div>'+
-        '<div><div class="k">Stop Loss</div><div class="v '+(p.stopLoss!=null?"sl-set":"")+'">'+(p.stopLoss!=null?fmtPrice(p.stopLoss,a.decimals)+' <span style="font-size:10px;font-weight:400;">('+fmtMoneySigned(pnlAtPrice(p,p.stopLoss))+')</span>':"—")+'</div></div>'+
-        '<div><div class="k">Frais</div><div class="v">'+fmtMoney(p.entryFee||0)+'</div></div>'+
-      '</div>'+
-      (warn?'<div class="pos-warn">⚠ Liquidation proche</div>':'')+
-      '<div class="pos-bar">'+
-        '<div class="pos-tools">'+
-          '<button class="pos-tpsl'+(hasTpsl?' is-set':'')+'" data-tpsl="'+p.id+'" title="Take profit / stop loss">'+ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01")+'<span class="pos-lbl">TP/SL</span></button>'+
-          '<button class="pos-tpsl" data-be="'+p.id+'" title="Stop au point d\'entrée (break-even)">'+ic("M3 12h5M16 12h5M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z")+'<span class="pos-lbl">BE</span></button>'+
-          '<button class="pos-tpsl" data-partial="'+p.id+'" title="Clôture partielle">'+ic("M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12")+'<span class="pos-lbl">Partiel</span></button>'+
-          '<button class="pos-tpsl" data-share="'+p.id+'" title="Partager">'+ic("M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6")+'<span class="pos-lbl">Partager</span></button>'+
-        '</div>'+
-        '<button class="pos-close-main" data-close="'+p.id+'" title="Fermer la position">'+ic("M18 6 6 18M6 6l12 12")+'<span>Fermer</span></button>'+
-      '</div>'+
-    '</div>';
-  }).join("");
-  list.querySelectorAll("[data-close]").forEach(btn=>{
-    btn.addEventListener("click", ()=>closePosition(btn.dataset.close,"closed"));
-  });
-  list.querySelectorAll("[data-tpsl]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const p = state.positions.find(x=>x.id===btn.dataset.tpsl);
-      if (p) openTPSLModal(p);
-    });
-  });
-  list.querySelectorAll("[data-be]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const p = state.positions.find(x=>x.id===btn.dataset.be);
-      if (p) openBreakevenModal(p);
-    });
-  });
-  list.querySelectorAll("[data-partial]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const p = state.positions.find(x=>x.id===btn.dataset.partial);
-      if (p) openPartialCloseModal(p);
-    });
-  });
-  list.querySelectorAll("[data-share]").forEach(btn=>{
-    btn.addEventListener("click", ()=>openShareCardModal(btn.dataset.share));
-  });
+// Positions ouvertes (v4570) : qui, combien, et où en est le prix entre le stop et l'objectif.
+// La structure n'est refaite que si une position change ; à chaque prix, seuls les chiffres bougent.
+function pzTrack(p, mp){
+  const L = p.side==="long" ? 1 : -1, tp = p.takeProfit!=null ? p.takeProfit : null, sl = p.stopLoss!=null ? p.stopLoss : null, e = p.entryPrice, mv = Math.max(Math.abs(mp-e)*1.5, e*.004); let a = sl!=null ? sl : Math.min((mp-e)*L, 0)*L*1.35+e-L*mv*.75, b = tp!=null ? tp : Math.max((mp-e)*L, 0)*L*1.35+e+L*mv*.75;
+  if ((e-a)*L<0) a = e-L*mv*.4; if ((b-e)*L<=0) b = e+L*mv*.4; const at = v=>Math.max(0, Math.min(100, (v-a)/(b-a)*100)); return {e:at(e), x:at(mp), s:sl!=null ? at(sl) : null};
 }
+function renderPositions(){
+  const list = document.getElementById("positions-list"); if (uiListBusy(list)) return; const P = state.positions;
+  if (P.length===0){
+    list.pk = ""; const never = !((state.stats && state.stats.tradesOpened) > 0);
+    list.innerHTML = never ? '<div class="first-trade-empty"><div class="first-trade-title">Prêt pour ton premier trade ?</div><ol class="first-trade-steps"><li>Choisis un marché dans <strong>Marchés</strong></li><li>Choisis <strong>Long</strong> (hausse) ou <strong>Short</strong> (baisse) dans le ticket</li><li>Règle la taille, puis valide</li></ol><div class="chart-note" style="margin-top:6px;">Argent fictif, aucun risque. Un seul trade et tu entres au classement.</div></div>' : '<div class="empty-note">Aucune position ouverte</div>'; return;
+  }
+  const k = P.map(p=>[p.id, p.takeProfit, p.stopLoss, p.takeProfitPct, p.stopLossPct, !!p.trail, !!p.autoBE, p.sizeUnits, p.entryPrice, p.leverage].join()).join("|"), px = (p, v)=>fmtPrice(v, (ASSETS.find(x=>x.symbol===p.symbol)||{}).decimals);
+  if (list.pk!==k || !list.querySelector(".pz")){
+    list.pk = k; const end = (p, l)=>{ const v = l==="tp" ? p.takeProfit : p.stopLoss, pc = l==="tp" ? p.takeProfitPct : p.stopLossPct; return '<button type="button" class="pz-e '+l+(v==null ? ' no' : '')+'" data-tpsl="'+p.id+'">'+(v==null ? (l==="tp" ? "Ajouter un objectif" : "Ajouter un stop") : (l==="tp" ? "TP " : p.trail ? "SL suiveur " : "SL ")+px(p, v)+' <b>'+fmtMoneySigned(pnlAtPrice(p, v)*((pc>0 && pc<100 ? pc : 100)/100))+'</b>'+(pc>0 && pc<100 ? " ("+Math.round(pc)+"\u00a0%)" : ""))+'</button>'; };
+    list.innerHTML = (P.length>1 ? '<div class="pz-t"><span>'+P.length+' positions</span><b data-t></b><button type="button" data-pz-all>Tout fermer</button></div>' : '')+P.map(p=>{ const a = ASSETS.find(x=>x.symbol===p.symbol)||{}; return '<article class="pz" data-go-sym="'+p.symbol+'" tabindex="0" title="Afficher '+p.symbol+' sur le graphique" data-pz="'+p.id+'" style="--c:'+(a.color||"var(--accent)")+'">'+
+      '<div class="pz-i"><span class="pz-ic" aria-hidden="true">'+escapeHtml(a.icon||p.symbol[0])+'</span><div><h4>'+escapeHtml(p.symbol)+' <span class="'+(p.side==="long" ? "up" : "down")+'">'+(p.side==="long" ? "Long" : "Short")+' x'+fmtLev(p.leverage)+'</span></h4><p>'+fmtMoney(p.notional)+', '+(p.mode==="cross" ? "cross" : "isolated")+'</p></div></div>'+
+      '<div class="pz-g"><b data-g></b><span data-gp></span></div>'+
+      '<div class="pz-tr"><div class="pz-es">'+end(p, "sl")+end(p, "tp")+'</div><div class="pz-b" aria-hidden="true"><u data-f></u><i class="s" data-bs></i><i class="e" data-be-x></i><i class="x" data-bx></i></div><p class="pz-d"><span>Entrée <b>'+px(p, p.entryPrice)+'</b></span><span class="o">Prix <b data-x></b></span><span data-lw>Liq. <b>'+(p.liqPrice>0 ? px(p, p.liqPrice) : "–")+'</b> <em data-lq></em></span><span class="o">Marge <b>'+fmtMoney(p.initMargin)+'</b></span><span class="o">Taille <b>'+fmtQty(p.sizeUnits)+'</b></span><span class="o">Ouverte <b data-dur></b></span></p></div>'+
+      pmTools(p)+'<button type="button" class="pz-x" data-close="'+p.id+'">Fermer</button></article>'; }).join("");
+  }
+  let sum = 0; const cl = v=>v>0 ? "up" : v<0 ? "down" : "", put = (e, t, c)=>{ if (!e) return; if (e.textContent!==t) e.textContent = t; if (c!=null && e.className!==c) e.className = c; };
+  P.forEach(p=>{
+    const r = list.querySelector('[data-pz="'+p.id+'"]'); if (!r) return; const q = s=>r.querySelector(s), mp = markPrice(p.symbol), g = posUnrealized(p), T = pzTrack(p, mp), d = p.side==="long" ? (mp-p.liqPrice)/mp : (p.liqPrice-mp)/mp, warn = p.liqPrice>0 && d*100 < Math.min(15, 50/(p.leverage||1)); sum += g;
+    put(q("[data-g]"), fmtMoneySigned(g), cl(g)); put(q("[data-gp]"), fmtPct(g/p.initMargin*100), cl(g)); put(q("[data-x]"), px(p, mp)); put(q("[data-lq]"), p.liqPrice>0 && isFinite(d) ? warn ? "proche, à "+pmPc(Math.max(0, d)) : "à "+pmPc(Math.max(0, d)) : ""); q("[data-lw]").classList.toggle("warn", warn); r.classList.toggle("is-warn", warn);
+    const s0 = Date.parse(p.openedAt||""), m = isFinite(s0) ? Math.max(0, Math.round((Date.now()-s0)/60000)) : null; put(q("[data-dur]"), m==null ? "–" : m<1 ? "à l'instant" : "depuis "+(m<60 ? m+" min" : m<1440 ? Math.floor(m/60)+" h "+String(m%60).padStart(2, "0") : Math.floor(m/1440)+" j "+Math.floor(m%1440/60)+" h"));
+    const f = q("[data-f]"); f.style.left = Math.min(T.e, T.x)+"%"; f.style.width = Math.abs(T.x-T.e)+"%"; f.className = cl(g); q("[data-be-x]").style.left = T.e+"%"; q("[data-bx]").style.left = T.x+"%"; q("[data-bx]").className = "x "+cl(g); const bs = q("[data-bs]"); bs.hidden = T.s==null || T.s<1; if (T.s!=null) bs.style.left = T.s+"%";
+  });
+  put(list.querySelector("[data-t]"), fmtMoneySigned(sum), cl(sum));
+}
+document.addEventListener("click", e=>{ // un seul écouteur, la liste peut être refaite à tout moment
+  const b = e.target.closest && e.target.closest("#positions-list button"); if (!b) return; const D = b.dataset, f = id=>state.positions.find(x=>x.id===id);
+  if (D.close) closePosition(D.close, "closed"); else if (D.tpsl){ const p = f(D.tpsl); if (p) openTPSLModal(p); } else if (D.be){ const p = f(D.be); if (p) openBreakevenModal(p); } else if (D.partial){ const p = f(D.partial); if (p) openPartialCloseModal(p); } else if (D.share) openShareCardModal(D.share);
+  else if ("pzAll" in D){ if (!D.sure){ D.sure = "1"; b.textContent = "Oui, tout fermer"; b.classList.add("sure"); setTimeout(()=>{ if (b.isConnected){ delete D.sure; b.textContent = "Tout fermer"; b.classList.remove("sure"); } }, 4000); return; } state.positions.map(p=>p.id).forEach(id=>closePosition(id, "closed")); }
+});
 
 /* ============================= CARTES PnL (position ouverte + historique) =============================
    Une seule carte partageable (1080 × 1350, format Instagram 4:5) pour une
@@ -22298,7 +22255,7 @@ function renderPositions(){
    historique, une jauge entrée → sortie le remplace. Tout est dessiné dans
    le navigateur (canvas) : téléchargement, copie, partage natif. */
 const PNLC_STYLES = [["signature","Signature"],["ticket","Ticket"],["neon","Néon"],["clair","Clair"]];
-const PNLC = {d:null, style:"signature", cache:new Map(), gen:0};
+const PNLC = {d:null, hide:{}, fmt:"post", style:"signature", cache:new Map(), gen:0};
 let shareCardPositionId = null; // gardé pour compatibilité
 function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || null; }
 function pcA(col, a){ // couleur + transparence, quel que soit le format (#rgb, #rrggbb, rgb())
@@ -22336,24 +22293,15 @@ function openTradeCardModal(h){
 }
 function openPnlCardModal(d, o){
   PNLC.d = d; PNLC.gen++;
-  openModal(
-    '<h3 style="margin:0 0 12px;">'+escapeHtml(o.title||"Carte PnL")+'</h3>'+
-    '<div class="pnlc-styles" id="pnlc-styles" role="tablist">'+PNLC_STYLES.map(([k, t])=>'<button type="button" data-pnlc-style="'+k+'" class="'+(k===PNLC.style ? "on" : "")+'"><i class="sw-'+k+'"></i>'+t+'</button>').join("")+'</div>'+
-    '<div class="pnlc-stage"><canvas id="share-card-canvas" width="1080" height="1350"></canvas></div>'+
-    '<div class="pnlc-actions">'+
-      '<button type="button" class="btn-primary" id="pnlc-dl">Télécharger</button>'+
-      '<button type="button" class="btn-secondary" id="pnlc-copy">Copier l\'image</button>'+
-      (navigator.share ? '<button type="button" class="btn-secondary" id="pnlc-share">Partager…</button>' : '')+
-      (o.hist ? '<button type="button" class="btn-secondary" id="pnlc-chat">Envoyer dans le Chat</button>' : '')+
-    '</div>'+
-    '<div class="share-msg" id="share-msg"></div>'
-  );
-  document.getElementById("pnlc-styles").addEventListener("click", e=>{
-    const b = e.target.closest("[data-pnlc-style]"); if (!b) return;
-    PNLC.style = b.dataset.pnlcStyle;
-    document.querySelectorAll("#pnlc-styles [data-pnlc-style]").forEach(x=>x.classList.toggle("on", x===b));
-    renderPnlCard();
-  });
+  try{ const v = JSON.parse(localStorage.getItem("paperTapeCard")||"null"); if (v){ if (PNLC_STYLES.some(q=>q[0]===v.s)) PNLC.style = v.s; PNLC.fmt = v.f==="story" ? "story" : "post"; PNLC.hide = v.h||{}; } }catch(e){}
+  openModal('<div class="pc2"><div class="pc2-v"><canvas id="share-card-canvas" width="1080" height="1350" role="img" aria-label="Aperçu de la carte"></canvas></div><div class="pc2-r"><h3>'+escapeHtml(o.title||"Carte du trade")+'</h3>'+
+    '<h4>Style</h4><div class="pc2-st" id="pnlc-styles">'+PNLC_STYLES.map(([k, t])=>'<button type="button" data-pnlc-style="'+k+'" class="'+(k===PNLC.style ? "on" : "")+'" aria-pressed="'+(k===PNLC.style)+'"><i class="sw-'+k+'" aria-hidden="true"></i>'+t+'</button>').join("")+'</div>'+
+    '<h4>Format</h4><div class="pc2-f">'+[["post", "Publication"], ["story", "Story"]].map(([k, t])=>'<button type="button" data-pnlc-fmt="'+k+'" class="'+(k===PNLC.fmt ? "on" : "")+'" aria-pressed="'+(k===PNLC.fmt)+'">'+t+'</button>').join("")+'</div>'+
+    '<h4>Montrer</h4><div class="pc2-o">'+[["amt", "Les montants en dollars"], ["lev", "Le levier"], ["user", "Ton pseudo"]].map(([k, t])=>'<label>'+t+'<input type="checkbox" data-pnlc-h="'+k+'"'+(PNLC.hide[k] ? '' : ' checked')+'></label>').join("")+'</div>'+
+    '<div class="pc2-a">'+(navigator.share ? '<button type="button" class="btn-primary" id="pnlc-share">Partager</button>' : '')+'<button type="button" class="'+(navigator.share ? 'btn-secondary' : 'btn-primary')+'" id="pnlc-dl">Télécharger l\'image</button><button type="button" class="btn-secondary" id="pnlc-copy">Copier l\'image</button>'+(o.hist ? '<button type="button" class="btn-secondary" id="pnlc-chat">Envoyer dans le chat</button>' : '')+'</div><div class="share-msg" id="share-msg" role="status"></div></div></div>');
+  const keep = ()=>{ try{ localStorage.setItem("paperTapeCard", JSON.stringify({s:PNLC.style, f:PNLC.fmt, h:PNLC.hide})); }catch(e){} renderPnlCard(); }, pick = (sel, b)=>document.querySelectorAll(sel).forEach(q=>{ q.classList.toggle("on", q===b); q.setAttribute("aria-pressed", q===b); });
+  document.querySelector(".pc2-r").addEventListener("click", e=>{ const a = e.target.closest("[data-pnlc-style]"), b = e.target.closest("[data-pnlc-fmt]"); if (a){ PNLC.style = a.dataset.pnlcStyle; pick("[data-pnlc-style]", a); keep(); } else if (b){ PNLC.fmt = b.dataset.pnlcFmt; pick("[data-pnlc-fmt]", b); keep(); } });
+  document.querySelector(".pc2-o").addEventListener("change", e=>{ const k = e.target.dataset.pnlcH; if (k){ PNLC.hide[k] = !e.target.checked; keep(); } });
   document.getElementById("pnlc-dl").addEventListener("click", downloadShareCard);
   document.getElementById("pnlc-copy").addEventListener("click", copyShareCard);
   const sh = document.getElementById("pnlc-share"); if (sh) sh.addEventListener("click", nativeShareCard);
@@ -22387,9 +22335,11 @@ async function pnlcCandles(d){
 }
 function renderPnlCard(){
   const d = PNLC.d, cv = document.getElementById("share-card-canvas"); if (!d || !cv) return;
-  const x = cv.getContext("2d"), W = cv.width, H = cv.height;
+  const story = PNLC.fmt==="story", W = 1080, H = 1350, off = story ? document.createElement("canvas") : cv; if (story){ off.width = W; off.height = H; } if (cv.height!==(story ? 1920 : H)) cv.height = story ? 1920 : H;
+  const x = off.getContext("2d");
   x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,W,H); x.textBaseline = "alphabetic"; x.setLineDash([]); x.globalAlpha = 1; x.shadowBlur = 0;
   ({signature:pnlcSignature, ticket:pnlcTicket, neon:pnlcNeon, clair:pnlcClair}[PNLC.style] || pnlcSignature)(x, W, H, d);
+  if (story){ const y = cv.getContext("2d"), t = 285; y.setTransform(1,0,0,1,0,0); y.drawImage(off, 0, 0, W, 2, 0, 0, W, t+1); y.drawImage(off, 0, H-2, W, 2, 0, t+H-1, W, 1920-t-H+1); y.drawImage(off, 0, t); } // le fond de la carte se prolonge en haut et en bas
 }
 // ---------- Outils de dessin ----------
 const PC_SANS = '"Geist", "IBM Plex Sans", system-ui, sans-serif', PC_MONO = '"Geist Mono", "IBM Plex Mono", ui-monospace, monospace', PC_SERIF = '"Instrument Serif", Georgia, serif';
@@ -22405,8 +22355,9 @@ function pcDur(d){
   return j ? j+" j "+(h%24)+" h" : h ? h+" h "+String(m%60).padStart(2, "0") : m+" min";
 }
 function pcWhen(d){ const t = d.closedAt || Date.now(), dt = new Date(t); return dt.toLocaleDateString("fr-FR", {day:"2-digit", month:"short", year:"numeric"})+" · "+dt.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}); }
+function pcLev(d, pre){ return PNLC.hide.lev ? "" : pre+"x"+fmtLev(d.leverage); }
 function pcMove(d){ return isFinite(d.entry) && d.entry ? ((d.exit-d.entry)/d.entry*100) : 0; }
-function pcUser(){ const u = String(state.username||"").replace(/^@+/, ""); return u ? "@"+u : ""; }
+function pcUser(){ if (PNLC.hide.user) return ""; const u = String(state.username||"").replace(/^@+/, ""); return u ? "@"+u : ""; }
 function pcHash(s){ let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h>>>0; }
 function pcFit(x, txt, font, size, maxW){ let s = size; x.font = font.replace("{s}", s); while (s>20 && x.measureText(txt).width > maxW){ s -= 4; x.font = font.replace("{s}", s); } return s; }
 // Logo : trois chandeliers.
@@ -22493,7 +22444,7 @@ function pnlcSignature(x, W, H, d){
   x.textAlign = "left"; x.fillStyle = text; x.font = "700 52px "+PC_SANS; x.fillText(d.symbol, M+104, ay+40);
   const sw = x.measureText(d.symbol).width;
   x.fillStyle = faint; x.font = "500 26px "+PC_SANS; x.fillText(d.name, M+104, ay+78);
-  const sideTxt = (d.side==="long" ? "▲ LONG" : "▼ SHORT")+"  x"+fmtLev(d.leverage);
+  const sideTxt = (d.side==="long" ? "▲ LONG" : "▼ SHORT")+pcLev(d, "  ");
   x.font = "700 24px "+PC_MONO; const pw = x.measureText(sideTxt).width+34;
   pcPill(x, W-M-pw, ay+12, sideTxt, pcA(d.side==="long" ? up : dn, .15), d.side==="long" ? up : dn, 24);
   void sw;
@@ -22502,8 +22453,8 @@ function pnlcSignature(x, W, H, d){
   let s = pcFit(x, roe, "400 {s}px "+PC_SERIF, 230, W-2*M);
   const hg = x.createLinearGradient(0, hy-s*0.8, 0, hy); hg.addColorStop(0, "#ffffff"); hg.addColorStop(0.55, res); hg.addColorStop(1, res);
   x.textAlign = "left"; x.fillStyle = hg; x.shadowColor = pcA(res, .53); x.shadowBlur = 50; x.fillText(roe, M-6, hy); x.shadowBlur = 0;
-  x.fillStyle = res; x.font = "600 50px "+PC_MONO; x.fillText(pcMoney(d.pnl), M, hy+74);
-  const mw = x.measureText(pcMoney(d.pnl)).width;
+  x.fillStyle = res; x.font = "600 50px "+PC_MONO; const am = PNLC.hide.amt ? "" : pcMoney(d.pnl); x.fillText(am, M, hy+74);
+  const mw = am ? x.measureText(am).width : -22;
   x.fillStyle = faint; x.font = "500 24px "+PC_MONO; x.fillText(d.kind==="open" ? "latent · sur marge" : "réalisé · sur marge", M+mw+22, hy+70);
   // graphique
   const R = {x:M, y:660, w:W-2*M, h:300};
@@ -22538,7 +22489,7 @@ function pnlcTicket(x, W, H, d){
   y += 36; x.textAlign = "left"; x.fillStyle = soft; x.fillText(pcUser() || PT_ORG(), L, y);
   y += 30; sep(y, "-");
   y += 62; x.textAlign = "left"; x.fillStyle = ink; x.font = "700 50px "+PC_MONO; x.fillText(d.symbol, L, y);
-  x.textAlign = "right"; x.fillStyle = d.side==="long" ? up : dn; x.font = "700 30px "+PC_MONO; x.fillText((d.side==="long" ? "LONG" : "SHORT")+" x"+fmtLev(d.leverage), Rr, y);
+  x.textAlign = "right"; x.fillStyle = d.side==="long" ? up : dn; x.font = "700 30px "+PC_MONO; x.fillText((d.side==="long" ? "LONG" : "SHORT")+pcLev(d, " "), Rr, y);
   y += 34; x.textAlign = "left"; x.fillStyle = soft; x.font = "500 24px "+PC_MONO; x.fillText(d.name+" · "+(d.mode==="cross" ? "Cross" : "Isolée"), L, y);
   const row = (k, v, col)=>{ y += 42; x.font = "500 26px "+PC_MONO; x.textAlign = "left"; x.fillStyle = ink; x.fillText(k, L, y); const kw = x.measureText(k).width;
     x.textAlign = "right"; x.fillStyle = col||ink; x.font = "600 26px "+PC_MONO; x.fillText(v, Rr, y); const vw = x.measureText(v).width;
@@ -22547,13 +22498,13 @@ function pnlcTicket(x, W, H, d){
   row("ENTRÉE", fmtPrice(d.entry, d.decimals));
   row(d.kind==="open" ? "MARK" : "SORTIE", fmtPrice(d.exit, d.decimals));
   row("MOUVEMENT", pcPct(pcMove(d)));
-  row("NOTIONNEL", fmtMoney(d.notional));
+  if (!PNLC.hide.amt) row("NOTIONNEL", fmtMoney(d.notional));
   row("DURÉE", pcDur(d));
   row("STATUT", d.status.toUpperCase(), d.reason==="liquidated" ? dn : null);
   y += 34; sep(y, "=");
   y += 52; x.textAlign = "center"; x.fillStyle = soft; x.font = "600 24px "+PC_MONO; x.fillText(d.kind==="open" ? "RÉSULTAT LATENT" : "RÉSULTAT", cx, y);
-  y += 94; x.fillStyle = res; pcFit(x, pcMoney(d.pnl), "700 {s}px "+PC_MONO, 92, Rr-L); x.fillText(pcMoney(d.pnl), cx, y);
-  y += 52; x.font = "600 34px "+PC_MONO; x.fillText(pcPct(d.roe)+" sur marge", cx, y);
+  y += 94; x.fillStyle = res; const am = PNLC.hide.amt ? pcPct(d.roe) : pcMoney(d.pnl); pcFit(x, am, "700 {s}px "+PC_MONO, 92, Rr-L); x.fillText(am, cx, y);
+  y += 52; x.font = "600 34px "+PC_MONO; x.fillText((PNLC.hide.amt ? "" : pcPct(d.roe)+" ")+"sur marge", cx, y);
   // mini graphique à l'encre
   const R = {x:L, y:y+30, w:Rr-L, h:112};
   if (!pcChart(x, R, d, {up:ink, dn:ink, faint:soft, text:ink, entry:soft, line:ink, lineFill:"rgba(28,25,21,0.12)", lineW:3, dotBg:paper, dotInk:paper})) {}
@@ -22580,11 +22531,11 @@ function pnlcNeon(x, W, H, d){
   x.textAlign = "left"; x.fillStyle = "#fff"; x.font = "700 28px "+PC_MONO; x.fillText("PAPER TAPE", M+58, 94);
   x.textAlign = "right"; x.fillStyle = "rgba(255,255,255,0.6)"; x.font = "500 26px "+PC_MONO; x.fillText(pcUser() || "simulation", W-M, 94);
   x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "800 64px "+PC_SANS; x.fillText(d.symbol+"  "+(d.side==="long" ? "▲" : "▼"), W/2, 250);
-  x.fillStyle = d.side==="long" ? up : dn; x.font = "700 28px "+PC_MONO; x.fillText((d.side==="long" ? "LONG" : "SHORT")+" · x"+fmtLev(d.leverage)+" · "+d.name.toUpperCase(), W/2, 300);
+  x.fillStyle = d.side==="long" ? up : dn; x.font = "700 28px "+PC_MONO; x.fillText((d.side==="long" ? "LONG" : "SHORT")+pcLev(d, " · ")+" · "+d.name.toUpperCase(), W/2, 300);
   const roe = pcPct(d.roe);
   pcFit(x, roe, "800 {s}px "+PC_SANS, 170, W-2*M);
   x.fillStyle = res; x.shadowColor = res; x.shadowBlur = 60; x.fillText(roe, W/2, 490); x.shadowBlur = 24; x.fillText(roe, W/2, 490); x.shadowBlur = 0;
-  x.fillStyle = "#fff"; x.font = "700 52px "+PC_MONO; x.fillText(pcMoney(d.pnl), W/2, 570);
+  x.fillStyle = "#fff"; x.font = "700 52px "+PC_MONO; x.fillText(PNLC.hide.amt ? "sur la marge" : pcMoney(d.pnl), W/2, 570);
   const R = {x:M+20, y:640, w:W-2*M-40, h:210};
   pcChart(x, R, d, {up, dn, faint:"rgba(255,255,255,0.55)", text:"#fff", entry:"rgba(255,255,255,0.6)", line:res, lineFill:pcA(res, .33), lineW:5, glow:30, dotBg:"#1a0b2e", dotInk:"#120621"});
   // stats sur verre
@@ -22606,11 +22557,11 @@ function pnlcClair(x, W, H, d){
   x.textAlign = "left"; x.fillStyle = ink; x.font = "400 92px "+PC_SERIF; x.fillText(d.symbol, M, 262);
   const tw = x.measureText(d.symbol).width;
   x.font = "italic 400 46px "+PC_SERIF; x.fillStyle = soft; x.fillText(d.name, M+tw+22, 262);
-  x.fillStyle = d.side==="long" ? up : dn; x.font = "600 24px "+PC_MONO; x.fillText((d.side==="long" ? "LONG" : "SHORT")+"  ·  x"+fmtLev(d.leverage)+"  ·  "+(d.mode==="cross" ? "CROSS" : "ISOLÉE"), M, 312);
+  x.fillStyle = d.side==="long" ? up : dn; x.font = "600 24px "+PC_MONO; x.fillText((d.side==="long" ? "LONG" : "SHORT")+pcLev(d, "  ·  ")+"  ·  "+(d.mode==="cross" ? "CROSS" : "ISOLÉE"), M, 312);
   x.fillStyle = faint; x.font = "500 22px "+PC_MONO; x.fillText(d.kind==="open" ? "RÉSULTAT LATENT" : "RÉSULTAT", M, 410);
-  x.fillStyle = res; pcFit(x, pcMoney(d.pnl), "600 {s}px "+PC_MONO, 112, W-2*M); x.fillText(pcMoney(d.pnl), M-4, 520);
-  x.fillStyle = ink; x.font = "400 54px "+PC_SERIF; x.fillText(pcPct(d.roe), M, 590);
-  const pw = x.measureText(pcPct(d.roe)).width; x.fillStyle = soft; x.font = "italic 400 34px "+PC_SERIF; x.fillText("sur la marge engagée", M+pw+18, 590);
+  x.fillStyle = res; const am = PNLC.hide.amt ? pcPct(d.roe) : pcMoney(d.pnl); pcFit(x, am, "600 {s}px "+PC_MONO, 112, W-2*M); x.fillText(am, M-4, 520);
+  x.fillStyle = ink; x.font = "400 54px "+PC_SERIF; const rt = PNLC.hide.amt ? "" : pcPct(d.roe); x.fillText(rt, M, 590);
+  const pw = rt ? x.measureText(rt).width : -18; x.fillStyle = soft; x.font = "italic 400 34px "+PC_SERIF; x.fillText("sur la marge engagée", M+pw+18, 590);
   const R = {x:M, y:660, w:W-2*M, h:270};
   pcChart(x, R, d, {up, dn, faint:soft, text:ink, entry:soft, dotBg:bg, dotInk:"#fff"});
   x.strokeStyle = line; x.beginPath(); x.moveTo(M, 1000); x.lineTo(W-M, 1000); x.stroke();
@@ -22672,7 +22623,7 @@ function renderHistory(){
   const html = state.history.slice(0,50).map(h=>{
     const feeNote = h.feesPaid ? ' <span style="font-size:9.5px;color:var(--text-faint);font-weight:400;">(frais '+fmtMoney(h.feesPaid)+')</span>' : '';
     const partialNote = h.partial ? ' <span class="hist-tag">'+h.closedPct+'% partiel</span>' : '';
-    return '<div class="hist-row">'+
+    return '<div class="hist-row" data-go-sym="'+h.symbol+'" tabindex="0" title="Afficher '+h.symbol+' sur le graphique">'+
       '<div class="hist-row-main"><span>'+h.symbol+' · '+(h.side==="long"?"Long":"Short")+
         ' <span class="hist-tag">'+reasonLabel(h.reason)+'</span>'+partialNote+'</span>'+
         '<span class="hist-row-right">'+
@@ -22712,7 +22663,7 @@ function renderPendingOrders(){
   const html = state.pendingOrders.map(o=>{
     const a = ASSETS.find(x=>x.symbol===o.symbol) || {decimals:2};
     const open = pendingEditOpen.has(o.id);
-    return '<div class="pos-card pend-card">'+
+    return '<div class="pos-card pend-card" data-go-sym="'+o.symbol+'" tabindex="0" title="Afficher '+o.symbol+' sur le graphique">'+
       '<div class="pend-head">'+
         '<span class="pos-sym">'+o.symbol+'</span>'+
         '<span class="pos-badge '+o.side+'">'+(o.side==="long"?"Long":"Short")+'</span>'+
@@ -24073,6 +24024,7 @@ function triggerTpSl(p, which){
 }
 function checkTPSL(){
   [...state.positions].forEach(p=>{
+    if (p.autoBE || p.trail) pmAuto(p);
     if (p.takeProfit==null && p.stopLoss==null) return;
     if (!hasLive(p.symbol)) return;
     const exit = exitFill(p.symbol, p.side);
@@ -25168,193 +25120,142 @@ function computeBreakevenPlusFees(p){
   }
   return (p.entryPrice*p.sizeUnits - entryFee) / (p.sizeUnits*(1+TAKER_FEE_RATE));
 }
-function openBreakevenModal(p){
-  const a = ASSETS.find(x=>x.symbol===p.symbol);
-  const mp = markPrice(p.symbol);
-  // Prix de SORTIE réel (bid pour un long, ask pour un short) : c'est lui que
-  // checkTPSL() compare au SL. Le mark (milieu) pouvait être au-dessus du
-  // niveau alors que le bid était déjà dessous : le SL partait aussitôt.
-  const xNow = ()=>{ const x = exitFill(p.symbol, p.side); return (x!=null && isFinite(x) && x>0) ? x : mp; };
-  const bePlain = p.entryPrice;
-  const beFees = computeBreakevenPlusFees(p);
-  // A breakeven SL only makes sense as a "lock in what I've already gained"
-  // move: the mark price needs to actually be past the level first, or
-  // setting the stop there wouldn't protect a gain — it would just close the
-  // position immediately at a loss (the position hasn't earned its way to
-  // that level yet). So rather than a confirm() escape hatch, the button is
-  // simply disabled until the price gets there. Unknown mark price (no live
-  // feed yet) leaves it enabled — we just can't tell either way.
-  function notYetReached(level){
-    const x = xNow();
-    if (x==null) return false;
-    const tick = tpSlTick(p.symbol, x);
-    return p.side==="long" ? x<=level+tick : x>=level-tick;
+/* ---------- Gérer une position (v4570) : sorties, breakeven, alléger ----------
+   Un panneau posé sur le côté du graphique, sans voile : les lignes TP et SL du graphique montrent
+   le réglage en cours avant qu'il soit enregistré. Le partage garde sa propre fenêtre. */
+let PM = null;
+const PM_IC = {tpsl:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01", be:"M3 12h5M16 12h5M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", cut:"M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12", share:"M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"};
+const pmIc = k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+PM_IC[k]+'"/></svg>', pmPos = ()=>PM && state.positions.find(x=>x.id===PM.id), pmL = p=>p.side==="long" ? 1 : -1, pmDec = p=>{ const a = ASSETS.find(x=>x.symbol===p.symbol); return a && isFinite(a.decimals) ? a.decimals : 2; }, pmRd = (p, v)=>+(+v).toFixed(pmDec(p)), pmPx = (p, v)=>fmtPrice(v, pmDec(p));
+const pmPc = (v, s)=>(s ? v>=0 ? "+" : "−" : "")+String(+(Math.abs(v)*100).toFixed(Math.abs(v)<.1 ? 2 : 1)).replace(".", ",")+"\u00a0%", pmNum = t=>{ const v = parseFloat(String(t).replace(/[\s\u202f\u00a0$]/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".")); return v>0 ? v : null; };
+const pmSteps = lev=>lev>=50 ? [.001, .002, .003, .005] : lev>=20 ? [.0025, .005, .01, .02] : [.005, .01, .02, .05], pmChip = (d, v, t, on, off)=>'<button type="button" data-'+d+'="'+v+'" aria-pressed="'+!!on+'"'+(off ? ' disabled' : '')+'>'+t+'</button>';
+function pmBest(p, sl){ return p.stopLoss==null || (sl-p.stopLoss)*pmL(p)>0; } // le nouveau stop protège mieux
+// Suivi à chaque prix : breakeven programmé et stop suiveur (appelé par checkTPSL).
+function pmAuto(p){
+  if (!hasLive(p.symbol)) return; const x = exitFill(p.symbol, p.side), L = pmL(p); if (!(x>0)) return;
+  if (p.autoBE && (x-p.autoBE.at)*L>=0){
+    const to = p.autoBE.to; if ((x-to)*L>tpSlTick(p.symbol, x)){ const ok = pmBest(p, to); p.autoBE = null; if (ok){ p.stopLoss = to; tpSlStamp(p, "sl"); if (p.trail) p.trail = Math.abs(x-to)/x; } persistAccount(); renderPositions(); if (ok) appToast(p.symbol+" : stop placé à "+pmPx(p, to)+", comme prévu."); }
   }
-  const plainBlocked = notYetReached(bePlain);
-  const feesBlocked = notYetReached(beFees);
-  const blockedNote = '<div class="chart-note" style="margin-top:4px;color:var(--warn);">Pas encore atteint — le prix doit d\'abord dépasser ce niveau pour que ce soit un vrai breakeven (sinon la position se fermerait tout de suite en perte).</div>';
-  openModal(
-    '<h3 style="margin-bottom:14px;">Stop Loss → Breakeven</h3>'+
-    '<div class="chart-note" style="margin-bottom:14px;">'+p.symbol+' · '+(p.side==="long"?"Long":"Short")+' · Entrée '+fmtPrice(p.entryPrice,a.decimals)+(mp!=null?' · Mark '+fmtPrice(mp,a.decimals):'')+'</div>'+
-    '<button class="btn-secondary" id="be-plain-btn" style="width:100%;margin-bottom:8px;text-align:left;padding:12px;"'+(plainBlocked?' disabled':'')+'>'+
-      '<div style="font-weight:600;">Breakeven (prix d\'entrée)</div>'+
-      '<div class="chart-note" style="margin-top:4px;">SL à '+fmtPrice(bePlain,a.decimals)+' — annule le gain/perte brut ; les commissions déjà payées restent une petite perte nette au déclenchement.</div>'+
-      (plainBlocked?blockedNote:'')+
-    '</button>'+
-    '<button class="btn-secondary" id="be-fees-btn" style="width:100%;text-align:left;padding:12px;"'+(feesBlocked?' disabled':'')+'>'+
-      '<div style="font-weight:600;">Breakeven + commissions remboursées</div>'+
-      '<div class="chart-note" style="margin-top:4px;">SL à '+fmtPrice(beFees,a.decimals)+' — couvre aussi la commission d\'entrée et de sortie, net exactement $0 au déclenchement.</div>'+
-      (feesBlocked?blockedNote:'')+
-    '</button>'+
-    '<div class="chart-note" id="be-msg" style="margin-top:10px;color:var(--warn);"></div>'
-  );
-  function apply(slVal){
-    // Revérifié au moment du clic : la fenêtre a pu rester ouverte pendant
-    // que le prix repassait sous le niveau (le SL serait parti tout de suite).
-    if (notYetReached(slVal)){
-      const m = document.getElementById("be-msg");
-      if (m) m.textContent = "Le prix est repassé "+(p.side==="long" ? "sous" : "au-dessus de")+" ce niveau ("+fmtPrice(xNow(), a.decimals)+") : le stop se déclencherait tout de suite. Rien n'a été modifié.";
-      return;
-    }
-    p.stopLoss = slVal;
-    tpSlStamp(p, "sl");
-    persistAccount();
-    renderPositions();
-    closeModal();
+  if (p.trail){
+    if (p.stopLoss==null){ p.trail = null; return; } const ns = pmRd(p, x*(1-L*p.trail));
+    if ((ns-p.stopLoss)*L>0 && (x-ns)*L>0){ p.stopLoss = ns; if (Date.now()-(p.trAt||0)>15000){ p.trAt = Date.now(); tpSlStamp(p, "sl"); persistAccount(); } }
   }
-  if (!plainBlocked) document.getElementById("be-plain-btn").addEventListener("click", ()=>apply(bePlain));
-  if (!feesBlocked) document.getElementById("be-fees-btn").addEventListener("click", ()=>apply(beFees));
 }
-function openTPSLModal(p){
-  // Each leg (TP/SL) can be sized either by % of the position or by a raw
-  // quantity of the asset — stored internally as a % either way (that's
-  // what triggerTpSl()/closePositionPartial() already expect), converted
-  // from quantity at save time. Per-leg unit state lives inside
-  // wireUnitToggle() below (one instance per leg).
-  openModal(
-    '<h3 style="margin-bottom:14px;">Take Profit / Stop Loss</h3>'+
-    '<div class="chart-note" style="margin-bottom:12px;">'+p.symbol+' · '+(p.side==="long"?"Long":"Short")+' · Entrée '+fmtMoney(p.entryPrice)+' · Taille '+fmtQty(p.sizeUnits)+' '+p.symbol+'</div>'+
-    '<div class="field-row"><label>Take Profit</label><input type="number" step="any" class="tpsl-input" id="tpsl-tp-input" placeholder="Optionnel" value="'+(p.takeProfit!=null?p.takeProfit:"")+'"></div>'+
-    '<div class="chart-note" id="tpsl-tp-preview" style="margin-top:-6px;min-height:14px;"></div>'+
-    '<div class="field-row"><label>TP — clôturer par</label><div class="seg"><button type="button" class="on-mode active" id="tpsl-tp-unit-pct">%</button><button type="button" class="on-mode" id="tpsl-tp-unit-qty">Quantité ('+p.symbol+')</button></div></div>'+
-    '<div class="field-row"><label id="tpsl-tp-pct-label">TP — % de la position à clôturer</label><input type="number" step="any" min="0" class="tpsl-input" id="tpsl-tp-pct-input" placeholder="100" value="'+(p.takeProfitPct!=null?p.takeProfitPct:"")+'"></div>'+
-    '<div class="field-row" style="margin-top:10px;"><label>Stop Loss</label><input type="number" step="any" class="tpsl-input" id="tpsl-sl-input" placeholder="Optionnel" value="'+(p.stopLoss!=null?p.stopLoss:"")+'"></div>'+
-    '<div class="chart-note" id="tpsl-sl-preview" style="margin-top:-6px;min-height:14px;"></div>'+
-    '<div class="field-row"><label>SL — clôturer par</label><div class="seg"><button type="button" class="on-mode active" id="tpsl-sl-unit-pct">%</button><button type="button" class="on-mode" id="tpsl-sl-unit-qty">Quantité ('+p.symbol+')</button></div></div>'+
-    '<div class="field-row"><label id="tpsl-sl-pct-label">SL — % de la position à clôturer</label><input type="number" step="any" min="0" class="tpsl-input" id="tpsl-sl-pct-input" placeholder="100" value="'+(p.stopLossPct!=null?p.stopLossPct:"")+'"></div>'+
-    '<div class="chart-note" style="margin-top:6px;">Laisse ce champ vide (ou 100%) pour une clôture complète au déclenchement — sinon seule cette part se ferme, le reste de la position continue à tourner.</div>'+
-    '<div class="chart-note" id="tpsl-msg" style="margin:10px 0;color:var(--warn);"></div>'+
-    '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px;">'+
-      '<button class="btn-secondary" id="tpsl-clear">Tout retirer</button>'+
-      '<button class="btn-primary" id="tpsl-save">Enregistrer</button>'+
-    '</div>'
-  );
-  // Wires the %/quantity toggle for one leg (tp or sl): converts whatever's
-  // typed when the unit switches, and returns a getter that always resolves
-  // the input back to a 0-100 percentage, regardless of which unit is shown.
-  function wireUnitToggle(leg){
-    const btnPct = document.getElementById("tpsl-"+leg+"-unit-pct");
-    const btnQty = document.getElementById("tpsl-"+leg+"-unit-qty");
-    const label = document.getElementById("tpsl-"+leg+"-pct-label");
-    const input = document.getElementById("tpsl-"+leg+"-pct-input");
-    let unit = "pct";
-    btnPct.addEventListener("click", ()=>{
-      if (unit==="pct") return;
-      const raw = parseFloat(input.value);
-      unit = "pct";
-      btnPct.classList.add("active"); btnQty.classList.remove("active");
-      label.textContent = (leg==="tp"?"TP":"SL")+" — % de la position à clôturer";
-      if (raw>=0 && p.sizeUnits>0) input.value = trimNum(raw/p.sizeUnits*100, 2);
-    });
-    btnQty.addEventListener("click", ()=>{
-      if (unit==="qty") return;
-      const raw = parseFloat(input.value);
-      unit = "qty";
-      btnQty.classList.add("active"); btnPct.classList.remove("active");
-      label.textContent = (leg==="tp"?"TP":"SL")+" — quantité à clôturer ("+p.symbol+")";
-      if (raw>=0) input.value = trimNum(raw/100*p.sizeUnits, 6);
-    });
-    return function toPct(){
-      const raw = input.value;
-      if (raw==="") return 100; // unchanged default: empty = full close
-      const n = parseFloat(raw);
-      if (!(n>=0)) return NaN;
-      return unit==="pct" ? n : (p.sizeUnits>0 ? (n/p.sizeUnits)*100 : NaN);
-    };
-  }
-  const tpToPct = wireUnitToggle("tp");
-  const slToPct = wireUnitToggle("sl");
-  // Live "si touché : +$xxx / -$xxx" preview under each price field, using
-  // the exact same pnlAtPrice() formula as the Positions card and the
-  // internal chart's TP/SL labels — updates on every keystroke, before
-  // Enregistrer is even clicked, so there's no need to save first to see
-  // what a given TP/SL level would actually be worth.
-  function wireTpslPricePreview(leg){
-    const input = document.getElementById("tpsl-"+leg+"-input");
-    const preview = document.getElementById("tpsl-"+leg+"-preview");
-    if (!input || !preview) return;
-    function update(){
-      const raw = input.value.trim();
-      const val = raw==="" ? NaN : parseFloat(raw);
-      if (!isFinite(val) || val<=0){ preview.textContent = ""; return; }
-      const pnl = pnlAtPrice(p, val);
-      preview.textContent = "Si touché : "+fmtMoneySigned(pnl);
-      preview.style.color = pnl>=0 ? "var(--long)" : "var(--short)";
-    }
-    input.addEventListener("input", update);
-    update();
-  }
-  wireTpslPricePreview("tp");
-  wireTpslPricePreview("sl");
-  function readAndValidate(){
-    const tpRaw = document.getElementById("tpsl-tp-input").value;
-    const slRaw = document.getElementById("tpsl-sl-input").value;
-    const tpVal = tpRaw!=="" ? parseFloat(tpRaw) : null;
-    const slVal = slRaw!=="" ? parseFloat(slRaw) : null;
-    const tpPct = tpToPct();
-    const slPct = slToPct();
-    const msg = document.getElementById("tpsl-msg");
-    const ref = tpSlRefPrice(p); // prix de sortie actuel (le SL peut être en profit tant qu'il reste du bon côté)
-    const dec = (ASSETS.find(x=>x.symbol===p.symbol)||{}).decimals;
-    if (tpVal!=null && !(tpVal>0)){ msg.textContent = "Take Profit invalide."; return null; }
-    if (slVal!=null && !(slVal>0)){ msg.textContent = "Stop Loss invalide."; return null; }
-    if (!(tpPct>0 && tpPct<=100)){ msg.textContent = "La taille du TP dépasse la position ou est invalide."; return null; }
-    if (!(slPct>0 && slPct<=100)){ msg.textContent = "La taille du SL dépasse la position ou est invalide."; return null; }
-    if (p.side==="long"){
-      if (tpVal!=null && tpVal<=ref){ msg.textContent = "Le Take Profit doit être au-dessus du prix actuel ("+fmtPrice(ref, dec)+") pour un long."; return null; }
-      if (slVal!=null && slVal>=ref){ msg.textContent = "Le Stop Loss doit être en dessous du prix actuel ("+fmtPrice(ref, dec)+") pour un long."; return null; }
-    } else {
-      if (tpVal!=null && tpVal>=ref){ msg.textContent = "Le Take Profit doit être en dessous du prix actuel ("+fmtPrice(ref, dec)+") pour un short."; return null; }
-      if (slVal!=null && slVal<=ref){ msg.textContent = "Le Stop Loss doit être au-dessus du prix actuel ("+fmtPrice(ref, dec)+") pour un short."; return null; }
-    }
-    msg.textContent = "";
-    return {tpVal, slVal, tpPct, slPct};
-  }
-  document.getElementById("tpsl-save").addEventListener("click", ()=>{
-    const r = readAndValidate();
-    if (!r) return;
-    if (r.tpVal!==p.takeProfit) tpSlStamp(p, "tp");
-    if (r.slVal!==p.stopLoss) tpSlStamp(p, "sl");
-    p.takeProfit = r.tpVal;
-    p.stopLoss = r.slVal;
-    p.takeProfitPct = r.tpPct;
-    p.stopLossPct = r.slPct;
-    persistAccount();
-    renderPositions();
-    closeModal();
-    if (typeof updateChart==="function") updateChart(); // lignes TP/SL du graphique interne à jour tout de suite
-  });
-  document.getElementById("tpsl-clear").addEventListener("click", ()=>{
-    p.takeProfit = null;
-    p.stopLoss = null;
-    p.takeProfitPct = null;
-    p.stopLossPct = null;
-    persistAccount();
-    renderPositions();
-    closeModal();
-    if (typeof updateChart==="function") updateChart();
-  });
+function pmPreview(list){ // positions vues par le graphique, avec le réglage en cours
+  const p = pmPos(); if (!p || PM.tab!=="tpsl" || (typeof chartLineDrag!=="undefined" && chartLineDrag && chartLineDrag.positionId===p.id)) return list; pmSync(p);
+  return list.map(q=>q.id===p.id ? Object.assign({}, q, {takeProfit:PM.tp, stopLoss:PM.sl}) : q);
 }
+function pmSync(p){ // TP ou SL changé ailleurs (ligne glissée, stop suiveur) : le panneau suit
+  if (p.takeProfit!==PM.b.tp){ PM.b.tp = p.takeProfit; PM.tp = p.takeProfit!=null ? p.takeProfit : null; PM.rg = null; } if (p.stopLoss!==PM.b.sl){ PM.b.sl = p.stopLoss; PM.sl = p.stopLoss!=null ? p.stopLoss : null; PM.rg = null; }
+}
+function pmOpen(p, tab, o){
+  if (tab==="share"){ pmClose(); openShareCardModal(p.id); return; } if (PM && PM.id===p.id && PM.tab===tab && !o){ pmClose(); return; } pmClose(); if (typeof thClose==="function") thClose();
+  if (selectedSymbol!==p.symbol && !RPV) selectSymbol(p.symbol); // le graphique montre le marché dont on règle la position
+  const el = document.createElement("aside"); el.className = "pm"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Gérer la position "+p.symbol);
+  PM = {id:p.id, el, tab, tp:p.takeProfit!=null ? p.takeProfit : null, sl:p.stopLoss!=null ? p.stopLoss : null, tpP:p.takeProfitPct||100, slP:p.stopLossPct||100, tr:!!p.trail, b:{tp:p.takeProfit, sl:p.stopLoss}, lv:"fees", gain:Math.max(1, Math.round(p.initMargin*.05)), wh:"", cut:(o && o.pct)||50, cb:false, rg:null, back:document.activeElement};
+  el.innerHTML = '<header><div><h3>'+escapeHtml(p.symbol)+', '+(pmL(p)>0 ? 'long' : 'short')+' x'+fmtLev(p.leverage)+'</h3><p class="pm-h"></p></div><button type="button" class="pm-x" data-pm="close" aria-label="Fermer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button></header><nav>'+[["tpsl", "TP et SL"], ["be", "Breakeven"], ["cut", "Alléger"], ["share", "Partager"]].map(x=>'<button type="button" data-pm-tab="'+x[0]+'">'+pmIc(x[0])+x[1]+'</button>').join("")+'</nav><div class="pm-b"></div><p class="pm-m" role="status"></p><footer></footer>';
+  ptPopHost(el); document.documentElement.classList.add("pm-on"); el.addEventListener("click", pmClick); el.addEventListener("input", pmInput); el.addEventListener("pointerdown", pmDown); el.addEventListener("keydown", e=>{ if (e.key==="Escape"){ e.preventDefault(); pmClose(); } else if (e.key==="Enter" && e.target.tagName==="INPUT"){ e.preventDefault(); const b = el.querySelector("footer .btn-primary"); if (b && !b.disabled) b.click(); } e.stopPropagation(); });
+  el.addEventListener("change", e=>{ if (e.target.id==="pm-tp" || e.target.id==="pm-sl"){ PM.rg = null; pmPaint(true); } });
+  PM.t = setInterval(()=>{ if (!pmPos()) pmClose(); else pmPaint(); }, 600); addEventListener("resize", pmPlace); pmTab(tab); pmPlace(); el.querySelector(".pm-x").focus({preventScroll:true}); updateChart();
+}
+function pmClose(){ if (!PM) return; const q = PM; clearInterval(q.t); removeEventListener("resize", pmPlace); PM = null; q.el.remove(); document.documentElement.classList.remove("pm-on"); try{ updateChart(); }catch(e){} }
+function pmPlace(){
+  if (!PM) return; const s = PM.el.style; if (innerWidth<=720){ s.cssText = ""; return; }
+  const sv = document.getElementById("chart-svg"), r = sv && sv.offsetParent ? sv.getBoundingClientRect() : null, w = 420, top = Math.max(10, Math.min(r ? r.top : 80, innerHeight-620)); s.width = w+"px"; s.left = Math.max(8, Math.min(innerWidth-w-8, r ? r.left+10 : innerWidth/2-w/2))+"px"; s.top = top+"px"; s.maxHeight = (innerHeight-top-12)+"px";
+}
+function pmTab(k){
+  const p = pmPos(); if (!p) return; PM.tab = k; PM.el.querySelectorAll("[data-pm-tab]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.pmTab===k)); const b = PM.el.querySelector(".pm-b"), f = PM.el.querySelector("footer"); PM.el.querySelector(".pm-m").textContent = ""; b.scrollTop = 0;
+  const leg = (l, t)=>'<section class="pm-leg '+l+'"><div class="pm-lh"><h4>'+t+'</h4><button type="button" data-pm-x="'+l+'">Retirer</button></div><div class="pm-in"><input type="text" inputmode="decimal" autocomplete="off" id="pm-'+l+'" placeholder="Prix" aria-label="Prix du '+t.toLowerCase()+'"><p data-o="'+l+'"></p></div><div class="pm-ch" data-c="'+l+'"></div><div class="pm-pt" data-p="'+l+'"><span>Part fermée</span>'+[25, 50, 75, 100].map(v=>pmChip("pm-pt", l+":"+v, v+" %")).join("")+'</div></section>';
+  const sw = (id, t, d)=>'<label class="pm-sw"><input type="checkbox" role="switch" id="'+id+'"><i aria-hidden="true"></i><span><b>'+t+'</b><em>'+d+'</em></span></label>';
+  if (k==="tpsl"){ b.innerHTML = '<div class="pm-tr"><div class="pm-z"></div><button type="button" class="pm-k sl" data-pm-k="sl" aria-label="Déplacer le stop loss"><i></i><u>SL</u></button><button type="button" class="pm-k tp" data-pm-k="tp" aria-label="Déplacer le take profit"><i></i><u>TP</u></button><span class="pm-e"><u>entrée</u></span><span class="pm-n"><u>prix</u></span></div><p class="pm-say"></p>'+leg("tp", "Take profit")+leg("sl", "Stop loss")+sw("pm-tr", "Le stop suit le prix", ""); f.innerHTML = '<button type="button" class="btn-secondary" data-pm="clear">Tout retirer</button><button type="button" class="btn-primary" data-pm="save">Enregistrer</button>'; }
+  else if (k==="be"){ b.innerHTML = '<div class="pm-arm" hidden><p></p><button type="button" data-pm="unarm">Annuler</button></div><h4>Où placer le stop</h4><div class="pm-rd" role="radiogroup">'+[["plain", "Au prix d'entrée"], ["fees", "À l'entrée, frais remboursés"], ["gain", "En gardant un gain"]].map(x=>'<div class="pm-ro"><button type="button" role="radio" data-pm-lv="'+x[0]+'"><i aria-hidden="true"></i><span><b>'+x[1]+'</b><em data-l="'+x[0]+'"></em></span><strong data-lp="'+x[0]+'"></strong></button></div>').join("")+'</div><label class="pm-gn">Gain à garder <span><input type="text" inputmode="decimal" id="pm-gain" autocomplete="off"> $</span></label><h4>Quand</h4><div class="pm-ch" data-c="wh"></div><p class="pm-say"></p>'; f.innerHTML = '<button type="button" class="btn-primary" data-pm="be"></button>'; }
+  else { b.innerHTML = '<div class="pm-big"><output></output><span></span></div><input type="range" id="pm-cut" min="1" max="100" step="1" aria-label="Part à fermer"><div class="pm-ch" data-c="cut">'+[25, 50, 75, 100].map(v=>pmChip("pm-cut", v, v+" %")).join("")+'</div><label class="pm-gn">Ou en quantité <span><input type="text" inputmode="decimal" id="pm-qty" autocomplete="off"> '+escapeHtml(p.symbol)+'</span></label><dl class="pm-2"><div><dt>Tu encaisses</dt><dd data-d="get"></dd><small data-d="getn"></small></div><div><dt>Il te reste</dt><dd data-d="rest"></dd><small data-d="restn"></small></div></dl>'+sw("pm-cb", "Stop du reste à l'entrée", ""); f.innerHTML = '<button type="button" class="btn-primary" data-pm="cut"></button>'; }
+  pmPaint(true); updateChart();
+}
+function pmLvl(p, k){ // niveau de sortie voulu ; « gain » résout le prix qui laisse ce montant net de frais
+  if (k==="plain") return pmRd(p, p.entryPrice); const L = pmL(p), be = computeBreakevenPlusFees(p), v = k==="fees" ? be : be+L*PM.gain/(p.sizeUnits*(1-L*TAKER_FEE_RATE)), t = tpSlTick(p.symbol, v); return pmRd(p, L>0 ? Math.ceil(v/t-1e-9)*t : Math.floor(v/t+1e-9)*t);
+}
+function pmBe(p){ // {to, now, at, opts} : niveau, possible tout de suite, prix qui déclenche
+  const L = pmL(p), x = tpSlRefPrice(p), to = pmLvl(p, PM.lv), now = (x-to)*L>tpSlTick(p.symbol, x), W = [["now", "Maintenant", null, !now], ["soon", "Dès que possible", to*(1+L*.001), now]].concat([.01, .02, .05].map(v=>["p"+v, "À "+pmPc(v, true).replace("−", "+"), p.entryPrice*(1+L*v)])); if (p.stopLoss!=null && (p.entryPrice-p.stopLoss)*L>0) W.push(["r", "À 1 : 1", 2*p.entryPrice-p.stopLoss]);
+  W.forEach(w=>{ if (w[2]!=null){ w[2] = pmRd(p, w[2]); if ((w[2]-to)*L<=0 || (w[2]-x)*L<=0) w[3] = true; } }); let c = W.find(w=>w[0]===PM.wh && !w[3]) || W.find(w=>!w[3]); return {to, now, x, W, c, better:pmBest(p, to)};
+}
+function pmPaint(force){
+  const p = pmPos(); if (!p) return; const el = PM.el, $ = s=>el.querySelector(s), L = pmL(p), x = tpSlRefPrice(p), pnl = posUnrealized(p), set = (s, t)=>{ const e = typeof s==="string" ? $(s) : s; if (e && e.textContent!==t) e.textContent = t; }, htm = (e, h)=>{ if (e && e.h!==h){ e.h = h; e.innerHTML = h; } }, inp = (id, v)=>{ const e = $(id); if (e && (force || document.activeElement!==e) && e.value!==v) e.value = v; }, cls = v=>v>0 ? "up" : v<0 ? "down" : "";
+  htm($(".pm-h"), '<b class="'+cls(pnl)+'">'+fmtMoneySigned(pnl)+'</b> <span>entrée '+pmPx(p, p.entryPrice)+', prix '+pmPx(p, x)+'</span>');
+  if (PM.tab==="tpsl"){
+    pmSync(p); const S = pmSteps(p.leverage), risk = PM.sl!=null ? (p.entryPrice-PM.sl)*L : 0;
+    inp("#pm-tp", PM.tp!=null ? String(PM.tp) : ""); inp("#pm-sl", PM.sl!=null ? String(PM.sl) : "");
+    [["tp", 1], ["sl", -1]].forEach(([l, d])=>{ const v = PM[l], g = v!=null ? pnlAtPrice(p, v)*PM[l+"P"]/100 : 0, bad = v!=null && (v-x)*L*d<=0; $(".pm-leg."+l).classList.toggle("off", v==null); $(".pm-leg."+l).classList.toggle("bad", bad);
+      htm($('[data-o="'+l+'"]'), v==null ? '<span>Aucun</span>' : bad ? '<span>'+(d*L>0 ? 'Doit être au-dessus de ' : 'Doit être en dessous de ')+pmPx(p, x)+'</span>' : '<b class="'+cls(g)+'">'+fmtMoneySigned(g)+'</b><span>à '+pmPc((v-x)/x, true)+' du prix</span>');
+      const near = (a, b)=>b!=null && Math.abs(a-b)<=1.01*tpSlTick(p.symbol, x), C = l==="tp" && risk>0 ? [1, 2, 3, 5].map(k=>[pmRd(p, p.entryPrice+L*k*risk), "1 : "+k]) : S.map(k=>[pmRd(p, x*(1+L*d*k)), pmPc(L*d*k, true)]); if (l==="sl" && (x-p.entryPrice)*L>0) C[3] = [pmRd(p, p.entryPrice), "Entrée"];
+      const h = C.map(c=>pmChip("pm-v", l+":"+c[0], c[1], near(c[0], v), (c[0]-x)*L*d<=0)).join(""), box = $('[data-c="'+l+'"]'); if (!box.matches(":active")) htm(box, h); $('[data-p="'+l+'"]').hidden = v==null; el.querySelectorAll('[data-pm-pt^="'+l+':"]').forEach(b=>b.setAttribute("aria-pressed", +b.dataset.pmPt.split(":")[1]===Math.round(PM[l+"P"]))); });
+    const gT = PM.tp!=null ? pnlAtPrice(p, PM.tp) : null, gS = PM.sl!=null ? pnlAtPrice(p, PM.sl) : null; let s = "Sans stop, rien ne ferme ta position avant la liquidation.";
+    if (gS!=null && gS>=0) s = "Ton stop garde au moins "+fmtMoney(gS)+" de gain, hors frais"+(gT>0 ? ". L'objectif est à "+fmtMoney(gT)+"." : "."); else if (gS!=null && gT>0 && PM.tpP<100) s = "Tu risques "+fmtMoney(-gS*PM.slP/100)+". L'objectif encaisse "+fmtMoney(gT*PM.tpP/100)+" en fermant "+PM.tpP+"\u00a0% de la position, le reste continue."; else if (gS!=null && gT>0 && PM.slP<100) s = "Le stop ferme "+PM.slP+"\u00a0% de la position pour "+fmtMoney(-gS*PM.slP/100)+" de perte. Le reste n'est plus protégé ensuite."; else if (gS!=null && gT>0){ const k = gT/-gS; s = "Tu risques "+fmtMoney(-gS)+" pour viser "+fmtMoney(gT)+", soit 1 pour "+String(+k.toFixed(1)).replace(".", ",")+". À ce rapport, il faut gagner "+Math.round(100/(1+k))+"\u00a0% du temps pour être à l'équilibre."; } else if (gS!=null) s = "Tu risques "+fmtMoney(-gS)+", soit "+pmPc(-gS/p.initMargin)+" de ta marge, hors frais."; set(".pm-say", s);
+    const t = $("#pm-tr"); t.checked = PM.tr && PM.sl!=null; t.disabled = PM.sl==null; set(t.parentElement.querySelector("em"), PM.sl==null ? "Place d'abord un stop loss." : "Il reste "+pmPc(Math.abs(x-PM.sl)/x)+" derrière et ne recule jamais. Paper Tape fermé, il garde son dernier niveau.");
+    // La barre : du stop à l'objectif. Les repères se glissent.
+    if (!PM.rg){ const A = [x, p.entryPrice, PM.tp, PM.sl].filter(v=>v!=null); let a = Math.min(...A), b = Math.max(...A); const m = Math.max((b-a)*.22, x*S[1]*1.6); PM.rg = [a-m, b+m]; if (L<0) PM.rg.reverse(); } const [a, b] = PM.rg, at = v=>Math.max(2, Math.min(98, (v-a)/(b-a)*100)), put = (s, v)=>{ const e = $(s); e.hidden = v==null; if (v!=null) e.style.left = at(v)+"%"; };
+    if (!PM.dr && (at(x)<=3 || at(x)>=97)) PM.rg = null; const xs = at(PM.sl!=null ? PM.sl : x), xt = at(PM.tp!=null ? PM.tp : x), xx = at(x); $(".pm-z").style.background = "linear-gradient(90deg,var(--panel-2) "+Math.min(xs, xx)+"%,color-mix(in srgb,var(--short) 62%,var(--panel)) "+Math.min(xs, xx)+"% "+xx+"%,color-mix(in srgb,var(--long) 62%,var(--panel)) "+xx+"% "+Math.max(xt, xx)+"%,var(--panel-2) "+Math.max(xt, xx)+"%)";
+    put(".pm-k.sl", PM.sl!=null ? PM.sl : a+(b-a)*.06); put(".pm-k.tp", PM.tp!=null ? PM.tp : a+(b-a)*.94); $(".pm-k.sl").classList.toggle("off", PM.sl==null); $(".pm-k.tp").classList.toggle("off", PM.tp==null); put(".pm-e", p.entryPrice); put(".pm-n", x); $(".pm-e").classList.toggle("near", Math.abs(at(p.entryPrice)-xx)<16);
+    const bad = ["tp", "sl"].some(l=>$(".pm-leg."+l).classList.contains("bad")), ch = PM.tp!==(p.takeProfit!=null ? p.takeProfit : null) || PM.sl!==(p.stopLoss!=null ? p.stopLoss : null) || (PM.tp!=null && PM.tpP!==(p.takeProfitPct||100)) || (PM.sl!=null && (PM.slP!==(p.stopLossPct||100) || PM.tr!==!!p.trail)); $('[data-pm="save"]').disabled = bad || !ch; $('[data-pm="clear"]').disabled = p.takeProfit==null && p.stopLoss==null;
+  } else if (PM.tab==="be"){
+    const q = pmBe(p), fee = (p.entryFee||0)+p.notional*TAKER_FEE_RATE; ["plain", "fees", "gain"].forEach(k=>{ const v = pmLvl(p, k); set('[data-lp="'+k+'"]', pmPx(p, v)); $('[data-pm-lv="'+k+'"]').setAttribute("aria-checked", PM.lv===k); });
+    set('[data-l="plain"]', "Il te manquera les frais, environ "+fmtMoney(fee)); set('[data-l="fees"]', "Tu ressors à $0, sans rien perdre"); set('[data-l="gain"]', "Tu ressors avec au moins "+fmtMoney(PM.gain)); $(".pm-gn").hidden = PM.lv!=="gain"; inp("#pm-gain", String(PM.gain));
+    const box = $('[data-c="wh"]'); if (!box.matches(":active")) htm(box, q.W.map(w=>pmChip("pm-wh", w[0], w[1], q.c && q.c[0]===w[0], w[3])).join("")); const c = q.c, b = $('[data-pm="be"]'), dir = L>0 ? "monter" : "baisser";
+    let s = ""; if (!c) s = "Ce niveau est trop loin pour être programmé."; else if (!q.better && c[0]==="now") s = "Ton stop actuel, à "+pmPx(p, p.stopLoss)+", protège déjà mieux."; else if (c[0]==="now") s = "Le prix a déjà dépassé ce niveau : le stop peut être posé tout de suite."; else s = p.symbol+" doit encore "+dir+" de "+pmPc(Math.abs(c[2]-q.x)/q.x)+", jusqu'à "+pmPx(p, c[2])+". Le stop se posera tout seul si Paper Tape est ouvert à ce moment-là."; set(".pm-say", s);
+    b.disabled = !c || (c[0]==="now" && !q.better); set(b, !c || c[0]==="now" ? "Placer le stop à "+pmPx(p, q.to) : "Programmer à "+pmPx(p, c[2])); const ar = $(".pm-arm"); ar.hidden = !p.autoBE; if (p.autoBE) set(ar.querySelector("p"), "Programmé : stop à "+pmPx(p, p.autoBE.to)+" quand "+p.symbol+" touche "+pmPx(p, p.autoBE.at)+".");
+  } else {
+    const f = PM.cut/100, all = f>=.9999, u = p.sizeUnits*f, net = pnlAtPrice(p, x)*f-p.notional*f*TAKER_FEE_RATE; set(".pm-big output", String(+PM.cut.toFixed(1)).replace(".", ",")+"\u00a0%"); set(".pm-big span", fmtMoney(p.notional*f)+" sur "+fmtMoney(p.notional)); const r = $("#pm-cut"); if (document.activeElement!==r || force) r.value = PM.cut; inp("#pm-qty", trimNum(u, 6)); el.querySelectorAll("[data-pm-cut]").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.pmCut===PM.cut));
+    const d = k=>$('[data-d="'+k+'"]'); d("get").className = cls(net); set(d("get"), fmtMoneySigned(net)); set(d("getn"), "frais de sortie compris, et "+fmtMoney(p.initMargin*f)+" de marge libérée"); set(d("rest"), all ? "Rien" : fmtQty(p.sizeUnits-u)+" "+p.symbol); set(d("restn"), all ? "La position est fermée" : fmtMoney(p.initMargin*(1-f))+" de marge, TP et SL gardés");
+    const lv = pmLvl(p, "fees"), can = !all && (x-lv)*L>tpSlTick(p.symbol, x) && pmBest(p, lv), cb = $("#pm-cb"); cb.disabled = !can; cb.checked = can && PM.cb; set(cb.parentElement.querySelector("em"), all ? "Il ne restera rien à protéger." : can ? "Stop à "+pmPx(p, lv)+", frais remboursés : le reste ne peut plus perdre, sauf mouvement brutal." : (x-lv)*L<=0 ? "Possible quand le prix aura dépassé "+pmPx(p, lv)+"." : "Ton stop actuel protège déjà mieux.");
+    const b = $('[data-pm="cut"]'); b.disabled = !hasLive(p.symbol) || !(f>0); set(b, all ? "Fermer toute la position" : "Fermer "+String(+PM.cut.toFixed(1)).replace(".", ",")+"\u00a0% maintenant");
+  }
+}
+function pmInput(e){
+  const p = pmPos(); if (!p) return; const i = e.target.id, v = e.target.value;
+  if (i==="pm-tp" || i==="pm-sl"){ PM[i.slice(3)] = pmNum(v); updateChart(); } else if (i==="pm-tr") PM.tr = e.target.checked; else if (i==="pm-gain") PM.gain = pmNum(v)||0; else if (i==="pm-cut") PM.cut = +v; else if (i==="pm-qty"){ const q = pmNum(v)||0; PM.cut = Math.min(100, q/p.sizeUnits*100); } else if (i==="pm-cb") PM.cb = e.target.checked; pmPaint();
+}
+function pmDown(e){ // glisser un repère de la barre
+  const k = e.target.closest("[data-pm-k]"), p = pmPos(); if (!k || !p) return; e.preventDefault(); const l = k.dataset.pmK, tr = PM.el.querySelector(".pm-tr"), L = pmL(p), d = l==="tp" ? 1 : -1; PM.dr = l; k.classList.add("dr"); try{ k.setPointerCapture(e.pointerId); }catch(x){}
+  const mv = ev=>{ if (!PM) return; const r = tr.getBoundingClientRect(), [a, b] = PM.rg, x = tpSlRefPrice(p), t = tpSlTick(p.symbol, x); let v = a+(b-a)*Math.max(.02, Math.min(.98, (ev.clientX-r.left)/r.width)); if ((v-x)*L*d<t) v = x+L*d*t*2; PM[l] = pmRd(p, v); pmPaint(true); updateChart(); }, up = ()=>{ k.removeEventListener("pointermove", mv); k.removeEventListener("pointerup", up); k.removeEventListener("pointercancel", up); k.classList.remove("dr"); if (PM){ PM.dr = null; PM.rg = null; pmPaint(true); } };
+  k.addEventListener("pointermove", mv); k.addEventListener("pointerup", up); k.addEventListener("pointercancel", up);
+}
+function pmClick(e){
+  const b = e.target.closest("button"), p = pmPos(); if (!b || !p) return; const D = b.dataset, msg = t=>{ PM.el.querySelector(".pm-m").textContent = t; }, done = t=>{ persistAccount(); renderPositions(); pmClose(); appToast(t); };
+  if (D.pmTab){ if (D.pmTab==="share") pmOpen(p, "share"); else pmTab(D.pmTab); return; }
+  if (D.pmV){ const [l, v] = D.pmV.split(":"); PM[l] = +v; PM.rg = null; pmPaint(true); updateChart(); return; } if (D.pmPt){ const [l, v] = D.pmPt.split(":"); PM[l+"P"] = +v; pmPaint(); return; } if (D.pmX){ PM[D.pmX] = null; PM.rg = null; pmPaint(true); updateChart(); return; }
+  if (D.pmLv){ PM.lv = D.pmLv; pmPaint(true); return; } if (D.pmWh){ PM.wh = D.pmWh; pmPaint(); return; } if (D.pmCut){ PM.cut = +D.pmCut; pmPaint(true); return; }
+  if (D.pm==="close"){ pmClose(); return; } if (D.pm==="unarm"){ p.autoBE = null; persistAccount(); renderPositions(); pmPaint(true); return; }
+  if (D.pm==="clear"){ p.takeProfit = p.stopLoss = p.takeProfitPct = p.stopLossPct = p.trail = null; done(p.symbol+" : TP et SL retirés."); return; }
+  if (D.pm==="save"){
+    const x = tpSlRefPrice(p), L = pmL(p); if ((PM.tp!=null && (PM.tp-x)*L<=0) || (PM.sl!=null && (PM.sl-x)*L>=0)){ msg("Le prix a bougé : un des niveaux est passé du mauvais côté. Rien n'a été modifié."); pmPaint(true); return; }
+    if (PM.tp!==p.takeProfit) tpSlStamp(p, "tp"); if (PM.sl!==p.stopLoss) tpSlStamp(p, "sl"); p.takeProfit = PM.tp; p.stopLoss = PM.sl; p.takeProfitPct = PM.tp!=null ? PM.tpP : null; p.stopLossPct = PM.sl!=null ? PM.slP : null; p.trail = PM.tr && PM.sl!=null ? Math.abs(x-PM.sl)/x : null;
+    done(p.symbol+" : "+[PM.tp!=null ? "TP à "+pmPx(p, PM.tp) : "", PM.sl!=null ? "SL à "+pmPx(p, PM.sl)+(p.trail ? ", il suit le prix" : "") : ""].filter(Boolean).join(", ")+(PM.tp==null && PM.sl==null ? "TP et SL retirés" : "")+"."); return;
+  }
+  if (D.pm==="be"){
+    const q = pmBe(p), c = q.c; if (!c) return; if (c[0]==="now"){ if (!q.now){ msg("Le prix est repassé derrière ce niveau. Rien n'a été modifié."); return; } p.stopLoss = q.to; p.autoBE = null; if (p.trail) p.trail = Math.abs(q.x-q.to)/q.x; tpSlStamp(p, "sl"); done(p.symbol+" : stop placé à "+pmPx(p, q.to)+"."); }
+    else { p.autoBE = {at:c[2], to:q.to}; done(p.symbol+" : le stop passera à "+pmPx(p, q.to)+" quand le prix touchera "+pmPx(p, c[2])+"."); } return;
+  }
+  if (D.pm==="cut"){
+    const f = PM.cut/100; if (!(f>0)){ msg("Choisis une part à fermer."); return; } if (!hasLive(p.symbol)){ msg("Prix indisponible pour le moment. Réessaie dans quelques secondes."); return; }
+    const lv = pmLvl(p, "fees"), x = tpSlRefPrice(p), be = PM.cb && f<.9999 && (x-lv)*pmL(p)>tpSlTick(p.symbol, x) && pmBest(p, lv), sym = p.symbol, pc = String(+PM.cut.toFixed(1)).replace(".", ",");
+    if (f>=.9999) closePosition(p.id, "closed"); else { closePositionPartial(p.id, f, "closed_partial"); if (be){ p.stopLoss = lv; tpSlStamp(p, "sl"); } } done(f>=.9999 ? sym+" : position fermée." : sym+" : "+pc+"\u00a0% fermés"+(be ? ", stop du reste à "+pmPx(p, lv) : "")+".");
+  }
+}
+function openTPSLModal(p){ pmOpen(p, "tpsl"); }
+function openBreakevenModal(p){ pmOpen(p, "be"); }
+function openPartialCloseModal(p, defPct){ pmOpen(p, "cut", defPct ? {pct:defPct} : null); }
+// Les quatre boutons d'une position. Leur texte dit ce qui est déjà en place.
+function pmTools(p){
+  const L = pmL(p), tp = p.takeProfit!=null, sl = p.stopLoss!=null, r = tp && sl && (p.entryPrice-p.stopLoss)*L>0 ? (p.takeProfit-p.entryPrice)*L/((p.entryPrice-p.stopLoss)*L) : 0, safe = sl && (p.stopLoss-p.entryPrice)*L>=0;
+  const b = (k, a, t, on, ti)=>'<button type="button" class="pos-tl'+(on ? ' on' : '')+'" data-'+a+'="'+p.id+'" title="'+ti+'">'+pmIc(k)+'<span>'+t+'</span></button>';
+  return '<div class="pos-tls">'+b("tpsl", "tpsl", p.trail ? "SL suiveur" : r>0 ? "1 : "+String(+r.toFixed(1)).replace(".", ",") : tp && sl ? "TP et SL" : tp ? "TP posé" : sl ? "SL posé" : "TP / SL", tp || sl, "Take profit, stop loss et stop suiveur")+b("be", "be", p.autoBE ? "Programmé" : safe ? "Protégé" : "Breakeven", p.autoBE || safe, p.autoBE ? "Stop à l'entrée programmé" : "Mettre le stop à l'entrée, maintenant ou plus tard")+b("cut", "partial", "Alléger", false, "Fermer une partie de la position")+b("share", "share", "Partager", false, "Carte de la position à partager")+'</div>';
+}
+// Cliquer une position, un ordre en attente ou un trade fermé affiche son marché, dans tous les styles.
+function goSymbol(sym){
+  if (!sym || RPV || !ASSETS.some(a=>a.symbol===sym)) return; if (sym!==selectedSymbol){ selectSymbol(sym); if (easyOn()) easyRender(); }
+  const c = document.getElementById("chart-svg"), r = c && c.getBoundingClientRect(); if (r && r.height && (r.bottom<120 || r.top>innerHeight-120)) window.scrollTo({top:Math.max(0, r.top+scrollY-140), behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
+document.addEventListener("click", e=>{ const g = e.target.closest && e.target.closest("[data-go-sym]"); if (g && !e.target.closest("button,a,input,select,label,textarea")) goSymbol(g.dataset.goSym); });
+document.addEventListener("keydown", e=>{ if ((e.key==="Enter" || e.key===" ") && e.target.matches && e.target.matches("[data-go-sym]")){ e.preventDefault(); goSymbol(e.target.dataset.goSym); } });
 
 /* ============================= PARTIAL CLOSE ============================= */
 // Rounds a number to a reasonable number of decimals and strips trailing
@@ -25364,72 +25265,6 @@ function trimNum(n, decimals){
   if (!isFinite(n)) return "";
   return n.toFixed(decimals==null?6:decimals).replace(/\.?0+$/,"");
 }
-function openPartialCloseModal(p, defPct){
-  const a = ASSETS.find(x=>x.symbol===p.symbol);
-  let unit = "pct"; // "pct" | "qty" — which unit the input box currently represents
-  const def = defPct || 50;
-  openModal(
-    '<h3 style="margin-bottom:14px;">'+(defPct ? "Fermer la position" : "Clôture partielle")+'</h3>'+
-    '<div class="chart-note" style="margin-bottom:12px;">'+p.symbol+' · '+(p.side==="long"?"Long":"Short")+' · Taille actuelle '+fmtQty(p.sizeUnits)+' '+p.symbol+' ('+fmtMoney(p.notional)+')</div>'+
-    '<div class="field-row"><label>Fermer par</label>'+
-      '<div class="seg"><button type="button" class="on-mode active" id="partial-unit-pct">%</button><button type="button" class="on-mode" id="partial-unit-qty">Quantité ('+p.symbol+')</button></div>'+
-    '</div>'+
-    '<div class="field-row"><label id="partial-input-label">% de la position à fermer</label><input type="number" step="any" min="0" class="tpsl-input" id="partial-pct-input" value="'+def+'"></div>'+
-    '<div class="lev-presets" id="partial-pct-presets">'+
-      [25,50,75,100].map(v=>'<button type="button" data-pct="'+v+'"'+(v===def ? ' class="active"' : '')+'>'+v+'%</button>').join("")+
-    '</div>'+
-    '<div class="chart-note" id="partial-msg" style="margin:10px 0;color:var(--warn);"></div>'+
-    '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">'+
-      '<button class="btn-secondary" id="partial-cancel">Annuler</button>'+
-      '<button class="btn-primary" id="partial-confirm">'+(def>=100 ? "Fermer toute la position" : "Fermer cette part")+'</button>'+
-    '</div>'
-  );
-  const input = document.getElementById("partial-pct-input");
-  const label = document.getElementById("partial-input-label");
-  const btnPct = document.getElementById("partial-unit-pct");
-  const btnQty = document.getElementById("partial-unit-qty");
-  // Reads whatever's currently typed, interpreted under the CURRENTLY
-  // active unit, and returns it as a 0..1 fraction of the position.
-  function currentFraction(){
-    const raw = parseFloat(input.value);
-    if (!(raw>=0)) return null;
-    return unit==="pct" ? raw/100 : (p.sizeUnits>0 ? raw/p.sizeUnits : null);
-  }
-  function setUnit(next){
-    if (next===unit) return;
-    const frac = currentFraction();
-    unit = next;
-    btnPct.classList.toggle("active", unit==="pct");
-    btnQty.classList.toggle("active", unit==="qty");
-    label.textContent = unit==="pct" ? "% de la position à fermer" : "Quantité à fermer ("+p.symbol+")";
-    if (frac!=null) input.value = unit==="pct" ? trimNum(frac*100, 2) : trimNum(frac*p.sizeUnits, 6);
-  }
-  const confirmBtn = ()=>document.getElementById("partial-confirm");
-  const syncBtn = ()=>{ const f = currentFraction(), b = confirmBtn(); if (b) b.textContent = f!=null && f>=0.9999 ? "Fermer toute la position" : "Fermer cette part"; };
-  input.addEventListener("input", ()=>{ syncBtn(); document.querySelectorAll("#partial-pct-presets button").forEach(b=>b.classList.remove("active")); });
-  btnPct.addEventListener("click", ()=>setUnit("pct"));
-  btnQty.addEventListener("click", ()=>setUnit("qty"));
-  document.querySelectorAll("#partial-pct-presets button").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const pctVal = parseFloat(btn.dataset.pct);
-      input.value = unit==="pct" ? pctVal : trimNum(pctVal/100*p.sizeUnits, 6);
-      document.querySelectorAll("#partial-pct-presets button").forEach(b=>b.classList.toggle("active", b===btn));
-      syncBtn();
-    });
-  });
-  document.getElementById("partial-cancel").addEventListener("click", closeModal);
-  document.getElementById("partial-confirm").addEventListener("click", ()=>{
-    const msg = document.getElementById("partial-msg");
-    const frac = currentFraction();
-    if (frac==null || !(frac>0)){ msg.textContent = unit==="pct" ? "Entre un pourcentage entre 1 et 100." : "Entre une quantité valide."; return; }
-    if (frac>1.0001){ msg.textContent = "Tu ne peux pas fermer plus que la taille actuelle de la position."; return; }
-    if (!hasLive(p.symbol)){ msg.textContent = "Prix indisponible pour le moment — réessaie dans quelques secondes."; return; }
-    if (frac>=0.9999) closePosition(p.id, "closed"); // 100 % = clôture normale (même historique que le bouton Fermer)
-    else closePositionPartial(p.id, frac, "closed_partial");
-    closeModal();
-  });
-}
-
 /* ============================= JOURNAL ============================= */
 function renderJournalList(){
   const el = document.getElementById("journal-list");
